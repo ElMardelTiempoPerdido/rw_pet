@@ -11,9 +11,7 @@ from .settings_style import apply_settings_style
 def acknowledge_character_upgrade(parent=None):
     box = QMessageBox(parent)
     box.setWindowTitle(tr('保留原有设置'))
-    box.setText(tr('旧版角色的外观和行动设置已迁入各自的角色目录\n'
-                   '已保留用户调整，并备份原 settings 和引用图片\n'
-                   '活动范围、音量等本机设置仍保存在 settings 中'))
+    box.setText(tr('已自动迁移旧版桌宠配置数据'))
     box.setStandardButtons(QMessageBox.StandardButton.Ok)
     box.button(QMessageBox.StandardButton.Ok).setText(tr('确认'))
     apply_settings_style(box)
@@ -29,7 +27,7 @@ class AppearanceImportDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(20, 20, 20, 20)
         layout.setSpacing(16)
-        hint = QLabel(tr('仅替换当前角色的外观，保留行为参数；可通过外观历史恢复'))
+        hint = QLabel(tr('仅替换角色外观，保留行为参数'))
         hint.setWordWrap(True)
         layout.addWidget(hint)
         self.selector = WheelSafeComboBox()
@@ -40,7 +38,7 @@ class AppearanceImportDialog(QDialog):
         self.warning.setTextFormat(Qt.TextFormat.PlainText)
         self.warning.setStyleSheet('color: #a64949;')
         layout.addWidget(self.warning)
-        file_button = QPushButton(tr('从文件选择…'))
+        file_button = QPushButton(tr('从文件选择...'))
         file_button.setAutoDefault(False)
         file_button.clicked.connect(self.choose_file)
         layout.addWidget(file_button)

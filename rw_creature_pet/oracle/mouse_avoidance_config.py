@@ -67,4 +67,4 @@ class MouseAvoidanceConfig:
                            getattr(self, name+'_min_'+unit), getattr(self, name+'_max_'+unit))
         validate_range('oracle.mouse_avoidance.speed', self.speed_min, self.speed_max)
         if self.exit_distance < self.enter_distance+20:
-            raise ValueError('躲避退出距离至少比进入距离大 20 逻辑像素')
+            raise ValueError('躲避退出距离至少比进入距离大20')

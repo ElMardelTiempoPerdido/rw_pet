@@ -70,7 +70,7 @@ def validate_metadata(identifier, name, updated_at):
         if stamp.tzinfo is None or stamp.utcoffset() is None:
             raise ValueError
     except (ValueError, TypeError, AttributeError):
-        raise ValueError('配置文件的 ID、名称或更新时间无效') from None
+        raise ValueError('配置文件的ID、名称或更新时间无效') from None
     return stamp
 
 
@@ -104,7 +104,7 @@ def _invalid_number(value):
 def read_document(path, *, format, version, extra_fields=()):
     path = Path(path).resolve()
     if path.stat().st_size > 256*1024:
-        raise ValueError('配置文件不能超过 256 KB')
+        raise ValueError('配置文件不能超过256KB')
     data = json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=_unique_object,
                       parse_constant=_invalid_number)
     if not isinstance(data, dict) or data.get('type') != format:

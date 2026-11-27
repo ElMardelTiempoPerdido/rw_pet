@@ -35,24 +35,24 @@ class SoftPart:
     width: float = 4.
     color: str = '#ffb7c5'
     softness: float = .7
-    damping: float = .5  # 越大越快停止回摆，不直接暴露积分阻尼系数
+    damping: float = .5  # 越大越快停止回摆
 
     def __post_init__(self):
         if type(self.enabled) is not bool:
             raise ValueError('柔性部件开关必须为布尔值')
         if self.anchor not in SOFT_ANCHORS:
-            raise ValueError('柔性部件固定点必须为 neck / head / waist')
+            raise ValueError('柔性部件固定点必须为neck/head/waist')
         if self.kind not in SOFT_SHAPES:
             raise ValueError('不支持的柔性部件形状')
         if self.layer not in SOFT_LAYERS:
-            raise ValueError('柔性部件图层必须为 back / front')
+            raise ValueError('柔性部件图层必须为back/front')
         if not isinstance(self.image_path, str) or not isinstance(self.image_name, str):
             raise ValueError('柔性部件贴图路径和名称必须为字符串')
         if not isinstance(self.color, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', self.color):
-            raise ValueError('柔性部件颜色必须为 #RRGGBB')
+            raise ValueError('柔性部件颜色必须为#RRGGBB')
         for name, (low, high) in SOFT_PART_RANGES.items():
             value = getattr(self, name)
             if (isinstance(value, bool) or not isinstance(value, (float, int))
                     or not isfinite(value) or not low <= value <= high):
-                raise ValueError(Message('柔性部件 {name} 必须在 {low}～{high} 之间',
+                raise ValueError(Message('柔性部件{name}必须在{low}～{high}之间',
                                          name=name, low=low, high=high))

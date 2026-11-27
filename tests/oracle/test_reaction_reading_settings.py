@@ -59,6 +59,7 @@ class ReactionReadingSettingsTests(unittest.TestCase):
         d.controls['oracle.drag_reactions.projection_lift_delay_seconds'].setValue(.125)
         d.controls['oracle.reading.matrix_probability'].setValue(62.5)
         d.controls['oracle.reading.recall_distance'].setValue(64)
+        d.controls['oracle.pearl_fixed_enabled'].setChecked(False)
         candidate = d.candidate()
         self.assertAlmostEqual(candidate.oracle.drag_reactions.flutter_sync_probability, .777)
         self.assertEqual(candidate.oracle.drag_reactions.projection_lift_delay_seconds, .125)
@@ -69,6 +70,7 @@ class ReactionReadingSettingsTests(unittest.TestCase):
                                        preset_id=d.profile_presets.loaded.id)
         imported = ProfileLibrary(self.root/'import').import_file(archive)
         self.assertEqual(profile_mapping(imported.config), profile_mapping(candidate))
+        self.assertFalse(imported.config.oracle.pearl_fixed_enabled)
 
     def test_resource_and_capability_states_preserve_values(self):
         d = self.d
@@ -99,13 +101,25 @@ class ReactionReadingSettingsTests(unittest.TestCase):
         self.assertFalse(d.controls['oracle.drag_reactions.gesture_speed'].isEnabled())
         self.assertTrue(d.controls['oracle.drag_reactions.voice_delay_min_seconds'].isEnabled())
         d.controls['oracle.pearl_matrix_enabled'].setChecked(False)
-        d.controls['oracle.pearl_fixed_count'].setValue(0)
+        fixed_count = d.controls['oracle.pearl_fixed_count']
+        satellites = d.controls['oracle.pearl_satellite_count']
+        fixed_count.setValue(3)
+        satellites.setValue(2)
+        d.controls['oracle.pearl_fixed_enabled'].setChecked(False)
+        self.assertFalse(fixed_count.isEnabled())
+        self.assertFalse(satellites.isEnabled())
+        candidate = d.candidate().oracle
+        self.assertEqual((candidate.pearl_fixed_count, candidate.pearl_satellite_count), (3, 2))
         for path, control in d.controls.items():
             if path.startswith('oracle.reading.'):
                 self.assertFalse(control.isEnabled(), path)
         d.controls['oracle.pearl_matrix_enabled'].setChecked(True)
         for name in ('approach_weight', 'recall_weight', 'orbit_weight', 'observe_distance'):
             self.assertTrue(d.controls['oracle.reading.'+name].isEnabled(), name)
+        d.controls['oracle.pearl_fixed_enabled'].setChecked(True)
+        self.assertTrue(fixed_count.isEnabled())
+        self.assertTrue(satellites.isEnabled())
+        self.assertEqual((fixed_count.value(), satellites.value()), (3, 2))
 
     def test_invalid_single_default_reset_reports_conflict_and_preserves_draft(self):
         d = self.d

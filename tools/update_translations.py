@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT/'rw_creature_pet'
 CATALOG = PACKAGE/'translations/en.ts'
+CONTEXT = 'BellPet'
 FILES = ('oracle/ui/settings.py', 'oracle/ui/toolbar.py', 'oracle/ui/desktop.py', 'oracle/ui/space.py',
          'oracle/ui/character_menu.py',
          'oracle/ui/behavior_settings.py', 'oracle/ui/behavior_styles.py',
@@ -23,6 +24,7 @@ FILES = ('oracle/ui/settings.py', 'oracle/ui/toolbar.py', 'oracle/ui/desktop.py'
          'oracle/ui/mouse_settings.py', 'oracle/mouse_avoidance_config.py',
          'oracle/ui/drag_settings.py', 'oracle/drag_reaction_config.py', 'oracle/ui/reading_settings.py',
          'oracle/ui/drag_expression_settings.py', 'oracle/drag_expression_config.py',
+         'oracle/ui/cursor_strike_settings.py',
          'oracle/ui/outfit_settings.py', 'oracle/outfit_config.py',
          'oracle/ui/cape_settings.py', 'oracle/cape_config.py',
          'oracle/ui/appearance_presets.py', 'presets/appearance.py', 'presets/library.py',
@@ -82,6 +84,10 @@ def main():
     parser.add_argument('--compile', action='store_true', help='检查完成后编译 en.qm')
     args = parser.parse_args()
     prior = ET.parse(CATALOG).getroot() if CATALOG.exists() else ET.Element('TS')
+    contexts = [context.findtext('name') for context in prior.findall('context')]
+    if args.check and contexts != [CONTEXT]:
+        print(f'{CATALOG.name}: expected translation context {CONTEXT!r}, found {contexts!r}', file=sys.stderr)
+        return 1
     translations = {m.findtext('source'): m.findtext('translation', '') for m in prior.findall('./context/message')}
     required = sources()
     missing = [source for source in required if not translations.get(source)]
@@ -90,7 +96,7 @@ def main():
     if not args.check:
         root = ET.Element('TS', version='2.1', language='en_US', sourcelanguage='zh_CN')
         context = ET.SubElement(root, 'context')
-        ET.SubElement(context, 'name').text = 'BellPet'
+        ET.SubElement(context, 'name').text = CONTEXT
         for source, locations in sorted(required.items()):
             message = ET.SubElement(context, 'message')
             for filename, line in locations:

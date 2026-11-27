@@ -24,7 +24,7 @@ EYE_PREVIEWS = (('默认表情', 'default'), ('全部睁眼', 'open'), ('全部�
 
 
 class FacePreviewCanvas(QWidget):
-    LOGICAL_SIZE = 64  # 头部两侧及上下均留空间，后续耳机仍共用此画布
+    LOGICAL_SIZE = 64  # 头部两侧及上下留空，后续耳机共用此画布
 
     def __init__(self, *, magnified=False):
         super().__init__()
@@ -103,23 +103,17 @@ class FacePreviewDialog(QDialog):
         self.eye_editors = {}
         eye_page = QWidget()
         eye_layout = QVBoxLayout(eye_page)
-        # eye_hint = QLabel('正面排列：眼睛1 / 眼睛2；编号随头部固定，转头或旋转时不交换')
-        # eye_hint.setWordWrap(True)
-        # eye_layout.addWidget(eye_hint)
         for name, source in parent.eye_editors.items():
             editor = EyeEditor(EYE_LABELS[name], source.value())
             self.bind_editor(source, editor)
             self.eye_editors[name] = editor
             eye_layout.addWidget(editor)
-        state_hint = QLabel('*常规眼睛默认闭眼时，仍可在观察或互动时睁开')
-        state_hint.setWordWrap(True)
-        eye_layout.addWidget(state_hint)
         eye_layout.addStretch(1)
         self.add_editor_page('眼睛', eye_page)
         face_page = QWidget()
         face_layout = QVBoxLayout(face_page)
         for name, source in parent.face_editors.items():
-            title = '额头标记 PNG' if name == 'forehead' else '面部装饰 PNG'
+            title = '额头标记png' if name == 'forehead' else '面部装饰png'
             editor = FaceDecalEditor(title, source.value(), source.directory, assets_active=source.assets_active)
             self.bind_editor(source, editor)
             self.face_editors[name] = editor

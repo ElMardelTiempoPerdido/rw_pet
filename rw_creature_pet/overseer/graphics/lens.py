@@ -3,47 +3,16 @@
 参考 OverseerAI.LensUpdate 与 OverseerGraphics.HologramMatrix：双层多边形镜筒、
 外围三角片、两组旋转和独立形变。桌面触发改为明确时间尺度的随机事件。
 """
-from dataclasses import dataclass
 from math import cos, pi, sin
 from random import Random
 
 from ...shared.geometry import Vec2
-
-
-def lerp(a, b, t):
-    return a+(b-a)*t
-
-
-@dataclass(slots=True)
-class Motion:
-    value: float
-    previous: float
-    start: float
-    goal: float
-    progress: float = 1.
-    speed: float = 0.
-
-    @classmethod
-    def at(cls, value):
-        return cls(value, value, value, value)
-
-    def step(self, rng, probability, *, rotation=False):
-        self.previous = self.value
-        if self.progress >= 1 and rng.random() < probability:
-            self.start = self.value
-            self.goal = (self.value+rng.uniform(-.8, .8)*rng.random()**2 if rotation
-                         else rng.random())
-            self.progress = 0.
-            self.speed = .02/max(.02, abs(self.goal-self.start))
-        self.progress = min(1., self.progress+self.speed)
-        self.value = lerp(self.start, self.goal, self.progress**2*(3-2*self.progress))
-
-    def sample(self, alpha):
-        return lerp(self.previous, self.value, alpha)
+from ...shared.visual_motion import Motion, lerp
+from ...shared.pixel_sparks import FADE_TICKS
 
 
 class ObservationLens:
-    OPEN_TICKS = 30  # 原版每个 40 Hz tick 增减 1/30，约 0.75 秒。
+    OPEN_TICKS = FADE_TICKS  # 原版每个 40 Hz tick 增减 1/30，约 0.75 秒。
     DURATION = (3., 7.)  # 桌面单次持续观察；不扩大用户设置表单。
     MAX_EXTENT = 42.  # 相对眼部的保守半径，包含线宽与收拢偏移。
 

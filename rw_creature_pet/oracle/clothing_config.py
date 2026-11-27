@@ -1,4 +1,4 @@
-"""角色固有的服装 PNG 槽位，与可更换的附加外观独立"""
+"""角色固有的服装png槽位"""
 from dataclasses import dataclass
 from typing import ClassVar
 
@@ -18,4 +18,4 @@ class ClothingDecal(FaceDecal):
     def __post_init__(self):
         FaceDecal.__post_init__(self)
         if self.part not in CLOTHING_PARTS:
-            raise ValueError('服装贴图部位必须为 robe / left_sleeve / right_sleeve / inner_robe')
+            raise ValueError('服装贴图部位必须为robe/left_sleeve/right_sleeve/inner_robe')

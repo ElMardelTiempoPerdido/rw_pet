@@ -389,7 +389,7 @@ class SettingsDefaultsTests(unittest.TestCase):
                 self.assertEqual(message, '')
                 self.assertEqual(config, loaded)
                 self.assertEqual(self.store.path.with_suffix('.json.bak').read_text(encoding='utf-8'), original)
-                # 不编辑输入框时保存仍保留完整精度，不能把 9.333… 反复舍入成 9.3
+                # 不编辑输入框时保存仍保留完整精度，不能把 9.333... 反复舍入成 9.3
                 self.assertEqual(self.audit(config).candidate(), config)
                 saved = json.loads(self.store.path.read_text(encoding='utf-8'))
                 self.assertEqual(saved['config']['oracle']['custom_appearance']['shoulder_width'], expected)

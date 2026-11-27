@@ -103,7 +103,7 @@ class ReadingMotion:
         b, pearl = scene.behavior, scene.observed_pearl
         b.recall_obstacles.update(scene)
         original = pearl.position
-        # 原位置优先；矩阵珠需先脱离邻珠，远处固定珠也可移到停驻点附近
+        # 原位置优先；矩阵珍珠需先脱离邻珠，远处固定珍珠也可移到停驻点附近
         centers = [original]
         for radius in (max(38., min(65., b.OBSERVE_DISTANCE)), 80.):
             for i in range(8):
@@ -122,7 +122,7 @@ class ReadingMotion:
             for _, point in candidates[:6]:
                 if b.mode != 'orbit' or self.arc(scene, point, center) is not None:
                     self.pearl_target, self.approach = center, point
-                    pearl.move_to(center)  # 锁住固定珠，避免人偶接近时珠子又跟随迁移
+                    pearl.move_to(center)  # 锁住固定珍珠，避免人偶接近时珠子又跟随迁移
                     return True
         if fallback is not None:
             self.pearl_target, self.approach = fallback

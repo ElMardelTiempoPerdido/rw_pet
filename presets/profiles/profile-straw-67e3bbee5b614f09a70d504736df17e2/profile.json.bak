@@ -3,7 +3,7 @@
   "version": 2,
   "id": "72e93f37-aaba-470e-85cf-4f5be68d8ce6",
   "name": "straw",
-  "updated_at": "2026-11-09T08:05:20.084176+00:00",
+  "updated_at": "2026-11-09T08:05:27.751430+00:00",
   "config": {
     "interaction": {
       "hover_avoidance_enabled": false,
@@ -229,9 +229,9 @@
       "voice": "none"
     }
   },
-  "state": "history/state-6eca717942e84f2eb6529878232ca4e2.json",
+  "state": "history/state-d1ba5231285040dbaf5b02fbc087ef00.json",
   "appearance": {
     "id": "6312b790-3c6e-423c-a91b-7621a6d99f51",
-    "path": "appearance/6eca717942e84f2eb6529878232ca4e2/appearance.json"
+    "path": "appearance/d1ba5231285040dbaf5b02fbc087ef00/appearance.json"
   }
 }

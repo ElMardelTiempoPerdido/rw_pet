@@ -43,31 +43,33 @@ class OracleActionToolbar(QWidget):
         self.status.setToolTip(self.status.text())
         self.adjustSize()
 
-    def sync(self, scene, blocked='', *, overseer_available=True):
+    def sync(self, scene, blocked='', *, overseer_available=True, oracle_visible=True):
+        scene = scene if oracle_visible else None
         drag = bool(scene and scene.drag.controlling)
         matrix = bool(scene and scene.pearl_matrix is not None)
         halo = bool(scene and scene.halo_visible)
         arcs = bool(halo and scene.config.halo_arcs_enabled)
         active_arcs = bool(scene and scene.halo_arcs.arcs)
-        state = (blocked, drag, matrix, halo, arcs, active_arcs, overseer_available)
+        state = (blocked, drag, matrix, halo, arcs, active_arcs, overseer_available, oracle_visible)
         if state == self._state:
             return
         self._state = state
         for name, button in self.buttons.items():
             reason = blocked
+            if not reason and name != 'overseer' and not oracle_visible:
+                reason = '已隐藏迭代器人偶'
             if not reason and name in ('drift', 'matrix') and drag:
                 reason = '拖动结束后可用'
             if not reason and name == 'matrix' and not matrix:
-                reason = '请先在设置菜单的“珍珠设置”中开启矩阵珍珠（数量需大于 0）'
+                reason = '请先在设置-珍珠中启用矩阵珍珠'
             if not reason and name in ('pulse', 'flash', 'fill', 'arcs') and not halo:
-                reason = '光环关闭或投影透明度为 0'
+                reason = '光环关闭或投影透明度为0'
             if not reason and name == 'arcs':
                 reason = ('配置中已关闭电弧' if not arcs else '电弧显示中' if active_arcs else '')
             if not reason and name == 'overseer' and not overseer_available:
-                reason = '没有空闲的监视者槽位，请在设置中添加或等待事件结束'
+                reason = '没有空闲的监视者槽位'
             button.setEnabled(not reason)
-            hint = ('手动触发一次；自动出现关闭或冷却时也可使用，仍遵守安全选点'
-                    if name == 'overseer' else '跳过等待，仍遵守距离及活动带限制' if name == 'arcs' else '')
+            hint = ('手动触发一次' if name == 'overseer' else '跳过等待' if name == 'arcs' else '')
             self._hints[name] = reason or hint
             button.setToolTip(tr(reason or hint))
             button.setCursor(Qt.CursorShape.ForbiddenCursor if reason else Qt.CursorShape.PointingHandCursor)

@@ -8,13 +8,13 @@ from ..shared.messages import Message
 def validate_number(path, value, minimum, maximum):
     if (isinstance(value, bool) or not isinstance(value, (int, float))
             or not isfinite(value) or not minimum <= value <= maximum):
-        raise ValueError(Message('{path} 必须为 {minimum}～{maximum} 之间的有限数值',
+        raise ValueError(Message('{path}必须为{minimum}～{maximum}之间的有限数值',
                                  path=path, minimum=minimum, maximum=maximum))
 
 
 def validate_range(path, minimum, maximum):
     if minimum > maximum:
-        raise ValueError(Message('{path} 的最小值不能大于最大值', path=path))
+        raise ValueError(Message('{path}的最小值不能大于最大值', path=path))
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,10 +53,10 @@ class DailyActivityConfig:
         for name, unit in (('idle', 'seconds'), ('long_idle', 'seconds'),
                            ('move', 'distance'), ('meditate', 'seconds')):
             if getattr(self, name+'_min_'+unit) > getattr(self, name+'_max_'+unit):
-                raise ValueError(Message('{path} 的最小值不能大于最大值',
+                raise ValueError(Message('{path}的最小值不能大于最大值',
                                          path='oracle.daily_activity.'+name))
         if self.idle_weight+self.move_weight+self.meditate_weight <= 0:
-            raise ValueError('停留、移动和冥想权重不能同时为 0')
+            raise ValueError('停留、移动和冥想权重不能同时为0')
 
 
 @dataclass(frozen=True, slots=True)
@@ -101,4 +101,4 @@ class ReadingConfig:
             if '_min_' in name:
                 validate_range(prefix+name, getattr(self, name), getattr(self, name.replace('_min_', '_max_')))
         if self.approach_weight+self.recall_weight+self.orbit_weight <= 0:
-            raise ValueError('靠近、召近和绕珠权重不能同时为 0')
+            raise ValueError('靠近/召近/环绕权重不能同时为0')

@@ -1,7 +1,7 @@
 """局部输入窗口。显示窗口仍完全穿透，只有目标 alpha 轮廓拦截输入。"""
 import sys
 
-from PySide6.QtCore import QEvent, Qt, QTimer
+from PySide6.QtCore import QEvent, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QGuiApplication, QPainter
 from PySide6.QtWidgets import QWidget
 
@@ -28,6 +28,8 @@ def mouse_button_down():
 
 
 class DragInputWindow(QWidget):
+    drag_stopped = Signal()
+
     def __init__(self, owner):
         super().__init__(owner, Qt.WindowType.Tool | Qt.WindowType.FramelessWindowHint
                          | Qt.WindowType.WindowStaysOnTopHint | Qt.WindowType.WindowDoesNotAcceptFocus)
@@ -37,6 +39,7 @@ class DragInputWindow(QWidget):
         self.setCursor(Qt.CursorShape.OpenHandCursor)
         self.adapter = self.hit = self.viewport = None
         self._captured = False
+        self._detached = False
         self._shape_key = None
         self._release_watch = QTimer(self)
         self._release_watch.setInterval(150)
@@ -46,6 +49,8 @@ class DragInputWindow(QWidget):
         if self.adapter is not adapter:
             self.cancel()
         self.adapter, self.hit, self.viewport = adapter, hit, viewport
+        if self._detached:
+            return  # 保留原输入窗口，直到本次按键结束，不随已松开的人偶移动
         key = (hit, viewport)
         if key == self._shape_key:
             if not self.isVisible():
@@ -63,18 +68,35 @@ class DragInputWindow(QWidget):
             self.show()
 
     def cancel(self):
-        self._release_watch.stop()
         if self.adapter is not None:
             self.adapter.release(cancel=True)
+        self.finish_capture()
+
+    def finish_capture(self):
+        self._release_watch.stop()
+        self._detached = False
         if self._captured:
             self._captured = False
             self.releaseMouse()
+            self.drag_stopped.emit()
         self.setCursor(Qt.CursorShape.OpenHandCursor)
+
+    def detach_drag(self):
+        """结束人偶抓取，但保留本次按键捕获，防止下落误拖其他窗口"""
+        if not self._captured or self.adapter is None or not self.adapter.active:
+            return False
+        self.adapter.release()
+        self._detached = True
+        self.setCursor(Qt.CursorShape.ArrowCursor)
+        return True
 
     def check_buttons(self):
         # 只恢复已有抓取；绝不因轮询到按键按下而开始抓取。
         if self._captured and not left_button_down():
-            self.cancel()
+            if self._detached:
+                self.finish_capture()
+            else:
+                self.cancel()
 
     def suspend(self):
         self.cancel()
@@ -85,6 +107,9 @@ class DragInputWindow(QWidget):
         return self.viewport.to_world(Vec2(p.x(), p.y()))
 
     def mousePressEvent(self, event):
+        if self._detached:
+            event.accept()
+            return
         if (event.button() == Qt.MouseButton.LeftButton and self.adapter is not None
                 and self.adapter.press(self.world_point(event), self.hit.contains)):
             self._captured = True
@@ -99,19 +124,21 @@ class DragInputWindow(QWidget):
     def mouseMoveEvent(self, event):
         if self._captured and self.adapter is not None:
             if event.buttons() & Qt.MouseButton.LeftButton:
-                self.adapter.move(self.world_point(event))
+                if not self._detached:
+                    self.adapter.move(self.world_point(event))
             else:
-                self.cancel()
+                if self._detached:
+                    self.finish_capture()
+                else:
+                    self.cancel()
             event.accept()
 
     def mouseReleaseEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton and self._captured:
-            self._release_watch.stop()
-            self.adapter.move(self.world_point(event))
-            self.adapter.release()
-            self._captured = False
-            self.releaseMouse()
-            self.setCursor(Qt.CursorShape.OpenHandCursor)
+            if not self._detached:
+                self.adapter.move(self.world_point(event))
+                self.adapter.release()
+            self.finish_capture()
             event.accept()
 
     def event(self, event):

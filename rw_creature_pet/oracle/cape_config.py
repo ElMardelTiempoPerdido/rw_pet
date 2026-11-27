@@ -36,16 +36,16 @@ class Cape:
     def __post_init__(self):
         for name in ('enabled', 'hem_trim_enabled'):
             if type(getattr(self, name)) is not bool:
-                raise ValueError(Message('斗篷参数 {name} 必须为布尔值', name=name))
+                raise ValueError(Message('斗篷参数{name}必须为布尔值', name=name))
         if self.neckline_shape not in ('arc', 'v'):
-            raise ValueError('领口形状必须为 arc / v')
+            raise ValueError('领口形状必须为arc/v')
         for name in ('color', 'hem_trim_color'):
             value = getattr(self, name)
             if not isinstance(value, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', value):
-                raise ValueError('斗篷颜色必须为 #RRGGBB')
+                raise ValueError('斗篷颜色必须为#RRGGBB')
         for name, (low, high) in CAPE_RANGES.items():
             value = getattr(self, name)
             if (isinstance(value, bool) or not isinstance(value, (float, int))
                     or not isfinite(value) or not low <= value <= high):
-                raise ValueError(Message('斗篷参数 {name} 必须在 {low}～{high} 之间',
+                raise ValueError(Message('斗篷参数{name}必须在{low}～{high}之间',
                                          name=name, low=low, high=high))

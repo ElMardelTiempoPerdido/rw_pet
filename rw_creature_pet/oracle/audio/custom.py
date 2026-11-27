@@ -6,7 +6,7 @@ import struct
 
 
 PREFIX = 'custom:'
-MISSING = '自定义语音目录中没有可用的 WAV 文件'
+MISSING = '自定义语音目录中没有可用的wav文件'
 
 
 def custom_voice_name(value):

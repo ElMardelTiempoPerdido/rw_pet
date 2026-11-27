@@ -5,11 +5,14 @@ import unittest
 from dataclasses import replace
 from io import StringIO
 from pathlib import Path
+import tempfile
 from unittest.mock import patch
 
 from PySide6.QtWidgets import QApplication, QDialog
 from rw_creature_pet.app import bell_main, main
 from rw_creature_pet.config import AppConfig
+from rw_creature_pet.presets.profile_library import ProfileLibrary
+from rw_creature_pet.presets.startup import BELL_PROFILE_ID
 
 
 class DesktopEntryTests(unittest.TestCase):
@@ -17,6 +20,14 @@ class DesktopEntryTests(unittest.TestCase):
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
         cls.app.setQuitOnLastWindowClosed(False)
+
+    def setUp(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch('rw_creature_pet.settings_store.default_settings_path',
+                                return_value=root/'settings.json'))
+        self.enterContext(patch('rw_creature_pet.presets.profile_library.default_profile_directory',
+                                return_value=root/'profiles'))
+        ProfileLibrary().export(AppConfig(), '测试角色', preset_id=BELL_PROFILE_ID)
 
     def test_bell_entry_defaults_to_desktop_and_can_launch_debug_with_saved_or_explicit_config(self):
         config = AppConfig()
@@ -52,7 +63,7 @@ class DesktopEntryTests(unittest.TestCase):
             app.assert_not_called()
 
     def test_oracle_invalid_scale_is_rejected_before_starting_qt_or_loading_assets(self):
-        for scale in ('.5', '1.25', '3', '4', 'nan', 'inf'):
+        for scale in ('.5', '1.25', '3.5', '5', 'nan', 'inf'):
             with self.subTest(scale=scale), \
                     patch('sys.argv', ['run_pet.py', '--creature', 'oracle', '--desktop', '--scale', scale]), \
                     patch('sys.stderr', new_callable=StringIO) as errors, \

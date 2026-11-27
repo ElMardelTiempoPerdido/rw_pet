@@ -68,7 +68,7 @@ class OverseerSettingsDialog(QDialog):
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
         self.apply_button = QPushButton('应用')
-        self.export_button = QPushButton('保存配置副本…')
+        self.export_button = QPushButton('保存配置副本...')
         close = QPushButton('关闭')
         row = QHBoxLayout()
         for button in (self.apply_button, self.export_button, close):

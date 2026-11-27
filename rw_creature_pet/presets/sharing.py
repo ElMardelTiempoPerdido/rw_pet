@@ -25,7 +25,7 @@ def original_of(preset):
     path = preset.path.parent/'original'/MANIFEST
     original = load_profile(path) if path.exists() else preset
     if original.id != preset.id:
-        raise ValueError('当前角色与 original 的 ID 不一致')
+        raise ValueError('当前角色与original的ID不一致')
     return original
 
 

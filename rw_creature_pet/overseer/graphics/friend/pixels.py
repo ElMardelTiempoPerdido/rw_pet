@@ -3,27 +3,16 @@ from dataclasses import dataclass
 from math import cos, hypot, pi, radians, sin, sqrt, tan
 from random import Random
 
-from ..lens import Motion
+from ....shared.visual_motion import Motion
 from ....shared.geometry import Vec2
+from ....shared.pixel_sparks import (PIXEL_COLOR, PIXEL_OPACITY, RAY_SIGNAL_RANGE,
+                                    SPARK_COUNT, SPARK_LIFETIME, SPARK_WAIT, SPARK_FRAMES)
 
 
-PIXEL_COLOR = '#ffb000'
-PIXEL_OPACITY = .95
-RAY_SIGNAL_RANGE = (.82, .94)  # 常驻信号完整度；越低局部断开越多，(1., 1.) 关闭额外缺损
 RAY_LENGTHS = (.50, .66, 1., .59, .80)  # 五条母线的长度比例
 RAY_START = 10.  # 避开脸盘，逻辑像素
 ROTATION_TURNS_PER_SECOND = .055
-SPARK_COUNT = 4  # 同时存在的槽位上限，空档期间不绘制
-SPARK_LIFETIME = (.65, 1.35)  # 秒，四帧均分一次生命周期
-SPARK_WAIT = (.18, .85)  # 消失后到下一次生成的等待范围
 SPARK_DISTANCE = (.18, .95)  # 相对光束长度的深度范围
-SPARK_FRAMES = (
-    ((0, 0),),
-    ((-1, 0), (1, 0), (0, -1), (0, 1)),
-    ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1),
-     (-2, 0), (2, 0), (0, -2), (0, 2)),
-    ((-2, 0), (2, 0), (0, -2), (0, 2)),
-)
 
 
 def pixel_extent(length, root_radius, *, ray_half_angle, spark_half_angle):

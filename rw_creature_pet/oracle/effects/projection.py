@@ -83,7 +83,7 @@ class OracleProjection:
             return False
         reactions = scene.drag_reactions
         if (not self.available or self.busy or self.cooldown > 0 or not scene.drag.active
-                or not reactions.active or reactions.gesturing or scene.config.projection_opacity <= 0
+                or not reactions.active or reactions.gesturing or scene.cursor_strike.busy or scene.config.projection_opacity <= 0
                 or any(hand.reach_weight > .01 for hand in scene.appearance.hands)):
             return False
         if self.random.random() >= scene.config.drag_projection_probability:

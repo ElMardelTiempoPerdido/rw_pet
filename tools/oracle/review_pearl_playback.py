@@ -45,7 +45,7 @@ def main():
         if scene.behavior.state == Activity.OBSERVE:
             break
     else:
-        raise RuntimeError('矩阵珠未进入阅读阶段')
+        raise RuntimeError('矩阵珍珠未进入阅读阶段')
     pearl = scene.observed_pearl
     # 预览专用：从曲首展示一整首；正式播放从随机曲内起点循环 90～120 秒。
     duration = ceil(curve.duration*40)

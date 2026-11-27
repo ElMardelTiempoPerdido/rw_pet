@@ -94,7 +94,7 @@ def draw_head(renderer, painter, gx, gy, openness=0., **kwargs):
 
 
 def draw_body(renderer, painter, scene, alpha, upper, lower, direction, head, look, **kwargs):
-    frame = scene.prince_posture.frame(upper, direction, alpha)
+    frame = scene.appearance.prince_frame(upper, direction, alpha)
     root, c1, c2, end = frame.neck_controls(head)
     point = lambda p: QPointF(p.x, p.y)
     neck = QPainterPath(point(root))

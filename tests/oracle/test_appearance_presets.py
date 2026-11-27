@@ -173,7 +173,7 @@ class AppearancePresetUiTests(unittest.TestCase):
         panel = dialog.appearance_presets
         self.assertEqual(dialog._appearance_source.name, '不会翻译的名字')
         self.assertIsNotNone(dialog.profile_presets.loaded)
-        self.assertEqual(panel.import_button.text(), 'Import appearance into current character…')
+        self.assertEqual(panel.import_button.text(), 'Import appearance into current character...')
         self.assertEqual(panel.status.text(), 'Appearance loaded')
         self.assertEqual(dialog.appearance_draft().oracle, before.oracle)
 

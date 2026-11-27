@@ -4,6 +4,7 @@ from datetime import datetime
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QMenu, QPushButton, QWidget
 
+from .settings_style import NOTE_STYLE
 from ...i18n import tr
 from ...presets.common import get_value
 
@@ -13,14 +14,15 @@ class PersonalControls(QWidget):
         super().__init__()
         row = QHBoxLayout(self)
         row.setContentsMargins(0, 0, 0, 0)
-        self.autosave = QCheckBox('自动保存修改')
-        self.autosave.setToolTip('自动保存并应用当前角色的调整；关闭后切换角色或关闭设置会丢弃未保存修改；本机设置仍需点击保存并应用')
+        self.autosave = QCheckBox('自动保存角色设置修改')
         self.save = QPushButton('保存当前调整')
         self.save.setAutoDefault(False)
         row.addWidget(self.autosave)
         row.addWidget(self.save)
         row.addStretch(1)
-        row.addWidget(QLabel('右键参数可恢复默认值'))
+        param_hint=QLabel('右键参数可恢复默认值')
+        param_hint.setStyleSheet(NOTE_STYLE)
+        row.addWidget(param_hint)
 
 
 class AppearanceHistoryControls(QWidget):
@@ -29,9 +31,9 @@ class AppearanceHistoryControls(QWidget):
         row = QHBoxLayout(self)
         row.setContentsMargins(0, 0, 0, 0)
         self.undo = QPushButton('回退到导入前的上一外观')
-        self.recent = QPushButton('回退到指定的历史外观…')
+        self.recent = QPushButton('回退到指定的历史外观...')
         self.reset = QPushButton('恢复默认外观')
-        self.reset.setToolTip('恢复当前角色设置原本提供的外观，保留行为参数')
+        self.reset.setToolTip('恢复当前角色设置原本提供的外观')
         # for button in (self.undo, self.recent, self.reset):
         for button in (self.undo, self.recent):
             button.setAutoDefault(False)

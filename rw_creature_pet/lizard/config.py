@@ -12,11 +12,11 @@ class DebugConfig:
 
     def __post_init__(self):
         if type(self.tick_rate) is not int or not 1 <= self.tick_rate <= 240:
-            raise ValueError("tick_rate 必须为 1～240 的整数")
+            raise ValueError("tick_rate必须为1～240的整数")
         values = (self.world_width, self.world_height, self.floor_y)
         if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not isfinite(v) for v in values):
             raise ValueError("场景尺寸必须为有限数值")
         if self.world_width < 120 or self.world_height < 100:
-            raise ValueError("场景宽度至少 120，高度至少 100")
+            raise ValueError("场景宽度至少120，高度至少100")
         if not 40 <= self.floor_y <= self.world_height - 20:
-            raise ValueError("floor_y 必须位于 40 和 world_height - 20 之间")
+            raise ValueError("floor_y必须位于40和world_height-20之间")

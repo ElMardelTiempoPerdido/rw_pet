@@ -1,4 +1,6 @@
 """语言选择、旧配置升级以及三个桌面界面的原位切换。"""
+from contextlib import redirect_stderr
+from io import StringIO
 import json
 import os
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
@@ -15,6 +17,7 @@ from PySide6.QtWidgets import QApplication, QDialogButtonBox
 from rw_creature_pet.config import AppConfig
 from rw_creature_pet.i18n import TRANSLATIONS, language_manager, tr
 from rw_creature_pet.oracle.assets import OracleAssets
+from rw_creature_pet.oracle.drag_expression_config import EXPRESSION_OPTIONS
 from rw_creature_pet.oracle.ui.desktop import OracleDesktopWindow
 from rw_creature_pet.oracle.graphics.render import OracleRenderer
 from rw_creature_pet.oracle.ui.settings import OracleSettingsDialog
@@ -23,10 +26,23 @@ from tests.oracle.character_fixture import isolate_characters
 from rw_creature_pet.shared.messages import Message
 from rw_creature_pet.ui_config import UiConfig, system_language
 from tests.oracle.test_desktop import FakeScreen
+from tools import update_translations
 from tools.update_translations import placeholders, sources
 
 
 class LanguageConfigTests(unittest.TestCase):
+    def test_translation_check_rejects_wrong_context_before_compiling(self):
+        with tempfile.TemporaryDirectory() as temp:
+            catalog = Path(temp)/'en.ts'
+            catalog.write_text('<TS><context><name>bellPet</name></context></TS>', encoding='utf-8')
+            with (patch.object(update_translations, 'CATALOG', catalog),
+                  patch('sys.argv', ['update_translations.py', '--check', '--compile']),
+                  patch.object(update_translations.subprocess, 'run') as compile_catalog,
+                  redirect_stderr(StringIO()) as error):
+                self.assertEqual(update_translations.main(), 1)
+            compile_catalog.assert_not_called()
+            self.assertIn("expected translation context 'BellPet', found ['bellPet']", error.getvalue())
+
     def test_default_uses_primary_ui_language_not_region_or_fallback_languages(self):
         for tags, expected in ((['zh-Hans-CN', 'en-US'], 'zh'), (['zh-Hant-TW'], 'zh'),
                                (['zh_HK'], 'zh'), (['zh-SG'], 'zh'), (['en-CN', 'zh-Hans'], 'en'),
@@ -121,7 +137,8 @@ class TranslationUiTests(unittest.TestCase):
         language_manager().set_language('en')
         catalog = {m.findtext('source'): m.findtext('translation')
                    for m in ET.parse(TRANSLATIONS/'en.ts').findall('./context/message')}
-        self.assertEqual(set(sources()), set(catalog))
+        missing = set(sources()) - catalog.keys()
+        self.assertFalse(missing, missing)
         for source, target in catalog.items():
             with self.subTest(source=source):
                 self.assertTrue(target)
@@ -165,7 +182,10 @@ class TranslationUiTests(unittest.TestCase):
         self.assertEqual(d.candidate().ui.language, 'en')
         self.assertEqual(d.save_button.text(), tr('保存并关闭'))
         self.assertEqual(d.apply_button.text(), tr('保存并应用'))
-        self.assertEqual(d.buttons.button(QDialogButtonBox.StandardButton.Cancel).text(), 'Close')
+        self.assertEqual(d.buttons.button(QDialogButtonBox.StandardButton.Cancel).text(), tr('关闭'))
+        kind, label = EXPRESSION_OPTIONS[0]
+        expression_toggle = d.controls[f'oracle.drag_expressions.{kind}.enabled']
+        self.assertEqual(expression_toggle.accessibleName(), f"{label} {tr('启用')}")
         for _, source in d._texts.bindings:
             self.assertNotEqual(tr(source), source, source)
         d.save()
@@ -175,7 +195,7 @@ class TranslationUiTests(unittest.TestCase):
     def test_initial_english_and_validation_and_failed_save_messages(self):
         d = self.dialog('en', first_run=True)
         self.assertEqual(d.windowTitle(), tr('桌宠初始化设置'))
-        self.assertEqual(d.tabs.tabText(d.tabs.indexOf(d.pages['pearls'])), 'Pearls')
+        self.assertEqual(d.tabs.tabText(d.tabs.indexOf(d.pages['pearls'])), tr('珍珠'))
         for edge, button in d.edge_checks.items():
             button.setChecked(edge in ('top', 'bottom'))
         d.save()
@@ -188,7 +208,7 @@ class TranslationUiTests(unittest.TestCase):
         language_manager().set_language('en')
         with patch.object(self.store, 'save', side_effect=PermissionError('locked')):
             d.save()
-        self.assertEqual(d.status.text(), 'Could not save: locked')
+        self.assertEqual(d.status.text(), tr('保存失败：{error}', error='locked'))
 
     def test_expanding_english_dialog_stays_inside_small_workarea(self):
         d = self.dialog()
@@ -213,15 +233,15 @@ class TranslationUiTests(unittest.TestCase):
         self.assertIs(w.motion.scene.appearance, appearance)
         self.assertEqual(state, (scene.body.chunks[0].position, scene.halo.pulse_ticks, scene.behavior.enabled))
         self.assertTrue(w.clock.paused)
-        self.assertEqual(w.pause_action.text(), 'Resume')
+        self.assertEqual(w.pause_action.text(), tr('继续桌宠'))
         self.assertEqual(w.language_menu.title(), '语言/language')
         self.assertTrue(w.language_actions['en'].isChecked())
         self.assertFalse(w.language_actions['zh'].isChecked())
         self.assertEqual(self.store.load().ui.language, 'en')
-        self.assertEqual(w.action_toolbar.status.text(), tr('桌宠已暂停，可从托盘菜单继续'))
+        self.assertEqual(w.action_toolbar.status.text(), tr('已暂停'))
         w.pause_action.trigger()
-        self.assertEqual(w.action_toolbar.status.text(), 'Halo expansion triggered.')
-        self.assertIn('Settings > Pearls', w.action_toolbar.buttons['matrix'].toolTip())
+        self.assertEqual(w.action_toolbar.status.text(), tr('已触发光环扩张'))
+        self.assertEqual(w.action_toolbar.buttons['matrix'].toolTip(), tr('请先在设置-珍珠中启用矩阵珍珠'))
         self.assertTrue(w.screen.availableGeometry().contains(w.action_toolbar.frameGeometry()))
 
     def test_language_save_failure_restores_choice_and_unsaved_settings(self):

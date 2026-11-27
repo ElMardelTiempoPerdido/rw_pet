@@ -3,7 +3,7 @@
   "version": 2,
   "id": "90fc64fe-b159-4f43-8af9-a5f6a93a607f",
   "name": "prince",
-  "updated_at": "2026-11-11T08:11:29.726093+00:00",
+  "updated_at": "2026-11-16T03:52:53.088930+00:00",
   "config": {
     "interaction": {
       "hover_avoidance_enabled": false,
@@ -11,9 +11,13 @@
       "hover_open_probability": 0.25,
       "hover_probability": 1.0,
       "hover_radius": 200.0,
-      "petting_enabled": false,
+      "petting_enabled": true,
       "petting_grace_seconds": 0.6,
-      "petting_seconds": 1.5
+      "petting_seconds": 1.5,
+      "petting_sway_degrees": 8.0,
+      "petting_sway_delay_seconds": 0.0,
+      "petting_sway_enabled": true,
+      "petting_sway_speed": 1.0
     },
     "oracle": {
       "antigravity_duration_seconds": 300.0,
@@ -239,9 +243,9 @@
       "voice": "prince"
     }
   },
-  "state": "history/state-d63e5df9998c4d45bb4d38cc331cef08.json",
+  "state": "history/state-8899bdc6b49f4d0b8a1a8ffd314392ed.json",
   "appearance": {
     "id": "bd979bc0-ceda-4133-9c9d-3dab72214199",
-    "path": "appearance/d63e5df9998c4d45bb4d38cc331cef08/appearance.json"
+    "path": "appearance/8899bdc6b49f4d0b8a1a8ffd314392ed/appearance.json"
   }
 }

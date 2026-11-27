@@ -121,7 +121,7 @@ class OracleAutonomyTests(unittest.TestCase):
             scene = self.scene(base_side=('top', 'right', 'bottom', 'left')[source], cross_edge_probability=0.)
             opposite = scene.navigator.region.boxes[(source+2) % 4]
             home = Vec2((opposite.left+opposite.right)/2, (opposite.top+opposite.bottom)/2)
-            # 构造唯一的远端固定珠；旧调试单珠已移除，pearl 为只读别名。
+            # 构造唯一的远端固定珍珠；旧调试单珠已移除，pearl 为只读别名。
             scene.fixed_pearls.roots = (PearlState(home, scene.world, scene.navigator.region),)
             scene.set_autonomous(True)
             scene.behavior.notice(scene, mode='approach')

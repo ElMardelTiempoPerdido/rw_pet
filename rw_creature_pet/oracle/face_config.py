@@ -1,4 +1,4 @@
-"""自定义面部贴图参数，不依赖 Qt 或贴图读取"""
+"""自定义面部贴图参数"""
 from dataclasses import dataclass
 from math import isfinite
 from typing import ClassVar
@@ -27,4 +27,4 @@ class FaceDecal:
             value = getattr(self, name)
             if (isinstance(value, bool) or not isinstance(value, (int, float))
                     or not isfinite(value) or abs(value) > self.OFFSET_LIMIT):
-                raise ValueError(Message('外观贴图偏移必须在 -{limit}～{limit} 逻辑像素之间', limit=self.OFFSET_LIMIT))
+                raise ValueError(Message('外观贴图偏移必须在-{limit}～{limit}逻辑像素之间', limit=self.OFFSET_LIMIT))

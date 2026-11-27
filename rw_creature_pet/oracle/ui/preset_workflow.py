@@ -76,7 +76,7 @@ class PresetWorkflow:
 
     def create_character(self, name):
         if self.state.autosave and self.dirty and not self.flush():
-            raise ValueError('当前调整保存失败，已保留当前选择')
+            raise ValueError('当前调整保存失败，已暂存')
         config = default_custom(self.defaults)
         preset = self.panels['profile'].library.export(config, name)
         self.activate('profile', preset)
@@ -103,7 +103,7 @@ class PresetWorkflow:
         effective = apply_values(self.applied, entry.values)
         info = settings.space_assessment(effective)
         if info is not None and not info.valid:
-            raise ValueError('场景空间不足，请扩大活动带、缩小机械臂或降低显示倍率')
+            raise ValueError('场景空间不足，请扩大活动带/缩小机械臂/降低缩放')
         with settings.store.preset_state(data):
             if settings.commit is not None and effective != self.applied:
                 settings.commit(effective, settings.assets)
@@ -164,7 +164,7 @@ class PresetWorkflow:
 
     def activate(self, kind, preset):
         if self.state.autosave and self.dirty and not self.flush():
-            raise ValueError('当前调整保存失败，已保留当前选择')
+            raise ValueError('当前调整保存失败，已暂存')
         current = self.draft()
         if kind == 'profile' and not self.state.autosave:
             # 切换角色丢弃整个角色草稿，不能把未显示分支的临时配色带入新角色
@@ -198,7 +198,7 @@ class PresetWorkflow:
 
     def before_import(self):
         if self.state.autosave and self.dirty and not self.flush():
-            raise ValueError('当前调整保存失败，已保留当前选择')
+            raise ValueError('当前调整保存失败，已暂存')
 
     def sync_ui(self):
         source = self.entry.source

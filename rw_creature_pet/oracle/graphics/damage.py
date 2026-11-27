@@ -57,6 +57,11 @@ def soft_part_bounds(part, alpha=None):
 
 def visual_bounds(scene):
     result = body_bounds(scene)
+    if scene.cursor_strike.visible:
+        result = result.united(point_bounds(scene.cursor_strike.bounds_points(), 2.))
+    stars = scene.petting_stars
+    if stars.visible:
+        result = result.united(point_bounds((stars.previous_center, stars.center), stars.HALF_SIZE))
     for part in scene.soft_parts.parts:
         if part is not None:
             result = result.united(soft_part_bounds(part))

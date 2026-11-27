@@ -1,4 +1,4 @@
-"""附加外观的逐部件表单，字段直接接入设置窗口的保存与恢复流程"""
+"""附加外观的逐部件表单"""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFormLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
@@ -58,10 +58,6 @@ def build_outfit_settings(settings, form, config):
     layout.setContentsMargins(0, 0, 0, 0)
     layout.setSpacing(14)
     layout.setAlignment(Qt.AlignmentFlag.AlignTop)
-    note = QLabel('位移使用逻辑像素，沿部件自身方向调整；正 X 向右、正 Y 向下，对称复制包含位移')
-    note.setWordWrap(True)
-    note.setStyleSheet(NOTE_STYLE)
-    layout.addWidget(note)
     settings.outfit_parameter_panels = {'maid': panel}
     settings.outfit_part_groups = {}
     for part_id, title in MAID_PART_LABELS:
@@ -83,19 +79,14 @@ def build_outfit_settings(settings, form, config):
             control = OutfitChoice(choices, getattr(values, name))
             settings.controls[prefix+name] = control
             column.addRow(label, control)
-        settings.controls[prefix+'anchor'].setToolTip(
-            '头顶随头部运动，身体领口随胸肩运动，衣袍领口随衣袍摆动；切换锚点保留 X/Y 位移')
-        settings.controls[prefix+'layer'].setToolTip(
-            '层级按锚点所属部位提供；围裙在身体部位仍裁剪到衣物范围，移到头顶时解除衣物裁剪')
         left, right = settings.two_columns(row)
-        for column, label, name in ((left, 'X 位移', 'offset_x'), (right, 'Y 位移', 'offset_y')):
+        for column, label, name in ((left, 'x偏移', 'offset_x'), (right, 'y偏移', 'offset_y')):
             settings.spin(column, label, prefix+name, getattr(values, name), -32, 32,
                           decimals=1, step=.5, suffix=' px')
         columns = settings.parameter_columns(row, 3)
         for column, label, name, limit, suffix in zip(columns,
                 ('色相', '饱和度', '明度'), ('hue', 'saturation', 'brightness'), (180, 100, 100), ('°', '%', '%')):
             settings.spin(column, label, prefix+name, getattr(values, name), -limit, limit, step=1, suffix=suffix)
-            settings.controls[prefix+name].setToolTip('相对原图的增量，0 保持原色；灰白区域不受色相和饱和度影响')
         settings.controls[prefix+'enabled'].toggled.connect(settings.sync_dependencies)
         settings.outfit_part_groups[prefix] = group
         layout.addWidget(group)

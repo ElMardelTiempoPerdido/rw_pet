@@ -3,13 +3,14 @@
 参考 OracleGraphics.Gown / UbilicalCord / GenericBodyPart。原版房间中的长线
 改为底座供线并允许小幅越界；局部视觉重力随漫游渐变，限幅与阻尼适配窄活动带。
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import atan2, cos, degrees, pi, sin, sqrt
 
 from ...shared.geometry import Vec2
 from ..config import ROBE_LENGTH_ANCHOR, LEG_LENGTH_DEFAULT
 from ..motion.cape import CapeMotion, motion_shape
 from ..motion.legs import LegMotion
+from ..motion.petting_sway import PettingSway
 from ..motion.prince_robe import PrinceRobe, upper_cloth_point
 from .cords import OracleCords
 from .legs import LegShape
@@ -206,10 +207,12 @@ class OracleAppearance:
     def __init__(self, scene):
         self.gravity_scale = scene.pose.gravity_scale
         self.sway = self.previous_sway = self.sway_velocity = 0.
+        self.petting_sway = PettingSway()
         self.waist_angle = self.previous_waist_angle = self.waist_velocity = 0.
         self.last_body_velocity = scene.body.chunks[0].velocity
         self.upper = scene.body.chunks[0].position
         self.direction = scene.body.direction
+        self.base_upper, self.base_direction = self.upper, self.direction
         self.lower = self.upper - self.direction * 9
         self.head = SoftPoint.at(scene.head.position)
         self.neck_extension = scene.head.neck_extension
@@ -362,19 +365,56 @@ class OracleAppearance:
 
     def waist_direction(self, direction, alpha=1.):
         angle = self.previous_waist_angle+(self.waist_angle-self.previous_waist_angle)*alpha
-        return rotate(direction, angle)
+        return rotate(direction, angle-self.petting_sway.sample(alpha))
+
+    def waist_origin(self, upper, direction, alpha=1.):
+        base = rotate(direction, -self.petting_sway.sample(alpha))
+        origin = upper-(direction-base)*PettingSway.PIVOT_DEPTH
+        return origin-self.waist_direction(direction, alpha)*9
+
+    def body_frame(self, scene, alpha=1.):
+        """绘制、附件和命中图共用的上身姿态，不回写导航质点"""
+        upper, lower = [p.previous_position.lerp(p.position, alpha) for p in scene.body.chunks]
+        angle = self.previous_sway+(self.sway-self.previous_sway)*alpha
+        direction = rotate(normalized(upper-lower), angle)
+        return self.petting_sway.frame(upper, direction, self.petting_sway.sample(alpha))
+
+    def cloth_sway_point(self, position, upper, direction, angle):
+        """腰部以下不主动侧摆，上身连续过渡到肩部的完整倾角"""
+        if angle == 0:
+            return position
+        delta = position-upper
+        height = delta.x*direction.x+delta.y*direction.y
+        weight = max(0., min(1., (height+PettingSway.PIVOT_DEPTH)/PettingSway.PIVOT_DEPTH))
+        if weight == 0:
+            return position
+        weight = weight*weight*(3-2*weight)
+        pivot = upper-direction*PettingSway.PIVOT_DEPTH
+        return pivot+rotate(position-pivot, angle*weight)
+
+    def prince_frame(self, upper=None, direction=None, alpha=1.):
+        upper = self.upper if upper is None else upper
+        direction = self.direction if direction is None else direction
+        angle = self.petting_sway.sample(alpha)
+        base = rotate(direction, -angle)
+        origin = upper-(direction-base)*PettingSway.PIVOT_DEPTH
+        frame = self.prince_posture.frame(origin, base, alpha)
+        if angle == 0:
+            return frame
+        return replace(frame, points=tuple(self.cloth_sway_point(p, origin, base, angle)
+                                           for p in frame.points))
 
     def step_waist(self):
         """只读衣袍中下段的整体朝向，平滑跟随；不反向驱动衣袍或导航。"""
         n, center = self.CLOTH_DIVS, self.CLOTH_DIVS//2
         # 避开自由下摆和两侧边缘，平均九点，防止一处褶皱让下身来回摇摆。
         rows = (round((n-1)*.6), round((n-1)*.7), round((n-1)*.8))
-        samples = [self.cloth[y*n+x].position-self.upper
+        samples = [self.cloth[y*n+x].position-self.base_upper
                    for y in rows for x in (center-1, center, center+1)]
         delta = Vec2(sum(p.x for p in samples), sum(p.y for p in samples))*(1/len(samples))
-        side = perpendicular(self.direction)
+        side = perpendicular(self.base_direction)
         across = delta.x*side.x+delta.y*side.y
-        down = -(delta.x*self.direction.x+delta.y*self.direction.y)
+        down = -(delta.x*self.base_direction.x+delta.y*self.base_direction.y)
         # 强烈折回时仍保留向脚方向，避免中心线穿过胸部后发生翻转。
         target = atan2(-across, max(6., down))*self.WAIST_FOLLOW
         target = max(-self.WAIST_MAX_ANGLE, min(self.WAIST_MAX_ANGLE, target))
@@ -384,7 +424,7 @@ class OracleAppearance:
         self.waist_angle = max(-self.WAIST_MAX_ANGLE,
                               min(self.WAIST_MAX_ANGLE, self.waist_angle+speed))
         self.waist_velocity = self.waist_angle-self.previous_waist_angle
-        self.lower = self.upper-self.waist_direction(self.direction)*9
+        self.lower = self.waist_origin(self.upper, self.direction)
 
     def configure_cloth(self, length, shape=None):
         """中央长度、下摆张开和底边弧度独立；胸肩只影响衣袍上部两侧"""
@@ -439,7 +479,8 @@ class OracleAppearance:
         self.prince_posture = scene.prince_posture
         if self.neck_extension != scene.head.neck_extension or posture_changed:
             # 暂停切换角色时也立即更新真实绘制/命中点，避免额外颈长只在下一物理帧生效
-            self.head.position = self.upper+rotate(scene.head.position-self.upper, self.sway)
+            self.head.position = self.upper+rotate(scene.head.position-scene.body.chunks[0].position,
+                                                  self.sway+self.petting_sway.angle)
             self.head.previous_position = self.head.position
             self.head.velocity = Vec2()
             self.neck_extension = scene.head.neck_extension
@@ -497,12 +538,16 @@ class OracleAppearance:
 
     def cloth_goals(self):
         if self.prince_posture is not None:
-            frame = self.prince_posture.frame(self.upper, self.direction)
+            frame = self.prince_frame()
             return [frame.cloth_point(x, y) for x, y in self._cloth_local]
-        side = perpendicular(self.direction)
+        side = perpendicular(self.base_direction)
         # 原版 IdealPosForPoint：领半宽 5、下摆半宽 11、中央下摆长 18*1.35。
-        return [Vec2(self.upper.x+side.x*x+self.direction.x*y,
-                     self.upper.y+side.y*x+self.direction.y*y) for x, y in self._cloth_local]
+        goals = [Vec2(self.base_upper.x+side.x*x+self.base_direction.x*y,
+                      self.base_upper.y+side.y*x+self.base_direction.y*y) for x, y in self._cloth_local]
+        if self.petting_sway.angle == 0:
+            return goals
+        return [self.cloth_sway_point(p, self.base_upper, self.base_direction, self.petting_sway.angle)
+                for p in goals]
 
     def necklace_anchors(self):
         side = perpendicular(self.direction)
@@ -596,6 +641,7 @@ class OracleAppearance:
         self.sync_shape(scene)
         self.sync_cords(scene)
         self.sync_cape(scene)
+        self.petting_sway.step(scene)
         # 转动量只来自主跨度变化；固定 40 Hz 更新，静止不空转，绘制只插值。
         spans = self.arm_spans(scene)
         self.previous_cog_turns = self.cog_turns.copy()
@@ -606,7 +652,7 @@ class OracleAppearance:
                   scene.head.position, scene.look_direction, *(j.position for j in scene.arm.joints))
         gravity = scene.pose.gravity_scale
         gravity_changed = abs(gravity-self.gravity_scale) > 1e-9
-        reacting = (scene.drag_reactions.gesturing or scene.projection.busy
+        reacting = (scene.drag_reactions.gesturing or scene.projection.busy or scene.cursor_strike.busy or self.petting_sway.moving
                     or any(hand.reach_weight > 0 for hand in self.hands))
         cape_settled = self.cape_motion is None or self.cape_motion.settled
         robe_settled = self.prince_robe is None or self.prince_robe.settled
@@ -638,16 +684,24 @@ class OracleAppearance:
             # 固定物理步内收敛，主画面、放大镜和命中图共用；新加速仍能立即激发摆动。
             self.sway = self.sway_velocity = 0.
         self.last_body_velocity = upper.velocity
-        self.upper = upper.position
-        self.direction = rotate(scene.body.direction, self.sway)
-        self.head.pin(self.upper + rotate(scene.head.position-self.upper, self.sway))
+        old_offset = self.upper-self.base_upper
+        self.base_upper = upper.position
+        self.base_direction = rotate(scene.body.direction, self.sway)
+        self.upper, self.direction = self.petting_sway.frame(self.base_upper, self.base_direction,
+                                                            self.petting_sway.angle)
+        self.head.pin(self.upper+rotate(scene.head.position-self.base_upper,
+                                       self.sway+self.petting_sway.angle))
+        if self.prince_posture is not None and self.petting_sway.moving:
+            self.head.position = self.prince_frame().points[-1]
+            self.head.velocity = self.head.position-self.head.previous_position
+        host_velocity = upper.velocity+(self.upper-self.base_upper)-old_offset
         self.step_face_pose(scene.look_direction)
         reactions = scene.drag_reactions.hand_forces(self, scene.drag.controller.pointer)
         for index, (hand, force, extra) in enumerate(zip(self.hands, self.hand_forces(), reactions)):
             weight = scene.drag_reactions.hand_weight(index)
             shoulder = hand.shoulder(self.upper, self.direction, index)
-            hand.step(self.upper, upper.velocity, force+extra, shoulder=shoulder, weight=weight)
-            hand.constrain_swing(self.upper, self.direction, index, upper.velocity, weight)
+            hand.step(self.upper, host_velocity, force+extra, shoulder=shoulder, weight=weight)
+            hand.constrain_swing(self.upper, self.direction, index, host_velocity, weight)
         if self.cape_motion is not None:
             self.cape_motion.step(self.upper, self.direction, tuple(h.position for h in self.hands),
                                   continuous_move=scene.drag.active and scene.drag.responsiveness > .5)

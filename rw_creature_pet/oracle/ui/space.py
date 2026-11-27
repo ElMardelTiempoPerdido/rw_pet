@@ -23,15 +23,15 @@ def screen_space(screen, scale, arm, fraction, edges):
 
 
 def space_description(info, scale):
-    text = tr('当前 {scale:g}× 对应约 {width:.0f} × {height:.0f} 逻辑像素',
-              scale=scale, width=info.width, height=info.height)
+    text = tr('当前{scale:g}×',
+              scale=scale)
     if not info.baseline_fits:
-        text += '\n'+tr('此空间不适合机械臂 75% 与活动带 20% 的组合')
-    text += '\n'+tr('当前组合可用' if info.valid else '当前组合空间不足，无法按所选倍率应用')
+        text += '\n'+tr('当前机械臂/活动带缩放组合空间不足，无法按所选倍率应用')
+    text += '\n'+tr('当前机械臂/活动带缩放组合可用' if info.valid else '当前机械臂/活动带缩放组合空间不足，无法按所选倍率应用')
     recommendation = info.recommendation
     if recommendation is not None:
         arm, band = recommendation
-        text += tr('；建议机械臂 {arm:g}%，活动带 {band:g}%', arm=round(arm*100, 2), band=round(band*100, 1))
+        text += tr('...建议机械臂{arm:g}%，活动带{band:g}%', arm=round(arm*100, 2), band=round(band*100, 1))
     else:
-        text += tr('；建议降低显示倍率以留出活动余量')
+        text += tr('...建议降低显示倍率以留出活动余量')
     return text

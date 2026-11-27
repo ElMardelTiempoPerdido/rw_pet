@@ -1,41 +1,42 @@
-# 资源来源与设置影响清单 v1
-# origins 是内容来源；sources 是当前交付位置，不能据 origins 推断运行时 DLC 要求
-# required 仅用于正常桌宠启动；调试场景的几何降级由现有入口处理
-# loader/check 为维护说明，不执行其中字符串，也不以文件存在代替加载成功
+# 资源来源与设置影响清单
+# origins:内容来源
+# sources:当前位置
+# required:用于正常桌宠启动
+# loader/check:维护说明
 format_version = 1
 required = ["main_atlas"]
 
 [origins.base_game]
-title = "Rain World 游戏本体"
+title = "游戏本体"
 kind = "base_game"
 [origins.downpour]
 title = "Downpour"
 kind = "dlc"
-notes = "当前没有必须从 Downpour 单独获取的已引用资源；保留来源 ID 供后续扩展"
+notes = "当前没有必须从downpour单独获取的已引用资源"
 [origins.watcher]
 title = "The Watcher"
 kind = "dlc"
 [origins.hunter_expansion]
-title = "Hunter Expansion 猎手拓展"
+title = "hunter expansion 猎手拓展"
 kind = "mod"
-notes = "模组 ID Quaeledy.hunterexpansion，创意工坊 ID 3186608452；只读取本地 WAV，不要求模组启用、前置模组或在线订阅状态"
+notes = "模组ID=Quaeledy.hunterexpansion，创意工坊ID=3186608452"
 [origins.project_bundle]
 title = "桌宠随包素材"
 kind = "bundle"
-notes = "表示交付位置，不代表对原始素材版权或角色设定归属的判断"
+notes = ""
 [origins.user]
 title = "用户提供的本地素材"
 kind = "user"
 
 [resources.main_atlas]
-title = "rainWorld 主图集与帧映射"
+title = "rainworld主图集与帧映射"
 origins = ["base_game"]
 delivery = "extract"
 loader = "rw_creature_pet.shared.atlas:extract_atlas / Atlas"
-check = "同名 Texture2D 与 TextAsset 均可读取；图像和 JSON 帧映射完整，调用的 sprite 均存在"
-missing = "正常桌宠启动需要此资源；部分调试入口降级为几何预览"
+check = "同名Texture2D与TextAsset均可读取，图像和JSON帧映射完整，调用的sprite均存在"
+missing = "正常桌宠启动需要此资源，部分调试入口降级为几何预览"
 cache = "%LOCALAPPDATA%/rw_creature_pet/atlases/<容器路径、大小、mtime 指纹>/rainWorld.png + rainWorld.json"
-notes = "即使已有缓存，当前 extract_atlas 仍要求原始容器存在；game_dir 的文件存在校验只是初筛"
+notes = "即使已有缓存，也要求原始容器存在"
 [[resources.main_atlas.sources]]
 origin = "base_game"
 root = "game"
@@ -49,7 +50,7 @@ title = "珍珠单字符投影遮罩"
 origins = ["base_game"]
 delivery = "extract"
 loader = "rw_creature_pet.oracle.pearls.glyphs:load_pearl_glyphs"
-check = "glyphs 为 750×15 纹理；15px 单元，使用前 14 个字形；红通道转透明遮罩"
+check = "glyphs为750×15纹理；15px单元，使用前14个字形；红通道转透明遮罩"
 missing = "只缺少字符投影，珍珠实体、矩阵、环绕及普通阅读仍可工作"
 cache = "主图集缓存目录/pearl-glyphs-mask-v1.png"
 [[resources.pearl_glyphs.sources]]
@@ -61,12 +62,12 @@ objects = ["Texture2D:glyphs"]
 [resources.scan_images]
 unavailable_message = "扫描投影图片缺失或损坏"
 recovery_hint = "请检查游戏文件完整性，然后重新检查资源"
-title = "蛞蝓猫脑部扫描投影两帧"
+title = "锅鱼猫脑部扫描投影两帧"
 origins = ["base_game"]
 delivery = "files"
 loader = "rw_creature_pet.oracle.effects.projection_assets:prepare_projection"
-check = "两张 PNG 均可解码且各为 250×350，裁取中央 200×300"
-missing = "扫描投影不可用；其余拖动、摆手和语音反应不受影响"
+check = "两张png均可解码且各为250×350，裁取中央200×300"
+missing = "扫描投影不可用"
 cache = "启动时载入内存，无磁盘派生缓存"
 [[resources.scan_images.sources]]
 origin = "base_game"
@@ -74,75 +75,75 @@ root = "game"
 paths = ["RainWorld_Data/StreamingAssets/illustrations/aiimg3a.png", "RainWorld_Data/StreamingAssets/illustrations/aiimg3b.png"]
 
 [resources.bell_voice]
-unavailable_message = "Bell 语音资源不可用"
-recovery_hint = "请检查 Watcher 内容或本地 Bell 语音目录，然后重新检查资源"
+unavailable_message = "bell语音资源不可用"
+recovery_hint = "请检查观望者dlc音效资源，然后点击重新检查资源"
 title = "Bell 采访语音片段"
 origins = ["watcher"]
 delivery = "resolved"
 loader = "rw_creature_pet.oracle.audio.assets:prepare_bell_voice"
-check = "以准备函数返回的片段与错误为准；自动提取检查完整双声道 16bit WAV、切片帧数及 SHA256；指定目录目前只检查十个预期文件存在，实际解码仍可能失败"
-missing = "bell 语音选项不可用，不阻止启动、摆手、阅读或其他事件；none 始终可选"
+check = "以准备函数返回的片段与错误为准；自动提取检查完整双声道16bit WAV、切片帧数及SHA256"
+missing = "bell语音选项不可用"
 cache = "%LOCALAPPDATA%/rw_creature_pet/voices/bell-<源文件、处理版本及增益指纹>/，只缓存十段片段与 manifest.json"
-notes = "v3 在切片后统一应用 0.2 倍振幅；完整且来源匹配的 v2 缓存转换一次，旧文件不变。进程内复用结果，显式重新检查允许重试。显式 voice_directory 优先，普通自定义文件不自动降音量；可验证的受管 v2 目录使用升级副本。非旧版兼容路径缺文件时不回退；auto 或失效的旧版 bell-clips 路径走游戏提取。不得仅凭 Watcher 目录、共用音效包或同名占位 WAV 判为可用。选择语音与角色名称无关"
+notes = "v3在切片后统一应用0.2倍振幅，如果显式指定了voice_directory则优先使用"
 [[resources.bell_voice.sources]]
 origin = "user"
 root = "setting"
 paths = ["oracle.voice_directory"]
-notes = "当前为 Bell 专用覆盖目录，十个文件名由 BELL_VOICE_CLIPS 定义；不是尚未实现的通用语音目录扫描功能"
+notes = "bell专用覆盖目录，十个文件名由BELL_VOICE_CLIPS定义"
 [[resources.bell_voice.sources]]
 origin = "watcher"
 root = "game"
 paths = ["RainWorld_Data/StreamingAssets/loadedsoundeffects/RWTW_ATalkShow.wav", "RainWorld_Data/StreamingAssets/AssetBundles/loadedsoundeffects"]
 objects = ["container basename:rwtw_atalkshow.wav", "AudioClip:RWTW_ATalkShow"]
-notes = "先尝试有效独立 WAV，再查 AssetBundle；这两个路径是加载器规定的候选，不是全部必需文件"
+notes = "先尝试有效独立WAV，再检查AssetBundle"
 
 [resources.moon_voice]
-unavailable_message = "Moon 语音资源不可用"
+unavailable_message = "moon语音资源不可用"
 recovery_hint = "请检查游戏本体音效资源，然后重新检查资源"
-title = "Moon Chat 语音片段"
+title = "moon的chat语音片段"
 origins = ["base_game"]
 delivery = "extract"
 loader = "rw_creature_pet.oracle.audio.chat_assets:prepare_chat_voices"
-check = "五段 Chat 均须可解码为完整 16bit PCM WAV；缓存验证源文件指纹、帧数及 SHA256"
-missing = "仅 moon 语音选项不可用；不阻止启动或其他语音"
+check = "五段chat均须可解码为完整16bit PCM WAV；缓存验证源文件指纹、帧数及SHA256"
+missing = "仅moon语音选项不可用"
 cache = "%LOCALAPPDATA%/rw_creature_pet/voices/moon-<源文件与版本指纹>/"
-notes = "只使用 MoonChat1～5，不包含 MoonProtest 和 MoonPain；不受 Bell 专用 voice_directory 影响"
+notes = "只使用MoonChat1～5"
 [[resources.moon_voice.sources]]
 origin = "base_game"
 root = "game"
 paths = ["RainWorld_Data/StreamingAssets/loadedsoundeffects/MoonChat1.wav", "RainWorld_Data/StreamingAssets/loadedsoundeffects/MoonChat2.wav", "RainWorld_Data/StreamingAssets/loadedsoundeffects/MoonChat3.wav", "RainWorld_Data/StreamingAssets/loadedsoundeffects/MoonChat4.wav", "RainWorld_Data/StreamingAssets/loadedsoundeffects/MoonChat5.wav", "RainWorld_Data/StreamingAssets/AssetBundles/loadedsoundeffects"]
 objects = ["AudioClip:MoonChat1", "AudioClip:MoonChat2", "AudioClip:MoonChat3", "AudioClip:MoonChat4", "AudioClip:MoonChat5"]
-notes = "逐段优先有效独立 WAV，否则从同名 AudioClip 提取；0 字节占位文件不算可用"
+notes = "逐段优先有效独立WAV，否则从同名AudioClip提取"
 
 [resources.pebbles_voice]
-unavailable_message = "Pebbles 语音资源不可用"
+unavailable_message = "pebbles语音资源不可用"
 recovery_hint = "请检查游戏本体音效资源，然后重新检查资源"
-title = "Pebbles Chat 语音片段"
+title = "pebbles语音片段"
 origins = ["base_game"]
 delivery = "extract"
 loader = "rw_creature_pet.oracle.audio.chat_assets:prepare_chat_voices"
-check = "五段 Chat 均须可解码为完整 16bit PCM WAV；缓存验证源文件指纹、帧数及 SHA256"
-missing = "仅 pebbles 语音选项不可用；不阻止启动或其他语音"
+check = "五段chat均须可解码为完整 16bit PCM WAV；缓存验证源文件指纹、帧数及SHA256"
+missing = "仅pebbles语音选项不可用"
 cache = "%LOCALAPPDATA%/rw_creature_pet/voices/pebbles-<源文件与版本指纹>/"
-notes = "只使用 PebblesChat1～5，不受 Bell 专用 voice_directory 影响"
+notes = "只使用PebblesChat1～5"
 [[resources.pebbles_voice.sources]]
 origin = "base_game"
 root = "game"
 paths = ["RainWorld_Data/StreamingAssets/loadedsoundeffects/PebblesChat1.wav", "RainWorld_Data/StreamingAssets/loadedsoundeffects/PebblesChat2.wav", "RainWorld_Data/StreamingAssets/loadedsoundeffects/PebblesChat3.wav", "RainWorld_Data/StreamingAssets/loadedsoundeffects/PebblesChat4.wav", "RainWorld_Data/StreamingAssets/loadedsoundeffects/PebblesChat5.wav", "RainWorld_Data/StreamingAssets/AssetBundles/loadedsoundeffects"]
 objects = ["AudioClip:PebblesChat1", "AudioClip:PebblesChat2", "AudioClip:PebblesChat3", "AudioClip:PebblesChat4", "AudioClip:PebblesChat5"]
-notes = "逐段优先有效独立 WAV，否则从同名 AudioClip 提取；两套 Chat 共用一次音效包读取"
+notes = "逐段优先有效独立WAV，否则从同名AudioClip提取"
 
 [resources.prince_voice]
-unavailable_message = "Prince 语音资源不可用"
-recovery_hint = "请检查 Watcher 音效资源，然后重新检查资源"
-title = "Prince Talk 语音片段"
+unavailable_message = "prince语音资源不可用"
+recovery_hint = "请检查观望者dlc音效资源，然后点击重新检查资源"
+title = "prince语音片段"
 origins = ["watcher"]
 delivery = "extract"
 loader = "rw_creature_pet.oracle.audio.chat_assets:prepare_chat_voices"
-check = "22 段 Talk 均须可解码为完整 16bit PCM WAV；缓存验证源文件指纹、帧数及 SHA256"
-missing = "仅 prince 语音选项不可用；保留角色选择，不阻止启动或其他语音"
+check = "22段talk均须可解码为完整 16bit PCM WAV；缓存验证源文件指纹、帧数及SHA256"
+missing = "仅prince语音选项不可用"
 cache = "%LOCALAPPDATA%/rw_creature_pet/voices/prince-<源文件与版本指纹>/"
-notes = "试听确认的 01～22；只使用 Prince_Talk，不包含移动、关节、印记或房间提示音效；不受 Bell 专用 voice_directory 影响"
+notes = "只使用Prince_Talk"
 [[resources.prince_voice.sources]]
 origin = "watcher"
 root = "game"
@@ -195,85 +196,85 @@ objects = [
     "AudioClip:RWTW_PrinceTalk1_21",
     "AudioClip:RWTW_PrinceTalk1_22",
 ]
-notes = "逐段优先有效独立 WAV，否则从同名 AudioClip 提取；0 字节占位文件不算可用，不以 DLC 目录存在代替素材校验"
+notes = "逐段优先有效独立WAV，否则从同名AudioClip提取"
 
 [resources.sig_voice]
-unavailable_message = "未找到完整可用的猎手拓展 Sig 对话语音"
-recovery_hint = "请安装或修复 Hunter Expansion 后重新检查资源，无需在游戏中启用模组"
-title = "Sig 日常对话语音"
+unavailable_message = "未找到完整可用的猎手拓展sig对话语音"
+recovery_hint = "请安装或修复猎手拓展mod，然后重新检查资源"
+title = "sig日常对话语音"
 origins = ["hunter_expansion"]
 delivery = "files"
 loader = "rw_creature_pet.oracle.audio.mod_assets:prepare_sig_voice"
-check = "两段 ShortDialogue 和三段 LongDialogue 均须为完整可读取的 16bit PCM WAV"
-missing = "仅 sig 语音选项不可用；保留角色选择，不阻止启动或其他语音"
-cache = "直接读取本地模组 WAV，不复制缓存；重新检查资源时再次验证原文件"
-notes = "从所选游戏的 StreamingAssets/mods 和 Steam 各库 workshop/content/312520/3186608452 定位；newest 优先于根目录。同一副本须提供全部五段，损坏副本不遮蔽另一份完整安装；不受 Bell 的 voice_directory 影响"
+check = "两段ShortDialogue和三段LongDialogue均须为完整可读取的16bit PCM WAV"
+missing = "仅sig语音选项不可用"
+cache = "直接读取本地模组WAV"
+notes = "从所选游戏的StreamingAssets/mods和Steam各库workshop/content/312520/3186608452定位，newest优先于根目录"
 [[resources.sig_voice.sources]]
 origin = "hunter_expansion"
 root = "mod"
 paths = ["soundeffects/NSH-ShortDialogue-1.wav", "soundeffects/NSH-ShortDialogue-2.wav", "soundeffects/NSH-LongDialogue-1.wav", "soundeffects/NSH-LongDialogue-2.wav", "soundeffects/NSH-LongDialogue-3.wav"]
-notes = "路径相对于查找到的 Hunter Expansion 模组资源目录；不使用 Attacked、Break、Recover"
+notes = "路径相对于查找到的Hunter Expansion模组资源目录"
 
 [resources.pearl_playback_curve]
-unavailable_message = "珍珠播放动画数据缺失或损坏"
-recovery_hint = "请重新解压完整的桌宠程序包，无需安装 DLC"
+unavailable_message = "音乐珍珠播放特效数据缺失或损坏"
+recovery_hint = "请重新解压完整的桌宠程序包"
 title = "珍珠播放动画预生成强度曲线"
 origins = ["watcher"]
 delivery = "bundled"
 loader = "rw_creature_pet.oracle.pearls.playback_assets:load_pearl_playback"
-check = "manifest 格式版本、SHA256、float32 一维数组与样本数一致"
-missing = "包内数据损坏时仅播放动画不可用，普通阅读仍可进行"
-notes = "来源曲目 RW_121 - Soft Gesture；运行时只读取随包曲线，不读取游戏音乐，不依赖安装 Watcher，不播放该原曲；开发用重新生成工具不属于运行时依赖"
+check = "manifest格式版本、SHA256、float32一维数组与样本数一致"
+missing = "仅播放动画不可用"
+notes = "来源曲目RW_121 - Soft Gesture"
 [[resources.pearl_playback_curve.sources]]
 origin = "project_bundle"
 root = "package"
 paths = ["oracle/pearls/data/playback/manifest.json", "oracle/pearls/data/playback/strength.npy"]
 
 [resources.prince_visuals]
-title = "Prince 头部与衣袍贴图"
+title = "prince头部与衣袍贴图"
 origins = ["project_bundle"]
 delivery = "bundled"
 loader = "rw_creature_pet.oracle.graphics.prince / rw_creature_pet.oracle.prince_assets:robe_layout"
-check = "PNG 可解码；两张衣袍贴图尺寸匹配、有效轮廓非空"
-missing = "Prince 对应外观素材损坏；当前绘制路径不保证统一降级，需要资源状态接入时单独处理"
-notes = "不从游戏或 DLC 提取；角色的眼睛、手部、套装能力差异不属于资源缺失"
+check = "png可解码，两张衣袍贴图尺寸匹配、有效轮廓非空"
+missing = "prince对应外观素材损坏"
+notes = ""
 [[resources.prince_visuals.sources]]
 origin = "project_bundle"
 root = "package"
 paths = ["skin/prince/prince_head_petals.png", "skin/prince/prince_lower_robe_1.png", "skin/prince/prince_lower_robe_2.png"]
 
 [resources.prince_layout]
-title = "Prince 触须布局与物理配置"
+title = "prince香菇触手布局与物理配置"
 origins = ["project_bundle"]
 delivery = "bundled"
 loader = "rw_creature_pet.oracle.prince_tentacles"
-check = "TOML 可读取且通过现有触须配置校验"
-missing = "由现有触须配置加载器处理，不属于 DLC 缺失"
+check = "toml可读取且通过现有触手配置校验"
+missing = "由触手配置加载器处理"
 [[resources.prince_layout.sources]]
 origin = "project_bundle"
 root = "package"
 paths = ["skin/prince/tentacles.toml"]
 
 [resources.friend_head]
-title = "朋友？监视者头部贴图"
+title = "朋友？头部贴图"
 origins = ["project_bundle"]
 delivery = "bundled"
 loader = "rw_creature_pet.overseer.graphics.friend.head / rw_creature_pet.shared.petal_head"
-check = "头部 PNG 可解码并可构建花瓣投影表面"
-missing = "仅影响朋友？形态；不据此禁用普通监视者"
-notes = "当前读取随包 PNG，外观题材不等于运行时需要 Watcher"
+check = "头部png可解码并可构建花瓣投影表面"
+missing = "仅影响朋友？形态"
+notes = "读取随包png"
 [[resources.friend_head.sources]]
 origin = "project_bundle"
 root = "package"
 paths = ["skin/friend/friend_head_2x.png"]
 
 [resources.maid_images]
-title = "女仆套装五个部件的三档密度贴图"
+title = "女仆套装五个部件的三档缩放贴图"
 origins = ["project_bundle"]
 delivery = "bundled"
 loader = "rw_creature_pet.oracle.graphics.outfit_definition:MAID / outfits:load_outfit_image"
-check = "选中部件所需 PNG 可解码；完整套装应包含所有 1x、1.5x、2x 资源"
-missing = "只影响套装对应部件或密度；未绘制的部件不应使整个人偶不可用"
+check = "选中部件所需PNG可解码；完整套装包含所有1x、1.5x、2x资源"
+missing = "只影响套装对应部件或缩放"
 [[resources.maid_images.sources]]
 origin = "project_bundle"
 root = "package"
@@ -286,13 +287,13 @@ paths = [
 ]
 
 [resources.custom_images]
-title = "角色自定义 PNG 部件"
+title = "角色自定义png部件"
 origins = ["user"]
 delivery = "configured"
 loader = "rw_creature_pet.oracle.graphics.face_assets:read_face_png / rw_creature_pet.presets.appearance:image_paths"
-check = "每个已启用且使用 PNG 的槽位独立检查格式、尺寸、动画和文件大小；预设引用先校验目录边界"
-missing = "报告具体角色与具体槽位；不能整体禁用自定义主体，也不能把其他角色的贴图混入当前角色"
-notes = "下列路径是配置引用，不是固定磁盘路径；耳机几何形状无需 PNG；角色目录 original/appearance 中的素材按现有共享与恢复流程管理"
+check = "每个已启用且使用png的槽位独立检查格式、尺寸、动画和文件大小"
+missing = "报告具体角色与具体槽位"
+notes = "耳机使用几何形状则无需png文件，角色目录original/appearance中的素材按现有共享与恢复流程管理"
 [[resources.custom_images.sources]]
 origin = "user"
 root = "setting"
@@ -310,20 +311,20 @@ title = "设置面板像素字体"
 origins = ["project_bundle"]
 delivery = "bundled"
 loader = "rw_creature_pet.oracle.ui.settings_style"
-check = "Qt 可加载随包 TTF"
-missing = "当前 settings_font_family 加载失败会抛出 RuntimeError，可能阻止设置面板打开；属于程序包完整性问题，不是 DLC 缺失"
+check = "Qt可加载随包TTF"
+missing = "settings_font_family加载失败会抛出RuntimeError，可能阻止设置面板打开"
 [[resources.ui_font.sources]]
 origin = "project_bundle"
 root = "package"
 paths = ["fonts/WenQuanYi Bitmap Song 14px.ttf"]
 
 [resources.ui_icons]
-title = "程序与托盘图标"
+title = "托盘图标"
 origins = ["project_bundle"]
 delivery = "bundled"
 loader = "rw_creature_pet.oracle.ui.desktop / packaging"
-check = "PNG 可解码"
-missing = "图标外观受影响，不关联 DLC 或人偶行为"
+check = "png可解码"
+missing = "图标外观受影响"
 [[resources.ui_icons.sources]]
 origin = "project_bundle"
 root = "package"
@@ -334,14 +335,14 @@ title = "界面翻译"
 origins = ["project_bundle"]
 delivery = "bundled"
 loader = "rw_creature_pet.i18n"
-check = "Qt 可加载 QM；Qt 自带对话框翻译另由 PySide6 或打包工具提供"
-missing = "翻译不可用时显示源语言，不影响资源或行为"
+check = "Qt可加载QM，Qt自带对话框翻译另由PySide6或打包工具提供"
+missing = "翻译不可用时显示源语言"
 [[resources.ui_translations.sources]]
 origin = "project_bundle"
 root = "package"
 paths = ["translations/en.qm"]
 
-# features.resources 为正常运行基础上的额外需求；不隐式沿 origins 扩展依赖
+# features.resources 为正常运行基础上的额外需求
 [features.lizard_visuals]
 title = "白蜥蜴外观"
 resources = ["main_atlas"]
@@ -365,7 +366,7 @@ sprites = [
 title = "人偶通用外观、机械臂与线缆"
 resources = ["main_atlas"]
 sprites = ["Circle20", "pixel", "haloGlyph-1", "MirosLegSmallPart", "deerEyeB", "CentipedeSegment", "JetFishEyeA", "tinyStar"]
-notes = "SPRITES 当前在构造 renderer 时全部预取；haloGlyph-1 用于手脚贴图，不是程序光环依赖"
+notes = "SPRITES当前在构造renderer时全部预取，haloGlyph-1用于手脚贴图"
 [features.overseer_standard]
 title = "普通监视者外观"
 resources = ["main_atlas"]
@@ -381,39 +382,39 @@ resources = ["pearl_glyphs"]
 title = "拖动时扫描投影事件"
 resources = ["scan_images"]
 [features.voice_bell]
-title = "Bell 语音播放"
+title = "bell语音播放"
 resources = ["bell_voice"]
 [features.voice_moon]
-title = "Moon 语音播放"
+title = "moon语音播放"
 resources = ["moon_voice"]
 [features.voice_pebbles]
-title = "Pebbles 语音播放"
+title = "pebbles语音播放"
 resources = ["pebbles_voice"]
 [features.voice_sig]
-title = "Sig 语音播放"
+title = "sig语音播放"
 resources = ["sig_voice"]
 [features.voice_prince]
-title = "Prince 语音播放"
+title = "prince语音播放"
 resources = ["prince_voice"]
 [features.voice_none]
 title = "不使用语音"
 resources = []
 [features.pearl_playback]
-title = "珍珠播放动画与气泡"
+title = "音乐珍珠播放特效"
 resources = ["main_atlas", "pearl_playback_curve"]
 sprites = ["LizardBubble6"]
 [features.halo]
 title = "光环及电弧"
 resources = []
-notes = "计算绘制，不加载原版着色器或音频；缺少扫描图、glyphs、Bell 语音均不影响光环"
+notes = "通过程序计算绘制"
 [features.drag_reactions]
 title = "拖动摆手、睁眼等身体反应"
 resources = []
 [features.prince]
-title = "Prince 主体"
+title = "prince主体"
 resources = ["prince_visuals", "prince_layout"]
 [features.friend]
-title = "朋友？监视者形态"
+title = "朋友？监视者时候"
 resources = ["friend_head"]
 [features.maid]
 title = "女仆套装"
@@ -421,7 +422,7 @@ resources = ["maid_images"]
 [features.custom_images]
 title = "自定义外观贴图槽位"
 resources = ["custom_images"]
-notes = "只供关联反查；可用性应以角色和槽位为实例检查"
+notes = ""
 [features.interface]
 title = "界面字体、图标与翻译"
 resources = ["ui_font", "ui_icons", "ui_translations"]
@@ -434,7 +435,7 @@ title = "游戏目录"
 paths = ["game_dir"]
 features = ["lizard_visuals", "oracle_visuals", "overseer_standard", "pearl_glyphs", "scan_projection", "voice_bell", "voice_moon", "voice_pebbles", "voice_sig", "voice_prince"]
 effect = "related"
-notes = "缺失时仍应允许用户操作此输入框修正路径"
+notes = "缺失时允许用户操作此输入框修正路径"
 [settings.voice_bell]
 title = "使用的语音 - bell"
 paths = ["oracle.voice"]
@@ -459,8 +460,8 @@ paths = ["oracle.voice"]
 features = ["voice_sig"]
 effect = "unavailable"
 option = "sig"
-unavailable_label = "sig（未订阅猎手拓展，暂不可用）"
-notes = "显示文案沿用未订阅提示，实际只要求本地五段对话可用，不检查订阅或启用状态"
+unavailable_label = "sig [未订阅猎手拓展，暂不可用]"
+notes = ""
 [settings.voice_prince]
 title = "使用的语音 - prince"
 paths = ["oracle.voice"]
@@ -478,9 +479,9 @@ title = "语音开关、音量与拖动触发概率"
 paths = ["audio.enabled", "audio.volume", "oracle.drag_reactions.voice_probability", "oracle.drag_reactions.voice_delay_min_seconds", "oracle.drag_reactions.voice_delay_max_seconds", "oracle.drag_reactions.voice_interval_min_seconds", "oracle.drag_reactions.voice_interval_max_seconds"]
 features = ["voice_bell", "voice_moon", "voice_pebbles", "voice_sig", "voice_prince"]
 effect = "related"
-notes = "按当前选择的语音判断；其他语音缺失不影响当前所选语音的参数"
+notes = "按当前选择的语音判断"
 [settings.voice_directory]
-title = "Bell 语音覆盖目录（配置文件项）"
+title = "bell语音覆盖目录（配置文件项）"
 paths = ["oracle.voice_directory"]
 features = ["voice_bell"]
 effect = "related"
@@ -489,7 +490,7 @@ title = "拖动互动总开关"
 paths = ["oracle.drag_reactions.enabled"]
 features = ["drag_reactions", "voice_bell", "voice_moon", "voice_pebbles", "voice_sig", "voice_prince", "scan_projection"]
 effect = "related"
-notes = "素材缺失不能关闭摆手与睁眼等计算动作"
+notes = ""
 [settings.scan_projection]
 title = "扫描投影概率与冷却"
 paths = ["oracle.drag_projection_probability", "oracle.drag_projection_cooldown_seconds", "oracle.drag_reactions.projection_delay_min_seconds", "oracle.drag_reactions.projection_delay_max_seconds", "oracle.drag_reactions.projection_interval_min_seconds", "oracle.drag_reactions.projection_interval_max_seconds", "oracle.drag_reactions.projection_duration_min_seconds", "oracle.drag_reactions.projection_duration_max_seconds", "oracle.drag_reactions.projection_frame_seconds", "oracle.drag_reactions.projection_lift_delay_seconds", "oracle.drag_reactions.projection_move_min_seconds", "oracle.drag_reactions.projection_move_max_seconds"]
@@ -507,23 +508,23 @@ paths = ["oracle.colors.pearl_glyph", "oracle.custom_colors.pearl_glyph", "oracl
 features = ["pearl_glyphs"]
 effect = "unavailable"
 [settings.pearl_playback]
-title = "珍珠播放概率、气泡大小及颜色"
+title = "音乐珍珠概率、特效大小及颜色"
 paths = ["oracle.pearl_playback_probability", "oracle.pearl_bubble_max_size", "oracle.pearl_bubble_color", "oracle.reading.playback_min_seconds", "oracle.reading.playback_max_seconds"]
 features = ["pearl_playback"]
 effect = "unavailable"
 [settings.pearl_layout]
-title = "珍珠矩阵、环绕、固定珠、卫星珠与普通阅读"
+title = "矩阵、环绕、固定、卫星珍珠与阅读"
 paths = ["oracle.pearl_matrix_enabled", "oracle.pearl_matrix_count", "oracle.pearl_orbits_enabled", "oracle.pearl_inner_count", "oracle.pearl_outer_count", "oracle.pearl_fixed_count", "oracle.pearl_satellite_count", "oracle.pearl_follow_width", "oracle.pearl_follow_height", "oracle.pearl_matrix_avoid_radius", "oracle.reading.start_probability", "oracle.reading.attempt_min_seconds", "oracle.reading.attempt_max_seconds", "oracle.reading.notice_min_seconds", "oracle.reading.notice_max_seconds", "oracle.reading.observe_min_seconds", "oracle.reading.observe_max_seconds", "oracle.reading.eye_open_probability", "oracle.reading.matrix_probability", "oracle.reading.approach_weight", "oracle.reading.recall_weight", "oracle.reading.orbit_weight", "oracle.reading.observe_distance", "oracle.reading.recall_distance"]
 features = ["pearls"]
 effect = "related"
-notes = "缺字符投影或播放曲线不应关闭这些功能"
+notes = ""
 [settings.halo]
-title = "光环尺寸及电弧"
+title = "光环及电弧"
 paths = ["oracle.halo_enabled", "oracle.halo_scale", "oracle.halo_arcs_enabled", "oracle.halo_arc_max_count"]
 features = ["halo"]
 effect = "unavailable"
 [settings.prince]
-title = "主体外观 - Prince"
+title = "主体外观 - prince"
 paths = ["oracle.body_appearance"]
 features = ["prince"]
 effect = "unavailable"
@@ -546,13 +547,13 @@ paths = ["oracle.outfit"]
 features = ["maid"]
 effect = "related"
 option = "maid"
-notes = "按启用部件和密度检查，不因一张未使用贴图缺失就禁用整个套装；角色是否支持套装另由能力系统决定"
+notes = "按启用部件和缩放检查"
 [settings.maid_components]
 title = "套装部件开关"
 paths = ["oracle.outfit_settings.maid.head.enabled", "oracle.outfit_settings.maid.lace.enabled", "oracle.outfit_settings.maid.apron.enabled", "oracle.outfit_settings.maid.ribbon_up.enabled", "oracle.outfit_settings.maid.ribbon_down.enabled"]
 features = ["maid"]
 effect = "related"
-notes = "部件的偏移、色调、图层等参数共用相应贴图，没有额外资源需求"
+notes = "部件的偏移、色调、图层等参数共用相应贴图"
 [settings.custom_images]
 title = "自定义贴图路径"
 paths = [
@@ -565,4 +566,4 @@ paths = [
 ]
 features = ["custom_images"]
 effect = "related"
-notes = "逐槽报告错误；保留选择、替换贴图的入口；对应部件的开关和变换参数没有额外资源需求"
+notes = "按槽位报告错误"

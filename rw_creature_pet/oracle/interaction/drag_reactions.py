@@ -7,6 +7,7 @@ from ...interaction.voice import VoiceCue, VoiceCueChannel
 from ...shared.geometry import Vec2
 from ..audio.voice import voice_clips
 from ..effects.projection import OracleProjection
+from .cursor_strike import OracleCursorStrike
 
 
 def smooth(value):
@@ -26,6 +27,7 @@ class OracleDragReactions:
         self.voice_random = Random(seed+2)
         self.voice = VoiceCueChannel()
         self.projection = OracleProjection(seed+3)
+        self.strike = OracleCursorStrike(seed+7)
         self.active = False
         self.gesture = None
         self.weight = self.elapsed = self.duration = self.phase = 0.
@@ -49,6 +51,8 @@ class OracleDragReactions:
 
     @property
     def label(self):
+        if self.strike.busy:
+            return '击落鼠标'
         if self.projection.busy:
             return '展示扫描投影'
         return self.LABELS.get(self.gesture, '放松')
@@ -90,7 +94,7 @@ class OracleDragReactions:
         """显式调试入口；日常运行通过独立的间歇抽签调用。"""
         if kind not in self.LABELS:
             raise ValueError('未知拖动手势')
-        if not scene.config.character.has_hands or self.projection.busy:
+        if not scene.config.character.has_hands or self.projection.busy or self.strike.busy:
             return
         self.gesture = kind
         self.weight = self.elapsed = 0.
@@ -167,6 +171,7 @@ class OracleDragReactions:
         if scene.config.voice == 'none':
             self.voice.cancel()
         if not character.has_hands:
+            self.strike.stop(cancel=True)
             self.gesture = None
             self.weight = 0.
             if self.projection.busy:
@@ -197,7 +202,7 @@ class OracleDragReactions:
                 self.weight = 0.
         if not self.active:
             return
-        if scene.config.character.has_hands and not self.gesturing and not self.projection.busy:
+        if scene.config.character.has_hands and not self.gesturing and not self.projection.busy and not self.strike.busy:
             # 投影独立计时，但仅在双手空闲时尝试；等待期间不积攒多次播放请求
             self.projection_wait -= self.DT
             if self.projection_wait <= 1e-9:
@@ -218,12 +223,16 @@ class OracleDragReactions:
             self._try_voice(scene.config.voice)
 
     def hand_weight(self, index):
+        if self.strike.busy:
+            return self.strike.hand_weight(index)
         if self.projection.busy:
             return self.projection.hand_weight(index)
         return self.weight if self.gesture in ('flutter', 'alternating') or (self.gesture == 'protest' and index == self.hand_index) else 0.
 
     def hand_targets(self, appearance, pointer):
         """目标只在各自肩外的扇形内往返，不把两个正交正弦合成为旋转力。"""
+        if self.strike.busy:
+            return self.strike.hand_targets(appearance)
         if self.projection.busy:
             return self.projection.hand_targets(appearance)
         direction = appearance.direction
@@ -256,7 +265,7 @@ class OracleDragReactions:
         return targets
 
     def hand_forces(self, appearance, pointer):
-        if not self.projection.busy and (not self.gesturing or self.weight == 0):
+        if not self.strike.busy and not self.projection.busy and (not self.gesturing or self.weight == 0):
             return (Vec2(), Vec2())
         result = []
         targets = self.hand_targets(appearance, pointer)

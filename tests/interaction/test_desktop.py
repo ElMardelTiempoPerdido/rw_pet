@@ -93,3 +93,38 @@ class DragInputRecoveryTests(unittest.TestCase):
                 user32.GetAsyncKeyState.assert_called_with(button)
                 user32.GetAsyncKeyState.return_value = 1
                 self.assertFalse(left_button_down())
+
+    def test_detach_releases_puppet_but_keeps_capture_until_release_without_stale_move(self):
+        stopped = []
+        self.window.drag_stopped.connect(lambda: stopped.append(True))
+        self.press()
+        self.assertTrue(self.window.detach_drag())
+        self.adapter.release.assert_called_once_with()
+        self.assertTrue(self.window._captured)
+        self.window.releaseMouse.assert_not_called()
+        self.window.mouseMoveEvent(self.event(QEvent.Type.MouseMove, buttons=Qt.MouseButton.LeftButton))
+        self.window.mousePressEvent(self.event(QEvent.Type.MouseButtonPress,
+            Qt.MouseButton.LeftButton, Qt.MouseButton.LeftButton))
+        self.adapter.move.assert_not_called()
+        self.adapter.press.assert_called_once()
+        self.window.mouseReleaseEvent(self.event(QEvent.Type.MouseButtonRelease, Qt.MouseButton.LeftButton))
+        self.adapter.release.assert_called_once_with()
+        self.window.releaseMouse.assert_called_once()
+        self.assertEqual(stopped, [True])
+        self.assertFalse(self.window._captured or self.window._detached or self.window._release_watch.isActive())
+
+    def test_detached_lost_release_and_suspend_notify_takeover(self):
+        for suspend in (False, True):
+            stopped = Mock()
+            self.window.drag_stopped.connect(stopped)
+            self.press()
+            self.window.detach_drag()
+            if suspend:
+                self.window.suspend()
+                self.adapter.release.assert_called_with(cancel=True)
+            else:
+                with patch('rw_creature_pet.interaction.desktop.left_button_down', return_value=False):
+                    self.window.check_buttons()
+            stopped.assert_called_once_with()
+            self.assertFalse(self.window._captured or self.window._detached)
+            self.window.drag_stopped.disconnect(stopped)

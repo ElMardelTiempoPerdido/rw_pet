@@ -61,7 +61,7 @@ def read_entry(path):
             raise ValueError('角色工作目录格式或 ID 无效')
     original = load_profile(current.path.parent/'original'/MANIFEST)
     if current.id != original.id:
-        raise ValueError('当前角色与 original 的 ID 不一致')
+        raise ValueError('当前角色与original的ID不一致')
     defaults, values = values_from_profile(original), values_from_profile(current)
     info = metadata(current)
     history = deepcopy(info.get('history', []))
@@ -135,7 +135,7 @@ def ensure_workspace(path):
             (staging/'original').rename(original)
         baseline = load_profile(original/MANIFEST)
         if baseline.id != current.id:
-            raise ValueError('当前角色与 original 的 ID 不一致')
+            raise ValueError('当前角色与original的ID不一致')
         if not path.exists():
             # manifest 最后出现，初始化中断后可以继续；发布包不含当前文件
             copy_snapshot(baseline, staging/'current')

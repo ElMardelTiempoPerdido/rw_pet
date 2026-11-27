@@ -16,16 +16,19 @@ from .ui_config import UiConfig
 @dataclass(frozen=True, slots=True)
 class DesktopConfig:
     scale: float = 1.
-    autonomous: bool = True  # Oracle 自主移动；关闭后仍可原地读珠与观察窗口。
-    screen: str = ''  # 空值跟随主屏；GUI 保存显示器身份，不保存易变的列表序号。
+    autonomous: bool = True
+    screen: str = ''  # 空值跟随主屏 GUI保存显示器身份
+    oracle_visible: bool = True
 
     def __post_init__(self):
         if isinstance(self.scale, bool) or self.scale not in DISPLAY_SCALES:
-            raise ValueError('desktop.scale 必须为 1、1.5、2、3 或 4')
+            raise ValueError('desktop.scale必须为1、1.5、2、3或4')
         if type(self.autonomous) is not bool:
-            raise ValueError('desktop.autonomous 必须为布尔值')
+            raise ValueError('desktop.autonomous必须为布尔值')
+        if type(self.oracle_visible) is not bool:
+            raise ValueError('desktop.oracle_visible必须为布尔值')
         if not isinstance(self.screen, str):
-            raise ValueError('desktop.screen 必须为字符串')
+            raise ValueError('desktop.screen必须为字符串')
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,7 +69,7 @@ class AppConfig:
             raise ValueError(Message('未知配置字段：{value0}', value0=', '.join(sorted(unknown))))
         game_dir = data.get("game_dir", str(DEFAULT_GAME_DIR))
         if not isinstance(game_dir, str) or not game_dir.strip():
-            raise ValueError("game_dir 必须为非空路径字符串")
+            raise ValueError("game_dir必须为非空路径字符串")
         return cls(Path(game_dir), DebugConfig(**data.get("debug", {})),
                    OracleConfig.from_mapping(data.get('oracle', {})),
                    InteractionConfig(**data.get('interaction', {})),

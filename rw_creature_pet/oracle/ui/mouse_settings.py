@@ -38,5 +38,5 @@ def build_mouse_avoidance_settings(dialog, form, config):
     tooltips(dialog, prefix, ('lean_move_probability',), '倾斜躲避同时触发移动的概率')
     tooltips(dialog, prefix, ('move_angle_jitter',), '向远离鼠标方向移动躲避时，路线会此范围内随机偏转')
 
-    tooltips(dialog, prefix, ('lean_sample_power',), '大于1更偏好小倾角，小于1 更偏好大倾角')
+    tooltips(dialog, prefix, ('lean_sample_power',), '该值越大人偶偏好的躲避倾角越小')
     tooltips(dialog, prefix, ('lean_speed',), '侧倾躲避鼠标时，每秒改变的角度')

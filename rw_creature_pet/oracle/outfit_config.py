@@ -1,4 +1,4 @@
-"""角色自己的附加外观调整，默认值保持内置套装的原始效果"""
+"""角色自己的附加外观调整"""
 from dataclasses import dataclass, fields, replace
 from math import isfinite
 
@@ -28,13 +28,13 @@ class OutfitPartSettings:
         object.__setattr__(self, 'layer', layer)
         for name in ('enabled', 'mirror'):
             if type(getattr(self, name)) is not bool:
-                raise ValueError(Message('附加外观参数 {name} 必须为布尔值', name=name))
+                raise ValueError(Message('附加外观参数{name}必须为布尔值', name=name))
         for name, low, high in (('offset_x', -32, 32), ('offset_y', -32, 32),
                                 ('hue', -180, 180), ('saturation', -100, 100), ('brightness', -100, 100)):
             value = getattr(self, name)
             if (isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value)
                     or not low <= value <= high):
-                raise ValueError(Message('附加外观参数 {name} 必须在 {low}～{high} 之间',
+                raise ValueError(Message('附加外观参数{name}必须在{low}～{high}之间',
                                          name=name, low=low, high=high))
 
 

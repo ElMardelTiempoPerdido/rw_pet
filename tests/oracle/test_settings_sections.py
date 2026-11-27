@@ -13,7 +13,7 @@ from PySide6.QtWidgets import QApplication, QLabel, QSpinBox, QWidget
 from rw_creature_pet.config import AppConfig
 from rw_creature_pet.i18n import language_manager
 from rw_creature_pet.oracle.config import OracleConfig
-from rw_creature_pet.oracle.ui.sections import CollapsibleSection
+from rw_creature_pet.oracle.ui.sections import CollapsibleSection, ParameterGroup
 from rw_creature_pet.oracle.ui.settings import OracleSettingsDialog, _ParameterForm, _ParameterRow
 from rw_creature_pet.oracle.ui.form_layout import ContentForm
 from rw_creature_pet.oracle.ui.settings_style import PixelRuleThin, apply_settings_style
@@ -98,7 +98,8 @@ class SettingsSectionTests(unittest.TestCase):
         d = self.dialog()
         page = d.pages['behavior']
         d.tabs.setCurrentWidget(page)
-        sections = page.findChildren(CollapsibleSection)
+        sections = [section for section in page.findChildren(CollapsibleSection)
+                    if not isinstance(section, ParameterGroup)]
         for language in ('zh', 'en'):
             language_manager().set_language(language)
             for width in (800, 960):
@@ -245,7 +246,7 @@ class SettingsSectionTests(unittest.TestCase):
         page = d.pages['behavior']
         d.tabs.setCurrentWidget(page)
         first = self.section(page, '移动与漫游')
-        second = self.section(page, '鼠标观察与避让')
+        second = self.section(page, '鼠标观察')
         expected = d.profile_draft()
         with patch.object(self.store, 'save', wraps=self.store.save) as save:
             first.heading.click()
@@ -263,7 +264,8 @@ class SettingsSectionTests(unittest.TestCase):
         self.assertTrue(first.heading.isChecked())
         self.assertFalse(second.heading.isChecked())
         again = self.dialog()
-        self.assertTrue(all(s.heading.isChecked() for s in again.pages['behavior'].findChildren(CollapsibleSection)))
+        for section in again.pages['behavior'].findChildren(CollapsibleSection):
+            self.assertEqual(section.heading.isChecked(), not section.default_collapsed)
 
     def test_dynamic_children_remain_hidden_inside_collapsed_sections(self):
         d = self.dialog()
@@ -316,8 +318,8 @@ class SettingsSectionTests(unittest.TestCase):
             self.app.processEvents()
         self.assertLess(page.verticalScrollBar().maximum(), before)
         self.assertFalse(page.horizontalScrollBar().maximum())
-        shape = self.section(page, '基础体型')
         control = d.controls['oracle.custom_appearance.neck_width']
+        shape = next(section for section in sections if section.isAncestorOf(control))
         control.setValue(5.)
         self.assertEqual(d.candidate().oracle.custom_appearance.neck_width, 5.)
         for language, width in (('en', 800), ('zh', 960)):

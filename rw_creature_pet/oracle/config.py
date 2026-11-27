@@ -13,6 +13,7 @@ from .clothing_config import CLOTHING_DECAL_FIELDS, ClothingDecal
 from .behavior_config import DailyActivityConfig, ReadingConfig, validate_number
 from .drag_reaction_config import DragReactionConfig
 from .drag_expression_config import DragExpressionConfig
+from .cursor_strike_config import CursorStrikeConfig
 from .drift_config import DriftConfig
 from .style_config import BehaviorStyleSelections
 from .mouse_avoidance_config import MouseAvoidanceConfig
@@ -56,16 +57,16 @@ CUSTOM_COLOR_NAMES = tuple(name for name in COLOR_LABELS if name not in ('third_
 
 def validate_edges(edges, base_side):
     if not isinstance(edges, (tuple, list)) or any(edge not in EDGE_NAMES for edge in edges):
-        raise ValueError('允许活动的边缘必须为 top / right / bottom / left')
+        raise ValueError('允许活动的边缘必须为top/right/bottom/left')
     if not edges:
-        raise ValueError('请至少选择一条允许活动的边缘。')
+        raise ValueError('请至少选择一条允许活动的边缘')
     if len(set(edges)) != len(edges):
-        raise ValueError('允许活动的边缘不能重复。')
+        raise ValueError('允许活动的边缘不能重复')
     indices = {EDGE_NAMES.index(edge) for edge in edges}
     if len(indices) == 2 and all((i+1) % 4 not in indices for i in indices):
-        raise ValueError('所选边缘必须连续：不能只选顶部和底部，或只选左侧和右侧。')
+        raise ValueError('所选边缘必须连续：不能只选顶部和底部，或只选左侧和右侧')
     if base_side not in edges:
-        raise ValueError('启动时的位置必须包含在允许活动的边缘中。')
+        raise ValueError('启动时的位置必须包含在允许活动的边缘中')
     return tuple(edge for edge in EDGE_NAMES if edge in edges)
 
 
@@ -104,7 +105,7 @@ class OracleColors:
         for field in fields(self):
             value = getattr(self, field.name)
             if not isinstance(value, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', value):
-                raise ValueError(Message('oracle.colors.{value0} 必须为 #RRGGBB 颜色', value0=field.name))
+                raise ValueError(Message('oracle.colors.{value0}必须为#RRGGBB颜色', value0=field.name))
 
 
 def migrate_shoulder_width(data):
@@ -163,7 +164,7 @@ class CustomAppearance:
     def __post_init__(self):
         for name in ('inner_robe_enabled', 'inner_collar_enabled', 'neckline_trim_enabled'):
             if type(getattr(self, name)) is not bool:
-                raise ValueError(Message('自定义外观 {name} 必须为布尔值', name=name))
+                raise ValueError(Message('自定义外观{name}必须为布尔值', name=name))
         if not isinstance(self.forehead, FaceDecal) or not isinstance(self.face, FaceDecal):
             raise ValueError('面部贴图必须为贴图配置')
         if any(not isinstance(getattr(self, name), EarPart) for name in EAR_PART_FIELDS):
@@ -177,7 +178,7 @@ class CustomAppearance:
         if any(not isinstance(getattr(self, name), ClothingDecal) for name in CLOTHING_DECAL_FIELDS):
             raise ValueError('服装贴图必须为服装贴图配置')
         if self.neckline_shape not in ('arc', 'v'):
-            raise ValueError('领口形状必须为 arc / v')
+            raise ValueError('领口形状必须为arc/v')
         for name, low, high in (('head_length', .7, 1.5), ('sleeve_root_width', 2., 12.),
                                 ('sleeve_cuff_width', 2., 16.), ('robe_length', .7, 1.5),
                                 ('robe_flare', 0., 2.), ('robe_hem_curve', 0., 2.),
@@ -195,7 +196,7 @@ class CustomAppearance:
             value = getattr(self, name)
             if (isinstance(value, bool) or not isinstance(value, (int, float))
                     or not isfinite(value) or not low <= value <= high):
-                raise ValueError(Message('自定义外观 {name} 必须在 {low}～{high} 之间',
+                raise ValueError(Message('自定义外观{name}必须在{low}～{high}之间',
                                          name=name, low=low, high=high))
 
     @classmethod
@@ -249,12 +250,13 @@ class OracleConfig:
     pearl_matrix_enabled: bool = False
     pearl_matrix_count: int = 14
     pearl_matrix_avoid_radius: float = 80.  # 自主停留点与矩阵中心的间距；0 关闭。
-    pearl_playback_probability: float = .25  # 矩阵珠召近阅读后，触发无声音乐脉冲。
+    pearl_playback_probability: float = .25  # 矩阵珍珠召近阅读后，触发无声音乐脉冲。
     pearl_bubble_max_size: float = 12.  # bubble 最大直径，逻辑像素；下限固定为珍珠的 6px。
     pearl_bubble_color: str = '#ff0000'
     pearl_orbits_enabled: bool = False
     pearl_inner_count: int = 4
     pearl_outer_count: int = 2
+    pearl_fixed_enabled: bool = True
     pearl_fixed_count: int = 2
     pearl_satellite_count: int = 0  # 旧配置默认不增加持续运动；本机 TOML 开启 1 颗。
     projection_opacity: float = .5  # 全息投影的不透明度；珍珠字符及后续光环共用。
@@ -282,6 +284,7 @@ class OracleConfig:
     glow_opacity: float = .4  # 仅调节柔光合成强度；0 隐藏，1 为完整强度。
     drag_reactions: DragReactionConfig = DragReactionConfig()
     drag_expressions: DragExpressionConfig = DragExpressionConfig()
+    cursor_strike: CursorStrikeConfig = CursorStrikeConfig()
     voice: str = 'bell'  # 角色行为选项，与主体外观、眼睛和手臂能力无关
     voice_directory: str = 'auto'  # 首次从 game_dir 准备语音并缓存，也可指定已处理 WAV 目录。
     behavior_styles: BehaviorStyleSelections = BehaviorStyleSelections()
@@ -295,52 +298,54 @@ class OracleConfig:
             raise ValueError("Invalid behavior style selections")
         if not isinstance(self.drag_expressions, DragExpressionConfig):
             raise ValueError('拖动表情配置无效')
+        if not isinstance(self.cursor_strike, CursorStrikeConfig):
+            raise ValueError('Invalid cursor strike config')
         if not isinstance(self.drift, DriftConfig) or not isinstance(self.mouse_avoidance, MouseAvoidanceConfig):
             raise ValueError('漫游或鼠标躲避配置无效')
         if not isinstance(self.daily_activity, DailyActivityConfig) or not isinstance(self.reading, ReadingConfig):
             raise ValueError('日常活动或阅读配置无效')
         if type(self.coarse_pixels_4x) is not bool:
-            raise ValueError('oracle.coarse_pixels_4x 必须为布尔值')
+            raise ValueError('oracle.coarse_pixels_4x必须为布尔值')
         if self.outfit not in ('normal', 'maid'):
-            raise ValueError('oracle.outfit 必须为 normal / maid')
+            raise ValueError('oracle.outfit必须为normal/maid')
         if not isinstance(self.outfit_settings, OutfitSettings):
             raise ValueError('附加外观配置无效')
         if self.body_appearance not in CHARACTERS:
-            raise ValueError('主体外观必须为 bell / custom / prince')
+            raise ValueError('主体外观必须为bell/custom/prince')
         if not isinstance(self.custom_appearance, CustomAppearance):
             raise ValueError('自定义外观必须为尺寸配置')
         if any(not isinstance(getattr(self, name), OracleColors)
                for name in ('colors', 'custom_colors', 'prince_colors')):
             raise ValueError('外观配色必须为颜色配置')
         if type(self.hide_cords) is not bool:
-            raise ValueError('oracle.hide_cords 必须为布尔值')
+            raise ValueError('oracle.hide_cords必须为布尔值')
         if type(self.glow_enabled) is not bool:
-            raise ValueError('oracle.glow_enabled 必须为布尔值')
+            raise ValueError('oracle.glow_enabled必须为布尔值')
         if not isinstance(self.glow_color, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', self.glow_color):
-            raise ValueError('发光颜色必须为 #RRGGBB 颜色')
+            raise ValueError('发光颜色必须为#RRGGBB颜色')
         if (isinstance(self.glow_radius, bool) or not isinstance(self.glow_radius, (int, float))
                 or not isfinite(self.glow_radius) or not 1 <= self.glow_radius <= 24):
-            raise ValueError('发光半径必须在 1～24 逻辑像素之间')
+            raise ValueError('发光半径必须在1～24逻辑像素之间')
         if (isinstance(self.glow_opacity, bool) or not isinstance(self.glow_opacity, (int, float))
                 or not isfinite(self.glow_opacity) or not 0 <= self.glow_opacity <= 1):
-            raise ValueError('发光不透明度必须在 0～1 之间')
+            raise ValueError('发光不透明度必须在0～1之间')
         if self.pixel_mode not in ('classic', 'adaptive'):
-            raise ValueError('oracle.pixel_mode 必须为 classic / adaptive')
+            raise ValueError('oracle.pixel_mode必须为classic/adaptive')
         if not isinstance(self.voice_directory, str) or not self.voice_directory.strip():
-            raise ValueError('oracle.voice_directory 必须为非空路径字符串')
+            raise ValueError('oracle.voice_directory必须为非空路径字符串')
         if not valid_voice(self.voice):
-            raise ValueError('oracle.voice 必须为内置语音或 custom:子目录名')
+            raise ValueError('oracle.voice必须为内置语音或custom:子目录名')
         if type(self.halo_enabled) is not bool:
-            raise ValueError('oracle.halo_enabled 必须为布尔值')
+            raise ValueError('oracle.halo_enabled必须为布尔值')
         if type(self.halo_arcs_enabled) is not bool:
-            raise ValueError('oracle.halo_arcs_enabled 必须为布尔值')
+            raise ValueError('oracle.halo_arcs_enabled必须为布尔值')
         if type(self.halo_arc_max_count) is not int or not 1 <= self.halo_arc_max_count <= 10:
-            raise ValueError('oracle.halo_arc_max_count 必须为 1～10 的整数')
+            raise ValueError('oracle.halo_arc_max_count必须为1～10的整数')
         if (isinstance(self.halo_scale, bool) or not isinstance(self.halo_scale, (int, float))
                 or not isfinite(self.halo_scale) or not .25 <= self.halo_scale <= 1.5):
-            raise ValueError('oracle.halo_scale 必须在 0.25～1.5')
+            raise ValueError('oracle.halo_scale必须在0.25～1.5')
         if self.physics_backend not in ('auto', 'python', 'numba'):
-            raise ValueError('oracle.physics_backend 必须为 auto / python / numba')
+            raise ValueError('oracle.physics_backend必须为auto/python/numba')
         validate_number('oracle.prince_neck_width', self.prince_neck_width, 1., 8.)
         for name in ('world_width', 'world_height', 'edge_fraction', 'base_fraction', 'arm_scale', 'float_speed', 'drift_speed', 'base_speed',
                      'cross_edge_probability', 'antigravity_probability', 'antigravity_duration_seconds',
@@ -349,56 +354,58 @@ class OracleConfig:
                      'drag_projection_probability', 'drag_projection_cooldown_seconds'):
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value):
-                raise ValueError(Message('oracle.{value0} 必须为有限数值', value0=name))
+                raise ValueError(Message('oracle.{value0}必须为有限数值', value0=name))
         if not EDGE_FRACTION_MIN <= self.edge_fraction <= EDGE_FRACTION_MAX:
-            raise ValueError('oracle.edge_fraction 必须在 0.20～0.499 之间')
+            raise ValueError('oracle.edge_fraction必须在0.20～0.499之间')
         if self.base_side not in EDGE_NAMES:
-            raise ValueError('oracle.base_side 必须为 top / right / bottom / left')
+            raise ValueError('oracle.base_side必须为top/right/bottom/left')
         object.__setattr__(self, 'allowed_edges', validate_edges(self.allowed_edges, self.base_side))
         if not 0 <= self.base_fraction <= 1:
-            raise ValueError('oracle.base_fraction 必须在 0～1 之间')
+            raise ValueError('oracle.base_fraction必须在0～1之间')
         if not .35 <= self.arm_scale <= .75:
-            raise ValueError('oracle.arm_scale 必须在 0.35～0.75 之间')
+            raise ValueError('oracle.arm_scale必须在0.35～0.75之间')
         if not SpaceAssessment(self.world_width, self.world_height, self.arm_scale,
                                self.edge_fraction, self.allowed_edges).valid:
-            raise ValueError('场景空间不足，请扩大活动带、缩小机械臂或降低显示倍率')
+            raise ValueError('场景空间不足，请扩大活动带/缩小机械臂/降低缩放')
         if type(self.sliding_base) is not bool:
-            raise ValueError('oracle.sliding_base 必须为布尔值')
+            raise ValueError('oracle.sliding_base必须为布尔值')
         if type(self.pearl_matrix_enabled) is not bool:
-            raise ValueError('oracle.pearl_matrix_enabled 必须为布尔值')
+            raise ValueError('oracle.pearl_matrix_enabled必须为布尔值')
         if not 0 <= self.pearl_matrix_avoid_radius <= 300:
-            raise ValueError('矩阵避让半径必须在 0～300 逻辑像素之间')
+            raise ValueError('矩阵避让半径必须在0～300逻辑像素之间')
         if not 0 <= self.pearl_playback_probability <= 1:
-            raise ValueError('珍珠播放动画概率必须在 0～1 之间')
+            raise ValueError('珍珠播放动画概率必须在0～1之间')
         if not 6 <= self.pearl_bubble_max_size <= 64:
-            raise ValueError('播放光泡最大直径必须在 6～64 逻辑像素之间')
+            raise ValueError('音乐珍珠特效最大直径必须在6～64逻辑像素之间')
         if not isinstance(self.pearl_bubble_color, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', self.pearl_bubble_color):
-            raise ValueError('播放光泡颜色必须为 #RRGGBB 颜色')
+            raise ValueError('音乐珍珠特效颜色必须为#RRGGBB颜色')
         if type(self.pearl_orbits_enabled) is not bool:
-            raise ValueError('oracle.pearl_orbits_enabled 必须为布尔值')
+            raise ValueError('oracle.pearl_orbits_enabled必须为布尔值')
+        if type(self.pearl_fixed_enabled) is not bool:
+            raise ValueError('oracle.pearl_fixed_enabled必须为布尔值')
         for name, maximum in (('pearl_matrix_count', 64), ('pearl_inner_count', 32), ('pearl_outer_count', 32),
                               ('pearl_fixed_count', 32), ('pearl_satellite_count', 32)):
             value = getattr(self, name)
             if type(value) is not int or not 0 <= value <= maximum:
-                raise ValueError(Message('oracle.{value0} 必须为 0～{value1} 的整数', value0=name, value1=maximum))
+                raise ValueError(Message('oracle.{value0}必须为0～{value1}的整数', value0=name, value1=maximum))
         if not 0 <= self.projection_opacity <= 1:
-            raise ValueError('oracle.projection_opacity 必须在 0～1 之间')
+            raise ValueError('oracle.projection_opacity必须在0～1之间')
         if not 0 <= self.drag_projection_probability <= 1:
-            raise ValueError('拖动投影触发概率必须在 0～1 之间')
+            raise ValueError('拖动投影触发概率必须在0～1之间')
         if not 0 <= self.drag_projection_cooldown_seconds <= 3600:
-            raise ValueError('拖动投影冷却时间必须在 0～3600 秒之间')
+            raise ValueError('拖动投影冷却时间必须在0～3600秒之间')
         if not .3 <= self.float_speed <= 2.0 or not 1.5 <= self.base_speed <= 4.0:
-            raise ValueError('float_speed 必须在 0.3～2.0；base_speed 必须在 1.5～4.0')
+            raise ValueError('float_speed必须在0.3～2.0；base_speed必须在1.5～4.0')
         if not .3 <= self.drift_speed <= 1.8:
-            raise ValueError('drift_speed 必须在 0.3～1.8')
+            raise ValueError('drift_speed必须在0.3～1.8')
         if not 0 <= self.cross_edge_probability <= 1:
-            raise ValueError('cross_edge_probability 必须在 0～1 之间')
+            raise ValueError('cross_edge_probability必须在0～1之间')
         if not 0 <= self.antigravity_probability <= 1:
-            raise ValueError('antigravity_probability 必须在 0～1 之间')
+            raise ValueError('antigravity_probability必须在0～1之间')
         if self.antigravity_duration_seconds < 1:
-            raise ValueError('antigravity_duration_seconds 必须至少为 1 秒')
+            raise ValueError('antigravity_duration_seconds必须至少为1秒')
         if self.pearl_follow_width < 160 or self.pearl_follow_height < 160:
-            raise ValueError('珍珠跟随矩形的宽和高至少为 160 逻辑单位')
+            raise ValueError('珍珠跟随矩形的宽和高至少为160逻辑单位')
 
     @property
     def character(self):
@@ -425,10 +432,10 @@ class OracleConfig:
     @classmethod
     def from_mapping(cls, data):
         if not isinstance(data, dict):
-            raise ValueError('oracle 必须为配置表')
+            raise ValueError('oracle必须为配置表')
         data = dict(data)
         data.setdefault('voice', legacy_voice(data.get('body_appearance', 'bell')))
-        # 旧 TOML 仅有共用配色时，将它作为两套配色的初始值
+        # 旧toml仅有共用配色时，将它作为两套配色的初始值
         data['custom_colors'] = OracleColors(**complete_cord_colors(data.get('custom_colors', data.get('colors', {}))))
         data['colors'] = OracleColors(**complete_cord_colors(data.get('colors', {})))
         data['prince_colors'] = OracleColors(**complete_cord_colors({**PRINCE_COLORS, **data.get('prince_colors', {})}))
@@ -436,6 +443,7 @@ class OracleConfig:
                                                                  eye_color=data['custom_colors'].eyes)
         data['drag_reactions'] = DragReactionConfig(**data.get('drag_reactions', {}))
         data['drag_expressions'] = DragExpressionConfig.from_mapping(data.get('drag_expressions', {}))
+        data['cursor_strike'] = CursorStrikeConfig(**data.get('cursor_strike', {}))
         data['outfit_settings'] = OutfitSettings.from_mapping(data.get('outfit_settings', {}))
         data['daily_activity'] = DailyActivityConfig(**data.get('daily_activity', {}))
         from .reading_migration import migrate_reading

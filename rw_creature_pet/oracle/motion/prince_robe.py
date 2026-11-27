@@ -139,7 +139,7 @@ class PrinceRobe:
 
     def goals(self, app):
         art = self.art
-        frame = app.prince_posture.frame(app.upper, app.direction)
+        frame = app.prince_frame()
         # 与上衣共用原点、中心线和单位法线，不再把下摆重新旋转到布料最后一行
         # PNG 透明边距保持原尺寸，实色上口的中点对应躯干中轴
         middle = (art.left+art.right)/2

@@ -27,7 +27,7 @@ _SOFT_PART_FIELDS = ('enabled', 'anchor', 'offset_x', 'offset_y', 'angle', 'leng
 FIELD_SCOPES = build_registry((
     ('', _LOCAL, ('game_dir',)),
     ('debug', _LOCAL, ('tick_rate', 'world_width', 'world_height', 'floor_y')),
-    ('desktop', _LOCAL, ('scale', 'autonomous', 'screen')),
+    ('desktop', _LOCAL, ('scale', 'autonomous', 'screen', 'oracle_visible')),
     ('audio', _LOCAL, ('enabled', 'volume')),
     ('ui', _LOCAL, ('language',)),
     ('interaction', _LOCAL, ('drag_enabled', 'drag_responsiveness')),
@@ -36,6 +36,7 @@ FIELD_SCOPES = build_registry((
         'hover_radius', 'hover_dwell_seconds', 'hover_probability',
         'hover_open_probability', 'hover_avoidance_enabled',
         'petting_enabled', 'petting_seconds', 'petting_grace_seconds',
+        'petting_sway_enabled', 'petting_sway_delay_seconds', 'petting_sway_degrees', 'petting_sway_speed',
     )),
     # 设备空间、显示偏好、性能后端及路径均不随角色预设覆盖
     ('oracle', _LOCAL, (
@@ -52,7 +53,7 @@ FIELD_SCOPES = build_registry((
         'pearl_follow_width', 'pearl_follow_height', 'pearl_matrix_enabled',
         'pearl_matrix_count', 'pearl_matrix_avoid_radius', 'pearl_playback_probability',
         'pearl_bubble_max_size', 'pearl_orbits_enabled', 'pearl_inner_count',
-        'pearl_outer_count', 'pearl_fixed_count', 'pearl_satellite_count',
+        'pearl_outer_count', 'pearl_fixed_enabled', 'pearl_fixed_count', 'pearl_satellite_count',
         'projection_opacity', 'drag_projection_probability',
         'drag_projection_cooldown_seconds', 'halo_scale', 'halo_arc_max_count',
     )),
@@ -109,6 +110,7 @@ FIELD_SCOPES = build_registry((
         'projection_move_min_seconds', 'projection_move_max_seconds',
     )),
     # 拖动表情独立于拖动动作的风格组合，仍随角色保存和分享
+    ('oracle.cursor_strike', _PROFILE, ('enabled', 'hold_seconds', 'interval_seconds', 'probability')),
     ('oracle.drag_expressions', _PROFILE, ('probability',)),
     ('oracle.drag_expressions.squeezed', _PROFILE, ('enabled', 'weight', 'large_only')),
     ('oracle.drag_expressions.slant_in', _PROFILE, ('enabled', 'weight', 'large_only')),

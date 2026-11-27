@@ -34,7 +34,7 @@ class PearlOrbits:
             if type(count) is not int or not 0 <= count <= 32:
                 raise ValueError('每圈数量必须为 0～32 的整数')
         if not inner_count+outer_count:
-            raise ValueError('至少开启一颗环绕珠')
+            raise ValueError('至少开启一颗环绕珍珠')
         self.body_region, self.width, self.height = body_region, width, height
         # 整圈 + 23px 珠体/字形外框 + 16px 锚点转弯走廊。
         outer_radius = min(70., (min(world.inner.left, world.inner.top)-39.)/2,

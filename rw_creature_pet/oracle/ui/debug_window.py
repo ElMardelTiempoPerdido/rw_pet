@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QCheckBox, QColorDialog, QComboBox, QDoubleSpinBox
 from ...shared.atlas import Atlas, AtlasError, extract_atlas
 from ...config import AppConfig
 from ...shared.geometry import Vec2
+from ...shared.glow import GlowStyle
 from ...overseer.model import Overseer
 from ...overseer.graphics.render import OverseerRenderer
 from ...overseer.ui.debug import OverseerDebugPanel
@@ -24,7 +25,8 @@ from .eye_editor import EYE_LABELS
 from ..pearls.glyphs import load_pearl_glyphs
 from ..graphics.render import OracleRenderer, point
 from ..interaction.input import PuppetHitMap
-from ...interaction.desktop import mouse_button_down
+from ...interaction.desktop import mouse_button_down, left_button_down
+from .cursor_takeover import OracleCursorTakeover
 from ...shared.timing import FixedStepper
 from ..audio.assets import make_voice_player
 from ..audio.playback import sync_oracle_voice
@@ -35,6 +37,7 @@ class OracleCanvas(QWidget):
     look_picked = Signal(float, float)
     pearl_picked = Signal(float, float)
     overseer_look_picked = Signal(float, float)
+    drag_stopped = Signal()
 
     def __init__(self, scene, clock, renderer, overseer_config=OverseerConfig()):
         super().__init__()
@@ -46,6 +49,10 @@ class OracleCanvas(QWidget):
         self.petting_sample_scale = None
         self.view_center = None
         self._pan_position = None
+        self._cursor_detached = False
+        self._release_watch = QTimer(self)
+        self._release_watch.setInterval(150)
+        self._release_watch.timeout.connect(self.check_drag_button)
         self.drag_hit = PuppetHitMap()
         self._route = None
         self._route_path = None
@@ -90,6 +97,7 @@ class OracleCanvas(QWidget):
             self.renderer_for_overseer(entry).draw(painter, entry.model, self.clock.alpha,
                 pixel_mode=self.scene.config.pixel_mode,
                 coarse_pixels_4x=self.scene.config.coarse_pixels_4x,
+                glow=GlowStyle.from_config(self.scene.config),
                 guides=self.overseer_guides and entry is self.overseer_entry)
 
     def overseer_bounds(self):
@@ -150,7 +158,7 @@ class OracleCanvas(QWidget):
 
     def set_view_scale(self, scale):
         if scale not in DISPLAY_SCALES:
-            raise ValueError('Oracle 缩放仅支持 1×、1.5×、2×、3×、4×')
+            raise ValueError('缩放仅支持1×、1.5×、2×、3×、4×')
         self.view_scale = scale
         self.view_center = None
         self._pan_position = None
@@ -172,6 +180,9 @@ class OracleCanvas(QWidget):
         return (position-offset)*(1/scale)
 
     def mousePressEvent(self, event):
+        if self._cursor_detached:
+            event.accept()
+            return
         # 放大镜是只读检查窗，避免点击它时把目标投到下方世界坐标。
         if self.magnifier and self.magnifier_rect().contains(event.position()):
             event.accept()
@@ -206,14 +217,16 @@ class OracleCanvas(QWidget):
         event.accept()
 
     def mouseMoveEvent(self, event):
-        if self.scene.drag.active:
+        if self._cursor_detached:
+            if not event.buttons() & Qt.MouseButton.LeftButton:
+                self.finish_capture()
+            event.accept()
+        elif self.scene.drag.active:
             if event.buttons() & Qt.MouseButton.LeftButton:
                 position = Vec2(event.position().x(), event.position().y())
                 self.scene.drag.move(self.view_to_world(position))
             else:
-                self.scene.drag.release(cancel=True)
-                self.releaseMouse()
-                self.unsetCursor()
+                self.cancel_drag()
             event.accept()
         elif self._pan_position is not None:
             position = Vec2(event.position().x(), event.position().y())
@@ -228,11 +241,11 @@ class OracleCanvas(QWidget):
             super().mouseMoveEvent(event)
 
     def mouseReleaseEvent(self, event):
-        if event.button() == Qt.MouseButton.LeftButton and self.scene.drag.active:
-            self.scene.drag.move(self.view_to_world(Vec2(event.position().x(), event.position().y())))
-            self.scene.drag.release()
-            self.releaseMouse()
-            self.unsetCursor()
+        if event.button() == Qt.MouseButton.LeftButton and (self.scene.drag.active or self._cursor_detached):
+            if not self._cursor_detached:
+                self.scene.drag.move(self.view_to_world(Vec2(event.position().x(), event.position().y())))
+                self.scene.drag.release()
+            self.finish_capture()
             event.accept()
         elif event.button() == Qt.MouseButton.MiddleButton and self._pan_position is not None:
             self._pan_position = None
@@ -243,10 +256,34 @@ class OracleCanvas(QWidget):
 
     def event(self, event):
         if (event.type() == QEvent.Type.UngrabMouse and hasattr(self, 'scene')
-                and self.scene.drag.active):
-            self.scene.drag.release(cancel=True)
-            self.unsetCursor()
+                and (self.scene.drag.active or self._cursor_detached)):
+            self.cancel_drag()
         return super().event(event)
+
+    def detach_drag(self):
+        if QWidget.mouseGrabber() is not self or not self.scene.drag.active:
+            return False
+        self.scene.drag.release()
+        self._cursor_detached = True
+        self._release_watch.start()
+        self.setCursor(Qt.CursorShape.ArrowCursor)
+        return True
+
+    def finish_capture(self):
+        self._cursor_detached = False
+        self._release_watch.stop()
+        if QWidget.mouseGrabber() is self:
+            self.releaseMouse()
+        self.unsetCursor()
+        self.drag_stopped.emit()
+
+    def cancel_drag(self):
+        self.scene.drag.release(cancel=True)
+        self.finish_capture()
+
+    def check_drag_button(self):
+        if self._cursor_detached and not left_button_down():
+            self.finish_capture()
 
     def magnifier_rect(self):
         # 衣袍垂坠后下摆距上身约 33.3；保持 4×，增高检查窗容纳完整外形。
@@ -300,6 +337,11 @@ class OracleCanvas(QWidget):
                 painter.setPen(pen('#b8edba'))
                 painter.drawEllipse(point(nav.guide), 3, 3)
             self.renderer.draw(painter, scene, self.clock.alpha, self.skeleton)
+            if scene.mouse_reaction.config.petting_enabled and self.drag_hit.needs_displayed:
+                self.drag_hit.remember_displayed(self.renderer, scene, self.clock.alpha,
+                                                 raster_scale=scale*self.devicePixelRatioF())
+            else:
+                self.drag_hit.forget_displayed()
             self.draw_overseers(painter)
 
             def cross(pos, color, size=5):
@@ -381,6 +423,7 @@ class OracleCanvas(QWidget):
                     self.overseer_renderer.draw(painter, self.overseer, self.clock.alpha,
                         pixel_mode=scene.config.pixel_mode, raster_scale=scale*self.devicePixelRatioF(),
                         coarse_pixels_4x=scene.config.coarse_pixels_4x,
+                        glow=GlowStyle.from_config(scene.config),
                         guides=self.overseer_guides)
                 else:
                     self.renderer.draw(painter, scene, self.clock.alpha, self.skeleton,
@@ -438,6 +481,7 @@ class OracleDebugWindow(QMainWindow):
             self.asset_message = ' / '.join(str(item) for item in (self.asset_message, projection_error) if item)
         self.scene.projection.available = bool(self.renderer.projection_images)
         self.canvas = OracleCanvas(self.scene, self.clock, self.renderer, config.overseer)
+        self.cursor_takeover = OracleCursorTakeover(self.canvas, self)
         self.overseer_panel = None
         self.setWindowTitle('测试')
         self.resize(1220, 830)
@@ -503,11 +547,11 @@ class OracleDebugWindow(QMainWindow):
         self.voice_status.setWordWrap(True)
         self.voice_player.status_changed.connect(self.voice_status.setText)
         audio_controls.addWidget(self.voice_status, 1)
-        self.overseer_button = QPushButton('监视者调试…')
+        self.overseer_button = QPushButton('监视者调试...')
         self.overseer_button.clicked.connect(self.open_overseer_debug)
         audio_controls.addWidget(self.overseer_button)
         self.soft_parts_panel = None
-        self.soft_parts_button = QPushButton('柔性部件调试…')
+        self.soft_parts_button = QPushButton('柔性部件调试...')
         self.soft_parts_button.clicked.connect(self.open_soft_parts_debug)
         audio_controls.addWidget(self.soft_parts_button)
         layout.addLayout(audio_controls)
@@ -597,14 +641,14 @@ class OracleDebugWindow(QMainWindow):
         self.recall_pearl_button = QPushButton('召近观察一次')
         self.recall_pearl_button.clicked.connect(lambda: self.observe_pearl('recall'))
         behavior_row.addWidget(self.recall_pearl_button)
-        self.matrix_pearl_button = QPushButton('抽取矩阵珠一次')
+        self.matrix_pearl_button = QPushButton('抽取矩阵珍珠一次')
         self.matrix_pearl_button.setToolTip('随机选一颗矩阵珍珠召近观察，保留空位，结束后送回；重复点击仍使用已抽出的珠子')
         self.matrix_pearl_button.clicked.connect(self.observe_matrix_pearl)
         behavior_row.addWidget(self.matrix_pearl_button)
         self.return_pearl_button = QPushButton('结束观察并送回')
         self.return_pearl_button.clicked.connect(self.stop_motion)
         behavior_row.addWidget(self.return_pearl_button)
-        behavior_row.addWidget(QLabel('Shift + 左键：移动最近固定珠的悬浮点'))
+        behavior_row.addWidget(QLabel('Shift + 左键：移动最近固定珍珠的悬浮点'))
         behavior_row.addStretch()
         layout.addLayout(behavior_row)
         pearl_row = QHBoxLayout()
@@ -938,9 +982,10 @@ class OracleDebugWindow(QMainWindow):
             pressed = mouse_button_down()
             if reaction.config.petting_enabled and not pressed:
                 inside = self.canvas.drag_hit.contains(self.renderer, self.scene, pointer,
-                                                      raster_scale=scale*self.canvas.devicePixelRatioF())
+                                                      raster_scale=scale*self.canvas.devicePixelRatioF(), displayed=True)
         reaction.sample_input(pointer, inside=inside, motion_pointer=motion_pointer, pressed=pressed)
         self.scene.step()
+        self.cursor_takeover.step(self.scene)
         canvas = self.canvas
         group = canvas.overseer_group
         group.bind(canvas.overseer_bounds(), self.scene.config.allowed_edges)
@@ -973,7 +1018,8 @@ class OracleDebugWindow(QMainWindow):
         now = perf_counter()
         revision = (scene.appearance, scene.appearance.revision, scene.pearl_visual_revision, scene.eyes.revision,
                     scene.halo_visual_revision, scene.projection.revision, scene.soft_parts, scene.soft_parts.revision,
-                    scene.support_visual_revision,
+                    scene.support_visual_revision, scene.petting_stars, scene.petting_stars.revision,
+                    scene.cursor_strike, scene.cursor_strike.revision,
                     self.canvas.overseer_group.revision, self.canvas.overseer.revision)
         needs_frame = ((not self.clock.paused and (not scene.appearance.sleeping or not scene.arrived
                                                    or not scene.pearls_settled or scene.eyes.moving
@@ -1038,15 +1084,13 @@ class OracleDebugWindow(QMainWindow):
 
     def closeEvent(self, event):
         self.cancel_drag()
+        self.cursor_takeover.close()
         self.timer.stop()
         super().closeEvent(event)
 
     def cancel_drag(self):
         self.voice_player.stop()
-        self.scene.drag.release(cancel=True)
-        if QWidget.mouseGrabber() is self.canvas:
-            self.canvas.releaseMouse()
-        self.canvas.unsetCursor()
+        self.canvas.cancel_drag()
 
     def set_drag_enabled(self, enabled):
         if not enabled:

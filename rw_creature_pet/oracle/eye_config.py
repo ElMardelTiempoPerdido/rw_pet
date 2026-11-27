@@ -26,12 +26,12 @@ class EyeAppearance:
 
     def __post_init__(self):
         if not isinstance(self.color, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', self.color):
-            raise ValueError('眼睛颜色必须为 #RRGGBB 颜色')
+            raise ValueError('眼睛颜色必须为#RRGGBB颜色')
         for name in ('visible', 'default_open'):
             if type(getattr(self, name)) is not bool:
-                raise ValueError(Message('眼睛参数 {name} 必须为布尔值', name=name))
+                raise ValueError(Message('眼睛参数{name}必须为布尔值', name=name))
         if self.height_mode not in ('normal', 'lower'):
-            raise ValueError('眼位高度必须为 normal 或 lower')
+            raise ValueError('眼位高度必须为normal或lower')
         if not isinstance(self.kind, str) or self.kind not in dict(EYE_KINDS):
             raise ValueError(Message('不支持的眼睛形态：{kind}', kind=self.kind))
 

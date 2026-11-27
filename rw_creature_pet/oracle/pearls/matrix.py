@@ -44,7 +44,7 @@ class PearlMatrix:
 
     def __init__(self, world, body_region, center, normal, width, height, count=14):
         if type(count) is not int or not 1 <= count <= 64:
-            raise ValueError('矩阵珠数量必须为 1～64 的整数')
+            raise ValueError('矩阵珍珠数量必须为 1～64 的整数')
         self.world = world
         self.extracted = self.extracted_member = None
         self._extracted_replan_ticks = 0

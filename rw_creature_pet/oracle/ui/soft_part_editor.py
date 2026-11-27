@@ -1,4 +1,4 @@
-"""自定义迭代器的柔性部件编辑器，使用角色设置的统一保存边界"""
+"""柔性部件编辑器"""
 from dataclasses import replace
 from pathlib import Path
 
@@ -17,12 +17,12 @@ from .settings_style import NOTE_STYLE, parameter_group_background
 from .form_layout import ContentForm
 
 
-SOFT_PART_LABELS = (('soft_part_1', '启用柔性部件 1'), ('soft_part_2', '启用柔性部件 2'))
+SOFT_PART_LABELS = (('soft_part_1', '启用柔性部件1'), ('soft_part_2', '启用柔性部件2'))
 CHOICES = {
     'kind': (('rectangle', '矩形'), ('ellipse', '椭圆'), ('trapezoid', '梯形'),
-             ('triangle', '三角形'), ('line', '圆端直线'), ('png', 'PNG 贴图')),
+             ('triangle', '三角形'), ('line', '圆端直线'), ('png', 'png贴图')),
     'layer': (('back', '人偶后方'), ('front', '人偶前方')),
-    'anchor': (('neck', '颈根（随胸肩）'), ('head', '头部'), ('waist', '腰部')),
+    'anchor': (('neck', '颈部'), ('head', '头部'), ('waist', '腰部')),
 }
 PERCENT_FIELDS = ('softness', 'damping', 'tip_width_ratio')
 
@@ -66,7 +66,7 @@ class SoftPartEditor(ImagePreviewEditor):
         color.setFixedWidth(100)
         right.addRow('颜色', color)
         color.valueChanged.connect(lambda v: self.change(color=v))
-        for pair in ((('offset_x', 'X 偏移'), ('offset_y', 'Y 偏移')),
+        for pair in ((('offset_x', 'x偏移'), ('offset_y', 'y偏移')),
                      (('width', '宽度'), ('length', '长度')),
                      (('angle', '根部出发角度'), ('tip_width_ratio', '梯形末端宽度')),
                      (('softness', '柔软程度'), ('damping', '回摆衰减'))):
@@ -85,8 +85,7 @@ class SoftPartEditor(ImagePreviewEditor):
                 control.setKeyboardTracking(True)
                 column.addRow(label, control)
                 control.valueChanged.connect(lambda v, n=name, f=factor: self.change(**{n: v/f}))
-        self.parameter_controls['angle'].setToolTip('0 沿固定部位朝脚的方向，正值顺时针旋转')
-        self.parameter_controls['tip_width_ratio'].setToolTip('相对根部宽度的比例，仅影响梯形')
+        self.parameter_controls['tip_width_ratio'].setToolTip('仅影响梯形')
         self.parameter_controls['softness'].setToolTip('越高越容易弯折')
         self.parameter_controls['damping'].setToolTip('越高越快停止回摆')
 
@@ -101,7 +100,7 @@ class SoftPartEditor(ImagePreviewEditor):
         self.file_label = QLabel()
         self.file_label.setTextFormat(Qt.TextFormat.PlainText)
         self.file_label.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
-        self.import_button = QPushButton('导入 PNG')
+        self.import_button = QPushButton('导入png')
         self.clear_button = QPushButton('移除贴图')
         for button in (self.import_button, self.clear_button):
             button.setAutoDefault(False)
@@ -110,10 +109,6 @@ class SoftPartEditor(ImagePreviewEditor):
         row.addWidget(self.import_button)
         row.addWidget(self.clear_button)
         png.addLayout(row)
-        # note = QLabel('静态 PNG，宽高各为 1～128 像素，不超过 1 MB；顶边中点接根部，按原始像素尺寸显示，保留原色与透明度')
-        # note.setWordWrap(True)
-        # note.setStyleSheet(NOTE_STYLE)
-        # png.addWidget(note)
         self.message = QLabel()
         self.message.setTextFormat(Qt.TextFormat.PlainText)
         self.message.setWordWrap(True)
@@ -180,16 +175,16 @@ class SoftPartEditor(ImagePreviewEditor):
             if image is not None and not image.isNull() else QPixmap())
         name = value.image_name or (Path(value.image_path).name if value.image_path else '')
         text = (Message('{name} - {width}×{height} px', name=name, width=image.width(), height=image.height())
-                if image is not None and not image.isNull() else name or '尚未选择 PNG')
+                if image is not None and not image.isNull() else name or '尚未选择png')
         self.file_label.setText(tr(text))
         self.file_label.setToolTip(value.image_path)
         error = self._error if self.assets_active else ''
         if self.assets_active and not error and png and value.enabled and image.isNull():
-            error = '请导入柔性部件 PNG、选择几何形状，或关闭此部件'
+            error = '请导入柔性部件png、选择几何形状，或关闭此部件'
         self.message.setText(tr(error))
         self.message.setVisible(bool(error))
     def choose_file(self):
-        source, _ = QFileDialog.getOpenFileName(self, tr('选择柔性部件 PNG'), '', 'PNG (*.png)',
+        source, _ = QFileDialog.getOpenFileName(self, tr('选择柔性部件png'), '', 'PNG (*.png)',
                                                options=QFileDialog.Option.DontUseNativeDialog)
         if source:
             self.import_file(source)
@@ -210,5 +205,5 @@ class SoftPartEditor(ImagePreviewEditor):
     def validate(self):
         if self._value.enabled and self._value.kind == 'png':
             if not self._value.image_path:
-                raise ValueError('请导入柔性部件 PNG、选择几何形状，或关闭此部件')
+                raise ValueError('请导入柔性部件png、选择几何形状，或关闭此部件')
             read_face_png(self._value.image_path, self._value.IMAGE_MAX_SIZE)

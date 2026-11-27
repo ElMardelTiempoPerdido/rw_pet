@@ -464,7 +464,7 @@ class PrinceTentacles:
         self.gait = PrinceGait(self)
 
     def attachment(self, scene):
-        frame = scene.prince_posture.frame(scene.appearance.upper, scene.appearance.direction)
+        frame = scene.appearance.prince_frame()
         return frame.chest+self.outward*self.BACK_OUTSET-frame.chest_direction*self.BACK_DOWN
 
     def part_root(self, definition):

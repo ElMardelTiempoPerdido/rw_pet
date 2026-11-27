@@ -19,14 +19,16 @@ class OverseerDesktopLayer(QWidget):
         self.viewport = None
         self.pixel_mode = 'classic'
         self.coarse_pixels_4x = False
+        self.glow = None
         self.alpha = 1.
         self._frame_key = None
 
-    def configure(self, atlas, pixel_mode, coarse_pixels_4x=False):
+    def configure(self, atlas, pixel_mode, coarse_pixels_4x=False, *, glow=None):
         if self.renderer.atlas is not atlas:
             self.renderer = OverseerRenderer(atlas)
         self.pixel_mode = pixel_mode
         self.coarse_pixels_4x = coarse_pixels_4x
+        self.glow = glow
 
     def bind(self, viewport):
         self.viewport = viewport
@@ -41,13 +43,16 @@ class OverseerDesktopLayer(QWidget):
             changed = self.isVisible()
             self.suspend()
             return changed
-        key = (self.model.revision, alpha, self.viewport, self.pixel_mode, self.coarse_pixels_4x, self.renderer)
+        key = (self.model.revision, alpha, self.viewport, self.pixel_mode, self.coarse_pixels_4x,
+               self.renderer, self.glow)
         if key == self._frame_key and self.isVisible():
             return False
         self.alpha = alpha
         v, m = self.viewport, self.model
         # 固定的保守外形窗口，留出眼部偏移/辉光/触须余量，避免逐帧更改窗口大小。
         extent = m.reach+m.head_extra_extent+max(m.filament_length+24, m.observation_extent+4)
+        if self.glow is not None:
+            extent += self.glow.margin
         center = v.to_global(m.root)
         workarea = QRectF(v.x, v.y, v.width, v.height).toAlignedRect()
         rect = QRectF(center.x-extent*v.scale, center.y-extent*v.scale,
@@ -75,7 +80,7 @@ class OverseerDesktopLayer(QWidget):
                 p.scale(v.scale, v.scale)
                 self.renderer.draw(p, self.model, self.alpha,
                                    pixel_mode=self.pixel_mode, raster_scale=v.requested_scale,
-                                   coarse_pixels_4x=self.coarse_pixels_4x)
+                                   coarse_pixels_4x=self.coarse_pixels_4x, glow=self.glow)
         finally:
             p.end()
 
@@ -89,7 +94,7 @@ class OverseerDesktopGroup:
         self.viewport = None
         self.configure(config, atlas, 'classic')
 
-    def configure(self, config, atlas, pixel_mode, coarse_pixels_4x=False):
+    def configure(self, config, atlas, pixel_mode, coarse_pixels_4x=False, *, glow=None):
         self.group.configure(config)
         for key in set(self.layers)-self.group.entries.keys():
             layer = self.layers.pop(key)
@@ -98,7 +103,7 @@ class OverseerDesktopGroup:
         for key, entry in self.group.entries.items():
             if key not in self.layers:
                 self.layers[key] = OverseerDesktopLayer(self.owner, entry, atlas)
-            self.layers[key].configure(atlas, pixel_mode, coarse_pixels_4x)
+            self.layers[key].configure(atlas, pixel_mode, coarse_pixels_4x, glow=glow)
 
     def bind(self, viewport, bounds, edges, *, reset=False):
         self.viewport = viewport

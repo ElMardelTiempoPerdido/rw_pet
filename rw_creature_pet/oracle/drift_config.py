@@ -55,4 +55,4 @@ class DriftConfig:
             validate_range('oracle.drift.'+name,
                            getattr(self, name+'_min_'+unit), getattr(self, name+'_max_'+unit))
         if self.short_pause_weight+self.normal_pause_weight+self.long_pause_weight <= 0:
-            raise ValueError('短暂停顿、普通停顿和长歇权重不能同时为 0')
+            raise ValueError('短暂停顿、普通停顿和长歇权重不能同时为0')

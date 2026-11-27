@@ -1,4 +1,4 @@
-"""Oracle 桌面接入：所选屏幕工作区、物理像素倍率、透明穿透与托盘入口。"""
+"""桌面接入：所选屏幕工作区，物理像素倍率，透明穿透，托盘入口"""
 from dataclasses import dataclass, replace
 from math import isfinite
 from time import perf_counter
@@ -20,6 +20,7 @@ from ..audio.assets import make_voice_player
 from ..audio.playback import prepared_voice_error, sync_oracle_voice
 from ..interaction.input import PuppetHitMap
 from ...shared.geometry import Vec2
+from ...shared.glow import GlowStyle
 from ..scene import OracleScene, RailSide
 from ..config import DISPLAY_SCALES
 from ..space import ALL_EDGES, SpaceAssessment, minimum_world_size
@@ -27,6 +28,7 @@ from ..motion.navigation import CurveRoute
 from ..graphics.render import OracleRenderer
 from ..graphics.damage import visual_bounds
 from .overseer import overseer_bounds, puppet_position, spawn_context
+from .cursor_takeover import OracleCursorTakeover
 from ...shared.timing import FixedStepper
 from ...shared.messages import Message
 from ...ui_config import UiConfig
@@ -35,7 +37,9 @@ from ...i18n import language_manager, tr
 
 @dataclass(frozen=True, slots=True)
 class OracleDesktopViewport:
-    """工作区使用 Qt 的全局 DIP；场景单位通过倍率换成屏幕物理像素。"""
+    """
+    场景单位通过倍率换成屏幕物理像素
+    """
     x: float
     y: float
     width: float
@@ -50,13 +54,13 @@ class OracleDesktopViewport:
         if not all(isfinite(v) for v in (self.x, self.y, self.width, self.height, self.dpr, self.requested_scale)):
             raise ValueError('桌面坐标和缩放必须为有限数值')
         if self.width <= 0 or self.height <= 0 or self.dpr <= 0:
-            raise ValueError('桌面工作区和 DPI 倍率必须大于零')
+            raise ValueError('桌面工作区和dpi倍率必须大于零')
         if self.requested_scale not in DISPLAY_SCALES:
-            raise ValueError('Oracle 缩放仅支持 1×、1.5×、2×、3×、4×')
+            raise ValueError('缩放仅支持1×、1.5×、2×、3×、4×')
 
     @property
     def physical_scale(self):
-        # 启动或显示器变化时临时保护；不覆盖用户保存的倍率和活动参数
+        # 启动或显示器变化时临时保护
         w, h = minimum_world_size(self.arm_scale, self.edge_fraction, self.allowed_edges)
         return min(self.requested_scale, self.width*self.dpr/w, self.height*self.dpr/h)
 
@@ -85,12 +89,13 @@ class OracleDesktopViewport:
         return (point-Vec2(self.x, self.y))*(1/self.scale)
 
     def physical_to_world(self, point, work_area):
-        # Win32 与 Qt 均映射到同一工作区；直接在物理像素间换算，避免混合 DPI 二次缩放。
+        # win32与qt均映射到同一工作区
+        # 直接在物理像素间换算，避免混合dpi二次缩放
         return (point-Vec2(work_area.left, work_area.top))*(1/self.physical_scale)
 
 
 def current_anchor(scene):
-    """把正在滑动的底座映射到当前边及边内比例，而非最初配置的边。"""
+    """把正在滑动的底座映射到当前边及边内比例"""
     p, w = scene.base, scene.world
     side = min(((p.y, RailSide.TOP), (w.width-p.x, RailSide.RIGHT),
                 (w.height-p.y, RailSide.BOTTOM), (p.x, RailSide.LEFT)),
@@ -110,7 +115,8 @@ class OracleDesktopMotion:
         settings = replace(config, world_width=size.x, world_height=size.y, sliding_base=True)
         if previous is not None:
             side, fraction = current_anchor(previous)
-            # 缩放/重建保留当前边；若它已被禁用，回到用户选择的启动边。
+            # 缩放/重建保留当前边
+            # 被禁用回到启动边
             if preserve_anchor and side.value in settings.allowed_edges:
                 settings = replace(settings, base_side=side.value, base_fraction=fraction)
             if preserve_options:
@@ -125,12 +131,13 @@ class OracleDesktopMotion:
                                pearl_matrix_count=previous.config.pearl_matrix_count,
                                pearl_inner_count=previous.config.pearl_inner_count,
                                pearl_outer_count=previous.config.pearl_outer_count,
+                               pearl_fixed_enabled=previous.config.pearl_fixed_enabled,
                                pearl_fixed_count=previous.config.pearl_fixed_count,
                                pearl_satellite_count=previous.config.pearl_satellite_count)
         self.scene = OracleScene(settings)
         if previous is not None:
-            # 原路径/速度不能沿用到变形后的非凸活动带。身体、底座、头颈及
-            # 次级外观整组重建，第一帧的 previous/current 一致，避免跨屏拉线。
+            # 原路径/速度不能沿用到变形后的非凸活动带
+            # 身体、底座、头颈及次级外观整组重建，第一帧的previous/current一致，避免跨屏拉线
             old = previous.world
             for pearl, prior in zip(self.scene.fixed_pearls.roots, previous.fixed_pearls.roots):
                 p = prior.home
@@ -165,6 +172,8 @@ class OracleDesktopMotion:
             self.scene.halo.random.setstate(previous.halo.random.getstate())
             self.scene.halo_arcs.inherit_cooldown(previous.halo_arcs)
             self.scene.projection.inherit_cooldown(previous.projection)
+            for name in ('random', 'visual_random'):
+                getattr(self.scene.cursor_strike, name).setstate(getattr(previous.cursor_strike, name).getstate())
             self.scene.projection.available = previous.projection.available
             self.scene.behavior.completed_cycles = previous.behavior.completed_cycles
             self.scene.behavior.cross_cooldown = previous.behavior.cross_cooldown
@@ -191,7 +200,7 @@ class OracleDesktopWindow(QWidget):
     def __init__(self, config, scale=1., config_path=None, *, renderer=None, config_store=None, assets=None):
         super().__init__()
         if scale not in DISPLAY_SCALES:
-            raise ValueError('Oracle 缩放仅支持 1×、1.5×、2×、3×、4×')
+            raise ValueError('缩放仅支持1×、1.5×、2×、3×、4×')
         if not QSystemTrayIcon.isSystemTrayAvailable():
             raise RuntimeError('系统托盘不可用，无法提供桌宠退出入口')
         self.config, self.config_path = config, config_path
@@ -225,10 +234,12 @@ class OracleDesktopWindow(QWidget):
         self._next_render_time = 0.
         self.last_time = perf_counter()
         self._closing = False
+        self._oracle_visibility = None
         self._screen_valid = False
         self.debug_window = None
         self.action_toolbar = None
         self.drag_input = DragInputWindow(self)
+        self.cursor_takeover = OracleCursorTakeover(self.drag_input, self)
         self.drag_hit = PuppetHitMap()
         self.window_tracker = desktop_window_tracker(QApplication.platformName())
         self._next_window_poll = 0.
@@ -262,14 +273,18 @@ class OracleDesktopWindow(QWidget):
         self.menu = QMenu(self)
         self.character_menu = CharacterMenu(self)
         self.menu.addMenu(self.character_menu)
+        self.oracle_visible_action = self.menu.addAction('显示迭代器人偶')
+        self.oracle_visible_action.setCheckable(True)
+        self.oracle_visible_action.setChecked(self.config.desktop.oracle_visible)
+        self.oracle_visible_action.toggled.connect(self.set_oracle_visible)
         self.pause_action = self.menu.addAction('暂停桌宠')
         self.pause_action.setCheckable(True)
         self.pause_action.toggled.connect(self.set_paused)
-        self.drag_action = self.menu.addAction('开启鼠标拖动')
+        self.drag_action = self.menu.addAction('启用鼠标拖动')
         self.drag_action.setCheckable(True)
         self.drag_action.setChecked(self.config.interaction.drag_enabled)
         self.drag_action.toggled.connect(self.set_drag_enabled)
-        sizes = self.menu.addMenu('桌宠显示大小')
+        sizes = self.menu.addMenu('桌宠缩放')
         self.sizes_menu = sizes
         group = QActionGroup(sizes)
         self.scale_actions = {}
@@ -303,16 +318,17 @@ class OracleDesktopWindow(QWidget):
     def retranslate(self):
         self.setWindowTitle(tr('桌宠'))
         for action, source in ((self.pause_action, '继续桌宠' if self.pause_action.isChecked() else '暂停桌宠'),
-                               (self.drag_action, '开启鼠标拖动'), (self.settings_action, '打开设置菜单'),
+                               (self.oracle_visible_action, '显示迭代器人偶'),
+                               (self.drag_action, '启用鼠标拖动'), (self.settings_action, '打开设置菜单'),
                                (self.toolbar_action, '打开工具栏'), (self.reset_action, '重置桌宠位置'),
                                (self.exit_action, '退出')):
             action.setText(tr(source))
-        self.sizes_menu.setTitle(tr('桌宠显示大小'))
+        self.sizes_menu.setTitle(tr('桌宠缩放'))
         self.character_menu.setTitle(tr('切换角色'))
         for code, action in self.language_actions.items():
             action.setChecked(code == language_manager().language)
         actual = self.motion.viewport.physical_scale if self.motion else self.requested_scale
-        self.tray.setToolTip(tr('当前缩放 {scale:g}×', scale=actual))
+        self.tray.setToolTip(tr('当前{scale:g}×', scale=actual))
         if self.action_toolbar is not None:
             self.action_toolbar.retranslate()
             screen = self.ensure_screen()
@@ -443,7 +459,8 @@ class OracleDesktopWindow(QWidget):
                 pass
             self.motion.scene.drag.configure(replace(self.config.interaction, drag_enabled=self.drag_action.isChecked()))
             self.motion.scene.mouse_reaction.configure(self.motion.scene, self.config.interaction)
-            sync_oracle_voice(self.voice_player, self.motion.scene, paused=self.clock.paused)
+            if self.config.desktop.oracle_visible:
+                sync_oracle_voice(self.voice_player, self.motion.scene, paused=self.clock.paused)
             self._signature = viewport
             self.clock.accumulator = 0.
             self.last_time = perf_counter()
@@ -451,13 +468,14 @@ class OracleDesktopWindow(QWidget):
             self._next_render_time = 0.
             self.update()
             self.sync_overseer(reset=reset)
+        self.sync_oracle_visibility()
         self.sync_pause()
         if self.action_toolbar is not None and self.action_toolbar.isVisible():
             self.action_toolbar.fit_workarea(rect)
         if self.settings_dialog is not None and self.settings_dialog.isVisible():
             self.settings_dialog.fit_workarea(rect)
         actual = self.motion.viewport.physical_scale
-        self.tray.setToolTip(tr('当前缩放 {scale:g}×', scale=actual))
+        self.tray.setToolTip(tr('当前{scale:g}×', scale=actual))
         QTimer.singleShot(0, self, self.notify_space)
         if self.debug_window is None:
             self.show()
@@ -477,7 +495,7 @@ class OracleDesktopWindow(QWidget):
         message = space_description(info, viewport.requested_scale)
         if not info.valid:
             message += '\n'+tr('已临时缩小至 {scale:.2f}×，保存的倍率不变', scale=viewport.physical_scale)
-        self.tray.showMessage(tr('桌宠活动空间提示'), message+'\n'+tr('点击通知可打开设置'),
+        self.tray.showMessage(tr('桌宠移动空间提示'), message+'\n'+tr('点击通知可打开设置'),
                               QSystemTrayIcon.MessageIcon.Information)
 
     def event(self, event):
@@ -488,7 +506,7 @@ class OracleDesktopWindow(QWidget):
 
     def change_scale(self, scale):
         if scale not in DISPLAY_SCALES:
-            raise ValueError('Oracle 缩放仅支持 1×、1.5×、2×、3×、4×')
+            raise ValueError('缩放仅支持1×、1.5×、2×、3×、4×')
         if self.motion is not None:
             viewport = replace(self.motion.viewport, requested_scale=scale).with_settings(self.config.oracle)
             if not viewport.assessment.valid:
@@ -510,16 +528,25 @@ class OracleDesktopWindow(QWidget):
     def sync_overseer(self, *, reset=False):
         layer = self.overseers
         layer.configure(self.config.overseer, self.renderer.atlas, self.config.oracle.pixel_mode,
-                        self.config.oracle.coarse_pixels_4x)
+                        self.config.oracle.coarse_pixels_4x, glow=GlowStyle.from_config(self.config.oracle))
         if self.motion is not None and self.debug_window is None:
             layer.bind(self.motion.viewport, overseer_bounds(self.motion.scene),
                        self.motion.scene.config.allowed_edges, reset=reset)
         layer.refresh(self.clock.alpha, allowed=self._screen_valid and self.debug_window is None)
 
     def overseer_spawn_context(self, mouse=None):
-        return spawn_context(self.motion.scene, self.overseers.mouse_world() if mouse is None else mouse)
+        return spawn_context(self.motion.scene, self.overseers.mouse_world() if mouse is None else mouse,
+                             puppet_visible=self.config.desktop.oracle_visible)
 
     def step_scene(self):
+        if self.config.desktop.oracle_visible:
+            self.step_oracle()
+        layer = self.overseers
+        layer.step(self.overseer_spawn_context,
+                   puppet=puppet_position(self.motion.scene)
+                   if self.config.desktop.oracle_visible and layer.group.active else None)
+
+    def step_oracle(self):
         reaction = self.motion.scene.mouse_reaction
         scene, viewport = self.motion.scene, self.motion.viewport
         pointer = motion_pointer = None
@@ -530,12 +557,11 @@ class OracleDesktopWindow(QWidget):
             motion_pointer = Vec2(raw.x(), raw.y()) * (1/viewport.scale)
             pressed = mouse_button_down()
             if reaction.config.petting_enabled and not pressed:
-                inside = self.drag_hit.contains(self.renderer, scene, pointer, raster_scale=viewport.requested_scale)
+                inside = self.drag_hit.contains(self.renderer, scene, pointer,
+                                                raster_scale=viewport.requested_scale, displayed=True)
         reaction.sample_input(pointer, inside=inside, motion_pointer=motion_pointer, pressed=pressed)
         self.motion.step()
-        layer = self.overseers
-        layer.step(self.overseer_spawn_context,
-                   puppet=puppet_position(self.motion.scene) if layer.group.active else None)
+        self.cursor_takeover.step(scene)
 
     def current_settings(self):
         scene = self.motion.scene if self.motion is not None else None
@@ -586,7 +612,7 @@ class OracleDesktopWindow(QWidget):
         try:
             self.config_store.save(config)
         except (OSError, ValueError, TypeError) as exc:
-            self.tray.showMessage(tr('设置尚未保存'), tr('本次已生效，但下次启动无法复用：{error}', error=exc),
+            self.tray.showMessage(tr('设置尚未保存'), tr('{error}', error=exc),
                                   QSystemTrayIcon.MessageIcon.Warning)
         else:
             self.config, self.config_path = config, self.config_store.path
@@ -614,10 +640,13 @@ class OracleDesktopWindow(QWidget):
     def apply_settings(self, config, assets):
         """先准备新场景、写入配置，再公布运行状态；写入失败不改变当前桌宠。"""
         current = self.current_settings()
-        if replace(config, overseer=current.overseer) == current and assets.renderer is self.renderer:
-            # 只改监视者时保留人偶的输入、语音、物理和已绘制的桌面像素。
+        if (replace(config, overseer=current.overseer,
+                    desktop=replace(config.desktop, oracle_visible=current.desktop.oracle_visible)) == current
+                and assets.renderer is self.renderer):
+            # 监视者或人偶显示开关不重建仿真，不改变原有行动与位置
             self.config_store.save(config)
             self.config, self.config_path = config, self.config_store.path
+            self.sync_oracle_visibility()
             self.sync_overseer()
             return
         motion = None
@@ -635,17 +664,17 @@ class OracleDesktopWindow(QWidget):
         if viewport is not None:
             viewport = viewport.with_settings(config.oracle)
             if not viewport.assessment.valid:
-                raise ValueError('场景空间不足，请扩大活动带、缩小机械臂或降低显示倍率')
+                raise ValueError('场景空间不足，请扩大活动带/缩小机械臂/降低缩放')
         visual = {name: getattr(config.oracle, name)
                   for name in ('glow_enabled', 'glow_color', 'glow_radius', 'glow_opacity', 'hide_cords', 'outfit',
                                'body_appearance', 'custom_appearance', 'colors', 'custom_colors', 'coarse_pixels_4x',
                                'outfit_settings', 'prince_colors', 'prince_neck_width')}
-        # 外观开关不重置身体、行为或已选珍珠；线缆独立更新。
         previous_with_visual = replace(current.oracle, **visual)
         if viewport is not None and (screen_changed or config.oracle != previous_with_visual
                                      or config.desktop.scale != self.requested_scale):
-            # 显式修改启动百分比时立即采用新启动位置；其他重建保留当前边内位置。
-            motion = OracleDesktopMotion(config.oracle, viewport, self.motion.scene if self.motion else None, preserve_options=False,
+            # 显式修改启动百分比时立即采用新启动位置，其他重建保留当前边内位置
+            motion = OracleDesktopMotion(config.oracle, viewport, self.motion.scene if self.motion else None,
+                                         preserve_options=False,
                                          preserve_anchor=config.oracle.base_fraction == current.oracle.base_fraction)
         self.config_store.save(config)
         self.voice_player.stop()
@@ -689,10 +718,11 @@ class OracleDesktopWindow(QWidget):
         self._next_render_time = 0.
         if screen_changed:
             self.bind_screen(target_screen)
+        self.sync_oracle_visibility()
         self.sync_overseer()
         self.sync_pause()
         actual = self.motion.viewport.physical_scale if self.motion else self.requested_scale
-        self.tray.setToolTip(tr('当前缩放 {scale:g}×', scale=actual))
+        self.tray.setToolTip(tr('当前{scale:g}×', scale=actual))
         QTimer.singleShot(0, self, self.notify_space)
         self.update()
 
@@ -737,6 +767,44 @@ class OracleDesktopWindow(QWidget):
             allowed=self._screen_valid and self.debug_window is None and not self._closing)
         self.sync_toolbar()
 
+    def set_oracle_visible(self, visible):
+        self.config = replace(self.config, desktop=replace(self.config.desktop, oracle_visible=visible))
+        self.sync_oracle_visibility()
+        self.persist_settings()
+        if self.settings_dialog is not None:
+            self.settings_dialog.sync_oracle_visibility(visible)
+
+    def sync_oracle_visibility(self):
+        visible = self.config.desktop.oracle_visible
+        self.oracle_visible_action.blockSignals(True)
+        self.oracle_visible_action.setChecked(visible)
+        self.oracle_visible_action.blockSignals(False)
+        self.reset_action.setEnabled(visible)
+        if visible == self._oracle_visibility:
+            return
+        self._oracle_visibility = visible
+        if not visible:
+            self.voice_player.stop()
+            self.drag_input.suspend()
+            self.drag_hit.forget_displayed()
+            self.window_tracker.reset()
+            if self.motion is not None:
+                scene = self.motion.scene
+                scene.drag.release(cancel=True)
+                scene.drag_reactions.end(scene, cancel=True)
+                scene.window_reaction.cancel(scene)
+                scene.mouse_reaction.cancel(scene)
+                scene.petting_stars.clear()
+            if self.debug_window is not None:
+                self.debug_window.close()
+        # 共用时钟继续驱动监视者，人偶恢复时不追赶隐藏期间的时间
+        self.last_time = perf_counter()
+        self._last_revision = None
+        self._next_render_time = 0.
+        self._next_window_poll = 0.
+        self.update()  # 清除已绘制的本体、珍珠、光环、投影、线缆
+        self.sync_toolbar()
+
     def set_toolbar_visible(self, visible):
         if visible:
             initial = self.action_toolbar is None
@@ -759,9 +827,10 @@ class OracleDesktopWindow(QWidget):
             return
         blocked = ('工作区暂不可用' if self.motion is None or not self._screen_valid else
                    '调试窗口打开中，桌面人偶已暂停' if self.debug_window is not None else
-                   '桌宠已暂停，可从托盘菜单继续' if self.clock.paused else '')
+                   '已暂停' if self.clock.paused else '')
         self.action_toolbar.sync(self.motion.scene if self.motion else None, blocked,
-                                 overseer_available=self.overseers.group.available)
+                                 overseer_available=self.overseers.group.available,
+                                 oracle_visible=self.config.desktop.oracle_visible)
 
     def trigger_toolbar_action(self, action):
         self.sync_toolbar()
@@ -810,14 +879,22 @@ class OracleDesktopWindow(QWidget):
 
     def sync_drag_input(self):
         if (self._closing or self.motion is None or self.clock.paused
-                or not self._screen_valid or self.debug_window is not None
-                or not self.drag_action.isChecked()):
+                or not self._screen_valid or self.debug_window is not None or not self.config.desktop.oracle_visible):
+            self.drag_hit.forget_displayed()
             self.drag_input.suspend()
             return
         scene = self.motion.scene
-        self.drag_input.sync(scene.drag, self.drag_hit.get(self.renderer, scene, self.clock.alpha,
-                             raster_scale=self.motion.viewport.requested_scale),
-                             self.motion.viewport)
+        dragging = self.drag_action.isChecked()
+        # 关闭拖动仍可摸摸；鼠标远离时不为摸摸额外生成输入图
+        if dragging or (scene.mouse_reaction.config.petting_enabled and self.drag_hit.needs_displayed):
+            hit = self.drag_hit.remember_displayed(self.renderer, scene, self.clock.alpha,
+                                                  raster_scale=self.motion.viewport.requested_scale)
+            if dragging:
+                self.drag_input.sync(scene.drag, hit, self.motion.viewport)
+                return
+        else:
+            self.drag_hit.forget_displayed()
+        self.drag_input.suspend()
 
     def set_paused(self, paused):
         self.pause_action.blockSignals(True)
@@ -828,7 +905,7 @@ class OracleDesktopWindow(QWidget):
         self.update()
 
     def poll_window_attention(self, now):
-        if self._closing or now < self._next_window_poll:
+        if self._closing or not self.config.desktop.oracle_visible or now < self._next_window_poll:
             return
         self._next_window_poll = now+.15
         update = self.window_tracker.poll()
@@ -852,16 +929,20 @@ class OracleDesktopWindow(QWidget):
             self.clock.advance(now-self.last_time, self.step_scene)
         self.last_time = now
         scene = self.motion.scene if self.motion is not None else None
-        sync_oracle_voice(self.voice_player, scene, paused=self.clock.paused or self._closing)
+        if self.config.desktop.oracle_visible:
+            sync_oracle_voice(self.voice_player, scene, paused=self.clock.paused or self._closing)
         self.sync_toolbar()
         if self.motion is None or self.clock.paused or self.debug_window is not None or not self._screen_valid:
             return
-        s = self.motion.scene
-        revision = (s.appearance, s.appearance.revision, s.pearl_visual_revision, s.eyes.revision,
-                    s.halo_visual_revision, s.projection.revision, s.soft_parts, s.soft_parts.revision,
-                    s.support_visual_revision)
-        changed = (revision != self._last_revision or not s.appearance.sleeping or not s.arrived
-                   or not s.pearls_settled or s.eyes.moving or not s.soft_parts.sleeping)
+        revision, changed = None, False
+        if self.config.desktop.oracle_visible:
+            s = self.motion.scene
+            revision = (s.appearance, s.appearance.revision, s.pearl_visual_revision, s.eyes.revision,
+                        s.halo_visual_revision, s.projection.revision, s.soft_parts, s.soft_parts.revision,
+                        s.support_visual_revision, s.petting_stars, s.petting_stars.revision,
+                        s.cursor_strike, s.cursor_strike.revision)
+            changed = (revision != self._last_revision or not s.appearance.sleeping or not s.arrived
+                       or not s.pearls_settled or s.eyes.moving or not s.soft_parts.sleeping)
         if now >= self._next_render_time:
             # 显示层分离：监视者刷新不进入人偶损伤矩形、命中图或渲染缓存。
             overseer_changed = self.overseers.refresh(self.clock.alpha)
@@ -878,7 +959,7 @@ class OracleDesktopWindow(QWidget):
                 self._next_render_time += (int((now-self._next_render_time)/interval)+1)*interval
 
     def frame_bounds(self):
-        if self.motion is None:
+        if self.motion is None or not self.config.desktop.oracle_visible:
             return QRect()
         box = visual_bounds(self.motion.scene)
         scale = self.motion.viewport.scale
@@ -891,7 +972,7 @@ class OracleDesktopWindow(QWidget):
             p.setCompositionMode(QPainter.CompositionMode.CompositionMode_Source)
             p.fillRect(self.rect(), Qt.GlobalColor.transparent)
             p.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
-            if self.motion is not None and self._screen_valid:
+            if self.motion is not None and self._screen_valid and self.config.desktop.oracle_visible:
                 scale = self.motion.viewport.scale
                 p.scale(scale, scale)
                 p.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -900,9 +981,12 @@ class OracleDesktopWindow(QWidget):
         finally:
             p.end()
         self._painted_bounds = self.frame_bounds()
-        self.sync_drag_input()
+        if self.config.desktop.oracle_visible:
+            self.sync_drag_input()
 
     def open_debug(self):
+        if not self.config.desktop.oracle_visible:
+            return
         if self.debug_window is None:
             self.voice_player.stop()
             from .debug_window import OracleDebugWindow
@@ -954,6 +1038,7 @@ class OracleDesktopWindow(QWidget):
         self._closing = True
         self.voice_player.stop()
         self.drag_input.close()
+        self.cursor_takeover.close()
         self.overseers.close()
         self.timer.stop()
         self.rebuild_timer.stop()

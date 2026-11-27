@@ -89,11 +89,11 @@ class GameDirectoryDetection(QObject):
         d = self.dialog
         if directory is not None:
             d.game_dir.setText(str(directory))
-            message = '已找到雨世界安装目录，确认后点击“保存并启动”'
+            message = '已找到雨世界安装目录，确认后点击[保存并启动]'
         elif timed_out:
-            message = '自动检测超时，请点击“浏览...”手动选择雨世界安装目录'
+            message = '自动检测超时，请点击[浏览...]手动选择您的雨世界安装目录'
         else:
-            message = '未能自动找到雨世界安装目录，请点击“浏览...”手动选择'
+            message = '未能自动找到您的雨世界安装目录，请点击[浏览...]手动选择'
         self.overlay.hide()
         d.busy(False)
         d.sync_dependencies()

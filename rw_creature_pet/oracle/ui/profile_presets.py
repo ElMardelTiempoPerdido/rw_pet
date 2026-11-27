@@ -17,11 +17,11 @@ from .preset_dialogs import ProfileConflictDialog
 
 
 PROFILE_TEXTS = {
-    'label': '当前使用角色', 'import_button': '导入角色设置…', 'export_button': '导出分享此角色',
+    'label': '当前使用角色', 'import_button': '导入角色设置...', 'export_button': '导出分享此角色',
     'share_hint': '（建议使用此按钮分享角色配置噢！自行压缩文件夹可能会出现奇怪问题',
     'hint': '【角色设置】包含迭代器的【外观】与【影响行动风格的设置项】',
-    'read_error': '无法读取角色设置库：{error}', 'current': '当前角色设置（不关联文件）',
-    'duplicates': '重复角色设置「{name}」，最新有效版本列在第一项：\n{paths}',
+    'read_error': '无法读取角色设置库：{error}', 'current': '（不关联文件）',
+    'duplicates': '重复角色设置「{name}」',
     'load_error': '无法载入角色设置：{error}', 'loaded': '已加载当前选中的角色设置！',
     'import_title': '导入角色设置', 'filter': '角色设置 (*.zip *.json)',
     'import_error': '导入角色设置失败：{error}', 'export_title': '导出角色设置',
@@ -37,14 +37,14 @@ class ProfilePresetPanel(PresetPanel):
         self.before_import = lambda: None
         super().__init__(draft, apply, library=library or ProfileLibrary(), loader=load_profile,
                          texts=PROFILE_TEXTS, export_options=lambda: {'appearance_source': reference()})
-        self.create_button = QPushButton('新建角色…')
+        self.create_button = QPushButton('新建角色...')
         self.create_button.setAutoDefault(False)
         self.create_button.clicked.connect(self.createCharacter)
         self.layout().itemAt(1).layout().insertWidget(0, self.create_button)
         self.import_button.clicked.disconnect(self.choose_import)
         menu = QMenu(self.import_button)
-        self.import_actions = [(menu.addAction('从 ZIP 或 JSON 文件导入…', self.choose_import), '从 ZIP 或 JSON 文件导入…'),
-                               (menu.addAction('从角色文件夹导入…', self.choose_import_directory), '从角色文件夹导入…')]
+        self.import_actions = [(menu.addAction('从zip/json导入...', self.choose_import), '从zip/json导入...'),
+                               (menu.addAction('从角色文件夹导入...', self.choose_import_directory), '从角色文件夹导入...')]
         self.import_button.setMenu(menu)
         self.ready = True
 

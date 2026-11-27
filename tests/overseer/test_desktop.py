@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QApplication
 
 from rw_creature_pet.config import AppConfig
 from rw_creature_pet.shared.geometry import Vec2
+from rw_creature_pet.shared.glow import GlowStyle
 from rw_creature_pet.oracle.ui.desktop import OracleDesktopWindow
 from rw_creature_pet.oracle.graphics.render import OracleRenderer
 from rw_creature_pet.oracle.ui.overseer import puppet_position
@@ -28,7 +29,8 @@ class OverseerDesktopTests(unittest.TestCase):
     def setUp(self):
         config = AppConfig()
         config = replace(config, oracle=replace(config.oracle, halo_enabled=False),
-                         interaction=replace(config.interaction, hover_probability=0.),
+                         # 此组只统计监视者的鼠标读取，排除独立的摸摸检测
+                         interaction=replace(config.interaction, hover_probability=0., petting_enabled=False),
                          desktop=replace(config.desktop, autonomous=False))
         with patch('rw_creature_pet.oracle.ui.desktop.QSystemTrayIcon.isSystemTrayAvailable', return_value=True):
             self.w = OracleDesktopWindow(config, renderer=OracleRenderer())
@@ -305,6 +307,35 @@ class OverseerDesktopTests(unittest.TestCase):
         self.w.config = replace(self.w.config, overseer=replace(self.w.config.overseer,
             enabled=True, appearance_mode='resident', slots=tuple(OverseerSlot(i) for i in range(1, 5))))
         self.w.sync_overseer()
+
+    def test_glow_updates_all_layers_while_puppet_hidden_and_restores_window_extent(self):
+        self.configure_four()
+        w = self.w
+        w.config = replace(w.config, desktop=replace(w.config.desktop, oracle_visible=False))
+        w.sync_oracle_visibility()
+        for layer, edge in zip(w.overseers.layers.values(), Edge):
+            layer.events.preview(layer.model.bounds, Anchor(edge, .5))
+            for _ in range(65):
+                layer.model.step()
+            layer.refresh(1.)
+        rectangles = {key: layer.geometry() for key, layer in w.overseers.layers.items()}
+        models = tuple(layer.model for layer in w.overseers.layers.values())
+        w.config = replace(w.config, oracle=replace(w.config.oracle,
+            glow_enabled=True, glow_color='#9988ff', glow_radius=24., glow_opacity=.75))
+        w.sync_overseer()
+        for key, layer in w.overseers.layers.items():
+            self.assertEqual(layer.glow, GlowStyle('#9988ff', 24., .75))
+            self.assertTrue(layer.geometry().contains(rectangles[key]))
+            self.assertTrue(self.screen.rect.contains(layer.geometry()))
+            layer.grab()
+            self.assertIsNotNone(layer.renderer.glow.image)
+            self.assertTrue(layer.windowFlags() & Qt.WindowType.WindowTransparentForInput)
+        self.assertEqual(models, tuple(layer.model for layer in w.overseers.layers.values()))
+        w.config = replace(w.config, oracle=replace(w.config.oracle, glow_opacity=0.))
+        w.sync_overseer()
+        for key, layer in w.overseers.layers.items():
+            self.assertIsNone(layer.glow)
+            self.assertEqual(layer.geometry(), rectangles[key])
 
     def test_four_separate_layers_reuse_sleeping_puppet_and_read_cursor_once(self):
         from contextlib import ExitStack

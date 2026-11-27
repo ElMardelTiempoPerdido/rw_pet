@@ -3,7 +3,7 @@
   "version": 2,
   "id": "c667448b-ba22-4532-a392-5682ce8aa492",
   "name": "sig",
-  "updated_at": "2026-11-09T13:34:38.235592+00:00",
+  "updated_at": "2026-11-25T11:41:41.425577+00:00",
   "config": {
     "interaction": {
       "hover_avoidance_enabled": false,
@@ -13,7 +13,11 @@
       "hover_radius": 300.0,
       "petting_enabled": true,
       "petting_grace_seconds": 0.6,
-      "petting_seconds": 1.5
+      "petting_seconds": 1.5,
+      "petting_sway_degrees": 8.0,
+      "petting_sway_delay_seconds": 0.0,
+      "petting_sway_enabled": false,
+      "petting_sway_speed": 1.0
     },
     "oracle": {
       "antigravity_duration_seconds": 300.0,
@@ -50,6 +54,12 @@
         }
       },
       "cross_edge_probability": 0.05,
+      "cursor_strike": {
+        "enabled": false,
+        "hold_seconds": 8.0,
+        "interval_seconds": 3.0,
+        "probability": 0.25
+      },
       "daily_activity": {
         "cross_edge_check_seconds": 20.0,
         "cross_edge_cooldown_seconds": 60.0,
@@ -239,9 +249,9 @@
       "voice": "sig"
     }
   },
-  "state": "history/state-e93d4869e24947ec93e2da0b7e4577a8.json",
+  "state": "history/state-8cda785c16ce49029623fb091336d9c0.json",
   "appearance": {
     "id": "35e16871-63e7-483e-abad-2eccc27ae608",
-    "path": "appearance/e93d4869e24947ec93e2da0b7e4577a8/appearance.json"
+    "path": "appearance/8cda785c16ce49029623fb091336d9c0/appearance.json"
   }
 }

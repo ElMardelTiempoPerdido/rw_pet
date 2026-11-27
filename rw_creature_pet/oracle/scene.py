@@ -21,6 +21,7 @@ from .behavior.controller import Activity, OracleBehavior
 from .behavior.eyes import OracleEyes
 from .effects.halo import OracleHalo
 from .effects.halo_arcs import HaloArcs
+from .effects.petting_stars import PettingStars
 from .pearls.matrix import PearlMatrix
 from .pearls.orbits import PearlOrbits
 from .pearls.fixed import FixedPearls
@@ -431,6 +432,7 @@ class OracleScene:
         self.drag_reactions = OracleDragReactions(self.config.drag_reactions)
         self.drag_expressions = OracleDragExpressions(self.config.drag_expressions)
         self.projection = self.drag_reactions.projection
+        self.cursor_strike = self.drag_reactions.strike
         if previous_projection is not None:
             self.projection.available = previous_projection.available
             self.projection.inherit_cooldown(previous_projection)
@@ -442,6 +444,7 @@ class OracleScene:
         self.set_pearl_orbits(self.pearl_orbits_enabled)
         self.ticks = 0
         self.appearance = OracleAppearance(self)
+        self.petting_stars = PettingStars()
         self.prince_tentacles = PrinceTentacles(self) if self.prince_posture is not None else None
         self.soft_parts = SoftParts(self)
         self.halo = OracleHalo(self.world, self.orbit_center, self.config.halo_scale)
@@ -611,10 +614,12 @@ class OracleScene:
             self.pearl_orbits = None
 
     def _reset_fixed_pearls(self):
+        config = self.config
         region = self.navigator.region if self.navigator else self.body_region
+        fixed_count = config.pearl_fixed_count if config.pearl_fixed_enabled else 0
         self.fixed_pearls = FixedPearls(self.world, region, self.body.chunks[0].position,
-            self.base_normal(), self.config.pearl_follow_width, self.config.pearl_follow_height,
-            self.config.pearl_fixed_count, self.config.pearl_satellite_count, matrix=self.pearl_matrix)
+            self.base_normal(), config.pearl_follow_width, config.pearl_follow_height,
+            fixed_count, config.pearl_satellite_count, matrix=self.pearl_matrix)
 
     def set_pearl_counts(self, *, matrix=None, inner=None, outer=None, fixed=None, satellite=None):
         """调试即时数量预览；先验证整份配置，再重建发生变化的组。"""
@@ -645,7 +650,7 @@ class OracleScene:
 
     @property
     def pearl(self):
-        """旧诊断脚本的首颗固定珠别名；不再创建额外调试单珠。"""
+        """旧诊断脚本的首颗固定珍珠别名；不再创建额外调试单珠。"""
         return self.fixed_pearls.roots[0] if self.fixed_pearls.roots else None
 
     @property
@@ -752,6 +757,8 @@ class OracleScene:
             self.head.previous_position += offset
             self.head.neck_extension = extension
         prince = self.config.body_appearance == 'prince'
+        if not prince:
+            self.petting_stars.clear()
         if prince != (self.prince_posture is not None):
             # 抓取句柄属于旧身体轴，切换角色时先结束它，避免继续访问已移除的节点
             if getattr(self, 'drag', None) is not None:
@@ -770,6 +777,8 @@ class OracleScene:
                     self.base, self.body.chunks[0].position-direction*self.arm.lengths[3],
                     self.base_normal(), self.arm.corridor, self.config.arm_scale)
             # 设置面板可能在暂停时切换角色，同步替换支撑层而不等待下一次物理步
+            # 触手初始固定点读取显示身体轴，不能仍引用切换前的姿态对象
+            self.appearance.prince_posture = self.prince_posture
             self.prince_tentacles = PrinceTentacles(self) if prince else None
             if self.navigator:
                 self.navigator.region = EdgeRegion(self.world, reach=self.movement_reach)
@@ -792,6 +801,7 @@ class OracleScene:
             self.drag.step_body()
         else:
             self._step_motion()
+        self.cursor_strike.step(self)
         self.drag_reactions.step(self)
         self.drag_expressions.step(self)
         self._step_appearance()
@@ -917,6 +927,7 @@ class OracleScene:
                           guide_region=self.drag.saved_corridor if self.drag.recovering else None)
         self.projection.avoid_arm(self)
         self.appearance.step(self)
+        self.petting_stars.step(self)
         if self.prince_posture is not None:
             if self.prince_tentacles is None:
                 self.prince_tentacles = PrinceTentacles(self)

@@ -13,8 +13,8 @@ from .inputs import WheelSafeComboBox, WheelSafeDoubleSpinBox
 EAR_LABELS = {'ear_body': '耳机主体', 'ear_part_1': '耳机配件 1',
               'ear_part_2': '耳机配件 2', 'ear_part_3': '耳机配件 3'}
 SHAPE_LABELS = (('ellipse', '椭圆'), ('rectangle', '矩形'), ('trapezoid', '梯形'),
-                ('triangle', '三角形'), ('line', '直线'), ('png', 'PNG 贴图'))
-TONE_LABELS = (('shell', '附件底色'), ('highlight', '附件高光'), ('split', '双面色'))
+                ('triangle', '三角形'), ('line', '直线'), ('png', 'png贴图'))
+TONE_LABELS = (('shell', '纯底色'), ('highlight', '纯高光色'), ('split', '自动底色+高光'))
 
 
 class EarPartEditor(FaceDecalEditor):
@@ -89,7 +89,7 @@ class EarPartEditor(FaceDecalEditor):
                     widget.setItemText(index, tr(label))
 
     def choose_file(self):
-        source, _ = QFileDialog.getOpenFileName(self, tr('选择耳机 PNG'), '', 'PNG (*.png)',
+        source, _ = QFileDialog.getOpenFileName(self, tr('选择耳机png'), '', 'PNG (*.png)',
                                                options=QFileDialog.Option.DontUseNativeDialog)
         if source:
             self.import_file(source)
@@ -112,5 +112,5 @@ class EarPartEditor(FaceDecalEditor):
     def validate(self):
         if self._value.enabled and self._value.kind == 'png':
             if not self._value.image_path:
-                raise ValueError('请导入耳机 PNG、选择几何形状，或关闭此部件')
+                raise ValueError('请导入耳机png、选择几何形状，或关闭此部件')
             read_face_png(self._value.image_path)

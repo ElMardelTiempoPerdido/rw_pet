@@ -1,4 +1,4 @@
-"""斗篷槽位的参数组，使用外观字段的统一自动保存与恢复流程"""
+"""斗篷槽位的参数组，复用外观字段的统一自动保存与恢复流程"""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFormLayout, QSizePolicy, QWidget
 
@@ -26,20 +26,17 @@ def build_cape_settings(settings, form, cape):
     left, right = settings.two_columns(row)
     settings.spin(left, '斗篷长度', PREFIX+'length', cape.length, *CAPE_RANGES['length'],
                   decimals=1, step=1., suffix=' px')
-    settings.controls[PREFIX+'length'].setToolTip('自然下垂时，从肩部上缘到下摆最低点的长度')
-    selector = OutfitChoice((('arc', '弧形'), ('v', 'V 型')), cape.neckline_shape)
+    selector = OutfitChoice((('arc', '弧形'), ('v', 'v形')), cape.neckline_shape)
     settings.controls[PREFIX+'neckline_shape'] = selector
     right.addRow('斗篷领口形状', selector)
     for labels in ((('领口宽度', 'neckline_width'), ('领口深度', 'neckline_depth')),
                    (('领口起始高度', 'neckline_height'), ('弧形圆润度', 'neckline_roundness')),
-                   (('V 型尖端圆角', 'neckline_tip_radius'),)):
+                   (('v形尖端圆角', 'neckline_tip_radius'),)):
         for column, (label, name) in zip(settings.two_columns(row), labels):
             ratio = name == 'neckline_roundness'
             settings.spin(column, label, PREFIX+name, getattr(cape, name), *CAPE_RANGES[name],
                           decimals=2 if ratio else 1, step=.05 if ratio else .5,
                           suffix='' if ratio else ' px')
-    settings.controls[PREFIX+'neckline_height'].setToolTip(
-        '相对胸部中心，正值向头部、负值向下摆；深度从此高度向下测量，修改宽度不会改变此高度')
     left, right = settings.two_columns(row)
     settings.check(left, '显示底边彩边', PREFIX+'hem_trim_enabled', cape.hem_trim_enabled)
     settings.color(right, '底边彩边颜色', PREFIX+'hem_trim_color', cape.hem_trim_color)
@@ -47,7 +44,6 @@ def build_cape_settings(settings, form, cape):
                                     ('底边彩边宽度', '彩边与底边距离'), ('hem_trim_width', 'hem_trim_gap')):
         settings.spin(column, label, PREFIX+name, getattr(cape, name), *CAPE_RANGES[name],
                       decimals=1, step=.5, suffix=' px')
-    settings.controls[PREFIX+'hem_trim_gap'].setToolTip('0 为贴边包边，大于 0 时向斗篷内侧留出间隔')
     for name in ('enabled', 'hem_trim_enabled'):
         settings.controls[PREFIX+name].toggled.connect(lambda: sync_cape_settings(settings))
     selector.currentIndexChanged.connect(lambda: sync_cape_settings(settings))

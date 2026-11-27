@@ -106,7 +106,7 @@ class OverseerDebugPanel(QDialog):
         self.finish_event_button = QPushButton('到期 / 退场')
         self.check_event_button = QPushButton('立即抽签')
         self.skip_cooldown_button = QPushButton('结束冷却')
-        self.settings_button = QPushButton('事件设置…')
+        self.settings_button = QPushButton('事件设置...')
         for controls in ((self.start_event_button, self.finish_event_button),
                          (self.check_event_button, self.skip_cooldown_button, self.settings_button)):
             row = QHBoxLayout()

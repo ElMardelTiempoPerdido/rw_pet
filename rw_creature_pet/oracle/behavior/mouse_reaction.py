@@ -91,6 +91,9 @@ class OracleMouseReaction:
 
     def desired_look(self, scene, ordinary):
         if self.petting.active:
+            # Prince 的向下视线会同时驱动头颈和躯干俯身，摸摸只叠加独立摇晃
+            if scene.config.body_appearance == 'prince':
+                return ordinary
             return scene.body.direction * -.4
         if self.petting.busy or not self.active:
             return ordinary

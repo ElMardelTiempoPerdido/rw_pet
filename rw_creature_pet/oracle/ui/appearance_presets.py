@@ -5,10 +5,10 @@ from .preset_panel import PresetPanel
 from .preset_dialogs import AppearanceImportDialog
 
 APPEARANCE_TEXTS = {
-    'label': '外观配置', 'import_button': '导入外观到当前角色设置…', 'export_button': '导出当前角色的外观…',
-    'hint': '*导入的外观数据将复制保存到当前角色设置中，即后续调整外观细节不会修改外观源文件',
+    'label': '外观配置', 'import_button': '导入外观到当前角色设置...', 'export_button': '导出当前角色的外观...',
+    'hint': '*导入的外观数据将复制保存到当前角色设置中',
     'read_error': '无法读取外观库：{error}', 'current': '当前外观（不关联文件）',
-    'duplicates': '重复外观「{name}」，最新有效版本列在第一项：\n{paths}',
+    'duplicates': '重复外观「{name}」',
     'load_error': '无法载入外观：{error}', 'loaded': '已载入外观',
     'import_title': '导入外观', 'filter': '外观配置 (*.json)', 'import_error': '导入外观失败：{error}',
     'export_title': '导出外观', 'name': '外观名称', 'default_name': '我的外观',

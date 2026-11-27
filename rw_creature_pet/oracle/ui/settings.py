@@ -1,4 +1,4 @@
-"""用户设置：角色调整自动保存，本机偏好显式应用，首次启动与托盘共用入口"""
+"""用户设置"""
 from dataclasses import replace
 from math import ceil, floor
 from pathlib import Path
@@ -36,6 +36,7 @@ from .soft_part_editor import SOFT_PART_LABELS, SoftPartEditor
 from .appearance_presets import AppearancePresetPanel
 from .profile_presets import ProfilePresetPanel
 from .behavior_settings import DRAG_PROBABILITIES, build_behavior_settings, sync_behavior_dependencies
+from .drag_expression_settings import retranslate_drag_expression_settings
 from .drift_settings import DRIFT_PERCENT_FIELDS
 from .mouse_settings import AVOIDANCE_PERCENT_FIELDS
 from .drag_settings import DRAG_PERCENT_FIELDS
@@ -60,11 +61,13 @@ PERCENTAGES = {'audio.volume', 'oracle.projection_opacity', 'oracle.glow_opacity
                'oracle.pearl_playback_probability', 'oracle.drag_projection_probability',
                'oracle.reading.start_probability',
                'interaction.hover_probability', 'interaction.hover_open_probability', 'interaction.drag_responsiveness',
+               'interaction.petting_sway_speed',
                'overseer.appearance_probability', 'overseer.relocation_probability',
                'overseer.observation_probability'}
 PERCENTAGES.update(('oracle.custom_appearance.robe_flare', 'oracle.custom_appearance.robe_hem_curve'))
 PERCENTAGES.update('oracle.drag_reactions.'+name for name, _ in DRAG_PROBABILITIES)
 PERCENTAGES.add('oracle.drag_expressions.probability')
+PERCENTAGES.add('oracle.cursor_strike.probability')
 PERCENTAGES.update('oracle.drift.'+name for name in DRIFT_PERCENT_FIELDS)
 PERCENTAGES.update('oracle.mouse_avoidance.'+name for name in AVOIDANCE_PERCENT_FIELDS)
 PERCENTAGES.update('oracle.drag_reactions.'+name for name in DRAG_PERCENT_FIELDS)
@@ -78,8 +81,7 @@ SETTINGS_TABS = (
     ('projection', '投影'), ('overseer', '监视者'), ('profile', '角色设置'), ('appearance', '外观细节'),
 )
 
-# 配色区每三个元素组成一行；None 保留空列，不改变其余列的宽度
-# 仅控制设置面板的展示顺序，每个颜色字段保留一次
+# 配色区每三个元素组成一行 None空列
 BELL_COLOR_ORDER = (
     'skin', 'eyes', 'third_eye',
     'head_shell', 'head_highlight', None,
@@ -119,7 +121,7 @@ def stored_value(key, value):
 
 
 class ScreenComboBox(WheelSafeComboBox):
-    """实时设备候选；热插拔、翻译刷新都保留尚未保存的选择。"""
+    """实时设备候选"""
     def __init__(self, selection):
         super().__init__()
         self.setFixedWidth(180)
@@ -141,7 +143,7 @@ class ScreenComboBox(WheelSafeComboBox):
         selected = find_screen(screens, key)
         blocked = self.blockSignals(True)
         self.clear()
-        self.addItem(tr('主屏幕（自动）'), '')
+        self.addItem(tr('主屏幕'), '')
         for screen in screens:
             name = screen.name().removeprefix('\\\\.\\')
             model = screen.model()
@@ -195,7 +197,7 @@ class OutfitSelector(QWidget):
 
 
 class _ParameterColumn(ContentForm):
-    """参数列：输入框靠右，标签使用它左侧的全部剩余宽度。"""
+    """参数列：输入框靠右，标签使用它左侧的全部剩余宽度"""
 
     def addRow(self, *args):
         if len(args) == 2:
@@ -217,7 +219,7 @@ class _ParameterColumn(ContentForm):
                 row.addLayout(control)
             super().addRow(row)
         else:
-            # 无单独标签的复选框仍靠左，不作为右对齐输入框处理。
+            # 无单独标签的复选框仍靠左，不作为右对齐输入框处理
             super().addRow(*args)
 
 
@@ -237,7 +239,7 @@ class _ParameterRow(QWidget):
             self.updateGeometry()
 
 def _parameter_columns(count=2):
-    """等宽参数列，未使用的列仍保留空间；默认双列，调色区使用三列"""
+    """等宽参数列，默认双列，调色区使用三列"""
     panel = _ParameterRow()
     row = QHBoxLayout(panel)
     row.setContentsMargins(0, 0, 0, 0)
@@ -256,7 +258,7 @@ def _parameter_columns(count=2):
 
 
 class _ParameterForm(SectionForm):
-    """分类页中的单个输入项占左列；说明、分割线与复合选择器保持整行。"""
+    """分类页中的单个输入项占左列；说明、分割线与复合选择器保持整行"""
 
     def addRow(self, *args):
         if len(args) == 2 and isinstance(args[1], (QAbstractSpinBox, QComboBox, QLineEdit, QPushButton)):
@@ -277,7 +279,7 @@ class OverseerSlotsEditor(QWidget):
         self.rows, self.colors, self.slots = {}, {}, {}
         self.appearances = {}
         self.sizes, self.filament_counts, self.filament_labels = {}, {}, {}
-        for key, label in enumerate(('监视者 1', '监视者 2', '监视者 3', '监视者 4'), 1):
+        for key, label in enumerate(('监视者1', '监视者2', '监视者3', '监视者4'), 1):
             row = QWidget()
             parameter_group_background(row)
             line = QGridLayout(row)
@@ -449,7 +451,7 @@ class OracleSettingsDialog(QDialog):
         row = QHBoxLayout()
         row.setSpacing(8)
         self.game_dir = QLineEdit(str(config.game_dir))
-        self.game_dir.setPlaceholderText('选择 Rain World 安装目录')
+        self.game_dir.setPlaceholderText('选择您的雨世界安装目录')
         self.browse_button = QPushButton('浏览...')
         self.browse_button.setMinimumWidth(78)
         self.browse_button.setAutoDefault(False)
@@ -478,6 +480,7 @@ class OracleSettingsDialog(QDialog):
         self.pages = {}
         forms = {key: self.tab(key, title, reset=key != 'profile') for key, title in SETTINGS_TABS}
         general = forms['general']
+        self.check(general, '显示迭代器人偶', 'desktop.oracle_visible', config.desktop.oracle_visible)
         scale = WheelSafeComboBox()
         scale.setFixedWidth(100)
         for value in DISPLAY_SCALES:
@@ -485,9 +488,9 @@ class OracleSettingsDialog(QDialog):
         scale.setCurrentIndex(DISPLAY_SCALES.index(config.desktop.scale))
         self.controls['desktop.scale'] = scale
         left, right = self.two_columns(general)
-        left.addRow('桌宠显示大小', scale)
+        left.addRow('桌宠缩放', scale)
         self.check(right, '使用更加狗啃的像素化效果', 'oracle.coarse_pixels_4x', config.oracle.coarse_pixels_4x)
-        self.controls['oracle.coarse_pixels_4x'].setToolTip('用于 2× 和 4×：勾选后按 1× 计算像素并直接放大，关闭时使用 2× 像素')
+        self.controls['oracle.coarse_pixels_4x'].setToolTip('只对2×和4×缩放生效')
         self.check(general, '人偶想去哪去哪', 'desktop.autonomous', config.desktop.autonomous)
 
         auto_note = QLabel('*勾选此项时，人偶会自主移动')
@@ -502,8 +505,6 @@ class OracleSettingsDialog(QDialog):
         self.check(left, '启用鼠标拖动', 'interaction.drag_enabled', config.interaction.drag_enabled)
         self.spin(right, '拖动跟手程度', 'interaction.drag_responsiveness',
                   config.interaction.drag_responsiveness*100, 0, 100, suffix=' %')
-        self.controls['interaction.drag_responsiveness'].setToolTip(
-            '越高越跟手；50% 保持原手感，100% 直接跟随可达目标，不改变松手归位速度')
         self.controls['interaction.drag_enabled'].toggled.connect(self.sync_dependencies)
         general.addRow(PixelRuleThin())
 
@@ -534,10 +535,10 @@ class OracleSettingsDialog(QDialog):
 
         general.addRow(PixelRuleThin())
 
-        test_note = QLabel('【注意】当前桌宠为未开发完成的测试版本，可能出现各种问题\n'
-                           '如需反馈bug或蹲蹲功能更新/正式版，欢迎添加此群 → 672754728\n\n'
-                           '此桌宠为非官方粉丝作品，项目及其衍生版本禁止用于任何商业活动\n'
-                           '原作名称/角色与素材归各自权利人所有，请支持 RainWorld！ >ㅅ<')
+        test_note = QLabel('【注意】此桌宠为非官方粉丝作品，项目及其衍生版本禁止用于任何商业活动\n'
+                           '请支持正版游戏噢！ >ㅅ<\n'
+                           '如需反馈bug或蹲蹲更新，欢迎添加此群：672754728\n'
+                           '项目地址：https://github.com/ElMardelTiempoPerdido/rw_pet')
         test_note.setStyleSheet(NOTE_STYLE)
         test_note.setWordWrap(True)
         test_note.setTextInteractionFlags(Qt.TextSelectableByMouse)
@@ -616,11 +617,7 @@ class OracleSettingsDialog(QDialog):
         custom.addRow(PixelRuleThin())
 
         self.section_heading(custom, '面部贴图')
-        # png_note = QLabel('最大 32×32 像素，x 向右、y 向下')
-        # png_note.setWordWrap(True)
-        # png_note.setStyleSheet(NOTE_STYLE)
-        # custom.addRow(png_note)
-        for name, title in (('forehead', '额头标记 PNG'), ('face', '面部装饰 PNG')):
+        for name, title in (('forehead', '额头标记png'), ('face', '面部装饰png')):
             editor = FaceDecalEditor(title, getattr(shape, name), self.store.path.parent/'appearance/images',
                                      assets_active=config.oracle.body_appearance == 'custom')
             self.face_editors[name] = editor
@@ -647,21 +644,15 @@ class OracleSettingsDialog(QDialog):
         self.spin(right, '颈部宽度', 'oracle.custom_appearance.neck_width', shape.neck_width,
                   1, 8, decimals=1, step=.5, suffix=' px')
         left, right = self.two_columns(custom)
-        self.spin(left, '胸肩宽度', 'oracle.custom_appearance.chest_width', shape.chest_width,
+        self.spin(left, '躯干宽度', 'oracle.custom_appearance.chest_width', shape.chest_width,
                   8, 18, decimals=1, step=.5, suffix=' px')
-        self.spin(right, '胸肩上缘高度', 'oracle.custom_appearance.chest_height', shape.chest_height,
+        self.spin(right, '肩膀高度', 'oracle.custom_appearance.chest_height', shape.chest_height,
                   4, 10, decimals=1, step=.5, suffix=' px')
-        self.controls['oracle.custom_appearance.chest_height'].setToolTip(
-            '胸部中心至胸肩最高点的距离；领口起始高度保持独立')
         left, right = self.two_columns(custom)
         self.spin(left, '肩膀宽度', 'oracle.custom_appearance.shoulder_width', shape.shoulder_width,
                   4, 18, decimals=1, step=.5, suffix=' px')
-        self.controls['oracle.custom_appearance.shoulder_width'].setToolTip(
-            '左右袖根参考点之间的距离；调大时上肩向外展开、肩线更平，胸肩和袖口尺寸保持不变')
         self.spin(right, '袖口圆角', 'oracle.custom_appearance.sleeve_cuff_radius', shape.sleeve_cuff_radius,
                   0, 4, decimals=1, step=.5, suffix=' px')
-        self.controls['oracle.custom_appearance.sleeve_cuff_radius'].setToolTip(
-            '圆角半径；0 为直角，实际半径受袖宽与袖长限制')
         left, right = self.two_columns(custom)
         self.spin(left, '袖根宽度', 'oracle.custom_appearance.sleeve_root_width', shape.sleeve_root_width,
                   2, 12, decimals=1, step=.5, suffix=' px')
@@ -674,28 +665,28 @@ class OracleSettingsDialog(QDialog):
                   decimals=1, step=1, suffix=' px')
         self.spin(right, '腿部长度', 'oracle.custom_appearance.leg_length', shape.leg_length,
                   LEG_LENGTH_MIN, LEG_LENGTH_MAX, decimals=1, step=.5, suffix=' px')
-        self.controls['oracle.custom_appearance.leg_length'].setToolTip(
-            '自然姿态沿身体方向从腿根至脚中心的距离；不包含脚的大小，与衣袍长度独立')
         left, right = self.two_columns(custom)
         self.spin(left, '衣袍下摆张开程度', 'oracle.custom_appearance.robe_flare', shape.robe_flare*100,
                   0, 200, step=5, suffix=' %')
         self.spin(right, '衣袍底边弯曲程度', 'oracle.custom_appearance.robe_hem_curve', shape.robe_hem_curve*100,
                   0, 200, step=5, suffix=' %')
-        # note = QLabel('尺寸均为逻辑像素，宽度均为完整宽度；衣袍长度为未摆动时衣料顶端至下摆的距离，不随领口深度改变')
-        # note.setWordWrap(True)
-        # note.setStyleSheet(NOTE_STYLE)
-        # custom.addRow(note)
+
         custom.addRow(PixelRuleThin())
         self.section_heading(custom, '内搭与高领')
         left, right = self.two_columns(custom)
-        self.check(left, '显示内搭', 'oracle.custom_appearance.inner_robe_enabled', shape.inner_robe_enabled)
-        self.check(right, '启用高领', 'oracle.custom_appearance.inner_collar_enabled', shape.inner_collar_enabled)
-        self.spin(custom, '高领高度', 'oracle.custom_appearance.inner_collar_height', shape.inner_collar_height,
+        self.check(left, '显示内搭', 'oracle.custom_appearance.inner_robe_enabled',
+                   shape.inner_robe_enabled)
+        self.check(right, '启用高领', 'oracle.custom_appearance.inner_collar_enabled',
+                   shape.inner_collar_enabled)
+        self.spin(custom, '高领高度', 'oracle.custom_appearance.inner_collar_height',
+                  shape.inner_collar_height,
                   0, 8, decimals=1, step=.5, suffix=' px')
         left, right = self.two_columns(custom)
-        self.spin(left, '高领上口宽度', 'oracle.custom_appearance.inner_collar_top_width', shape.inner_collar_top_width,
+        self.spin(left, '高领上口宽度', 'oracle.custom_appearance.inner_collar_top_width',
+                  shape.inner_collar_top_width,
                   1, INNER_COLLAR_WIDTH_MAX, decimals=1, step=.5, suffix=' px')
-        self.spin(right, '高领下口宽度', 'oracle.custom_appearance.inner_collar_bottom_width', shape.inner_collar_bottom_width,
+        self.spin(right, '高领下口宽度', 'oracle.custom_appearance.inner_collar_bottom_width',
+                  shape.inner_collar_bottom_width,
                   1, INNER_COLLAR_WIDTH_MAX, decimals=1, step=.5, suffix=' px')
         for name in ('inner_robe_enabled', 'inner_collar_enabled'):
             self.controls['oracle.custom_appearance.'+name].toggled.connect(self.sync_dependencies)
@@ -714,10 +705,6 @@ class OracleSettingsDialog(QDialog):
         custom.addRow(PixelRuleThin())
 
         self.section_heading(custom, '柔性部件')
-        # soft_note = QLabel('柔性部件用于围巾等垂挂装饰，保持鼠标穿透；尺寸为逻辑像素，X 向右、Y 向脚，随固定部位旋转')
-        # soft_note.setWordWrap(True)
-        # soft_note.setStyleSheet(NOTE_STYLE)
-        # custom.addRow(soft_note)
         for name, title in SOFT_PART_LABELS:
             editor = SoftPartEditor(title, getattr(shape, name), self.store.path.parent/'appearance/images',
                                     columns=self.two_columns, assets_active=config.oracle.body_appearance == 'custom')
@@ -729,24 +716,32 @@ class OracleSettingsDialog(QDialog):
         pearls = forms['pearls']
         o = config.oracle
         self.check(pearls, '显示矩阵珍珠', 'oracle.pearl_matrix_enabled', o.pearl_matrix_enabled)
-        self.spin(pearls, '矩阵珍珠数量', 'oracle.pearl_matrix_count', o.pearl_matrix_count, 0, 64)
+        self.spin(pearls, '矩阵珍珠数量', 'oracle.pearl_matrix_count', o.pearl_matrix_count,
+                  0, 64)
         pearls.addRow(PixelRuleThin())
 
         self.check(pearls, '显示环绕珍珠', 'oracle.pearl_orbits_enabled', o.pearl_orbits_enabled)
-        for pair in ((('内圈数量', 'pearl_inner_count'), ('外圈数量', 'pearl_outer_count')),
-                     (('固定珍珠数量', 'pearl_fixed_count'), ('卫星珍珠数量', 'pearl_satellite_count'))):
-            for column, (label, field) in zip(self.two_columns(pearls), pair):
-                self.spin(column, label, 'oracle.' + field, getattr(o, field), 0, 32)
+        left, right = self.two_columns(pearls)
+        self.spin(left, '内圈数量', 'oracle.pearl_inner_count', o.pearl_inner_count, 0, 32)
+        self.spin(right, '外圈数量', 'oracle.pearl_outer_count', o.pearl_outer_count, 0, 32)
+        pearls.addRow(PixelRuleThin())
+
+        self.check(pearls, '显示固定珍珠', 'oracle.pearl_fixed_enabled', o.pearl_fixed_enabled)
+        left, right = self.two_columns(pearls)
+        self.spin(left, '固定珍珠数量', 'oracle.pearl_fixed_count', o.pearl_fixed_count, 0, 32)
+        self.spin(right, '卫星珍珠数量', 'oracle.pearl_satellite_count', o.pearl_satellite_count, 0, 32)
         pearls.addRow(PixelRuleThin())
 
         left, right = self.two_columns(pearls)
-        self.spin(left, '播放光晕特效大小', 'oracle.pearl_bubble_max_size',
+        self.spin(left, '音乐珍珠特效大小', 'oracle.pearl_bubble_max_size',
                   o.pearl_bubble_max_size, 6, 64, decimals=1, suffix=' px')
-        self.pearl_bubble_color = self.color(right, '珍珠播放特效色', 'oracle.pearl_bubble_color', o.pearl_bubble_color)
+        self.pearl_bubble_color = self.color(right, '音乐珍珠特效色', 'oracle.pearl_bubble_color',
+                                             o.pearl_bubble_color)
 
         halo = forms['projection']
         left, right = self.two_columns(halo)
-        self.spin(left, '投影不透明度', 'oracle.projection_opacity', o.projection_opacity * 100, 0, 100, suffix=' %')
+        self.spin(left, '投影不透明度', 'oracle.projection_opacity', o.projection_opacity * 100,
+                  0, 100, suffix=' %')
         self.projection_color_panel = QWidget()
         projection_row = QHBoxLayout(self.projection_color_panel)
         projection_row.setContentsMargins(0, 0, 0, 0)
@@ -757,11 +752,6 @@ class OracleSettingsDialog(QDialog):
             self.projection_colors[key+'.pearl_glyph'] = control
             projection_row.addWidget(control)
         right.addRow('投影颜色', self.projection_color_panel)
-        self.projection_color_panel.setToolTip('编辑当前主体外观的投影颜色，各角色配色分别保存')
-        # opacity_note = QLabel('*此透明度应用于珍珠文字、光环、电弧等全息投影类特效')
-        # opacity_note.setStyleSheet(NOTE_STYLE)
-        # opacity_note.setWordWrap(True)
-        # halo.addRow(opacity_note)
         halo.addRow(PixelRuleThin())
 
         left, right = self.two_columns(halo)
@@ -771,20 +761,20 @@ class OracleSettingsDialog(QDialog):
 
         left, right = self.two_columns(halo)
         self.check(left, '显示电弧', 'oracle.halo_arcs_enabled', o.halo_arcs_enabled)
-        self.spin(right, '电弧数量上限', 'oracle.halo_arc_max_count', o.halo_arc_max_count, 1, 10)
+        self.spin(right, '电弧数量上限', 'oracle.halo_arc_max_count', o.halo_arc_max_count,
+                  1, 10)
 
         screen_settings = forms['screen']
         screen = ScreenComboBox(config.desktop.screen)
-        screen.setToolTip('保存后将桌宠移至所选显示器。未连接时暂用主屏幕，重新连接后自动返回。')
         self.controls['desktop.screen'] = screen
         screen_settings.addRow('所在屏幕', screen)
         left, right = self.two_columns(screen_settings)
-        self.spin(left, '屏幕边缘活动带宽度', 'oracle.edge_fraction', o.edge_fraction * 100, 20, EDGE_FRACTION_MAX*100, decimals=1,
+        self.spin(left, '屏幕边缘活动带宽度', 'oracle.edge_fraction', o.edge_fraction * 100,
+                  20, EDGE_FRACTION_MAX*100, decimals=1,
                   suffix=' %')
-        self.controls['oracle.edge_fraction'].setToolTip('最高 49.9%，仍保留中央避让和机械臂可达范围限制')
-        self.spin(right, '机械臂缩放', 'oracle.arm_scale', o.arm_scale * 100, 35, 75, decimals=1, suffix=' %')
-        self.controls['oracle.arm_scale'].setToolTip(
-            '相对于原作臂段长度，默认 60%；修改后会重新安置人偶并更新机械臂可达范围。')
+        self.controls['oracle.edge_fraction'].setToolTip('最高49.9%')
+        self.spin(right, '机械臂缩放', 'oracle.arm_scale', o.arm_scale * 100, 35,
+                  75, decimals=1, suffix=' %')
         screen_settings.addRow(PixelRuleThin())
         self.edge_selection(screen_settings, o)
 
@@ -795,23 +785,19 @@ class OracleSettingsDialog(QDialog):
         left, right = self.two_columns(watcher)
         self.check(left, '允许出现监视者', 'overseer.enabled', c.enabled)
         mode = WheelSafeComboBox()
-        mode.addItem('随机出现', 'random')
+        mode.addItem('随机', 'random')
         mode.addItem('常驻', 'resident')
         mode.setCurrentIndex(mode.findData(c.appearance_mode))
         self.controls['overseer.appearance_mode'] = mode
-        right.addRow('监视者出现方式', mode)
+        right.addRow('出现方式', mode)
         slots = OverseerSlotsEditor(c.slots, default_size=c.size)
         self.controls['overseer.slots'] = slots
         watcher.addRow(slots)
         watcher.addRow(PixelRuleThin())
-        self.spin(watcher, '出现检查间隔', 'overseer.check_interval', c.check_interval,
+        self.spin(watcher, '检查间隔', 'overseer.check_interval', c.check_interval,
                   .1, 86400, decimals=2, suffix=' 秒')
         self.spin(watcher, '出现概率', 'overseer.appearance_probability', c.appearance_probability * 100,
                   0, 100, decimals=1, suffix=' %')
-        # note = QLabel('*每个槽位独立检查；常驻模式下忽略出现概率、持续时间和冷却')
-        # note.setWordWrap(True)
-        # note.setStyleSheet(NOTE_STYLE)
-        # watcher.addRow(note)
         for prefix, labels, minimum in (('duration', ('持续时间 - 最短', '持续时间 - 最长'), .1),
                                         ('cooldown', ('冷却时间 - 最短', '冷却时间 - 最长'), 0)):
             for column, suffix, label in zip(self.two_columns(watcher), ('min', 'max'), labels):
@@ -831,19 +817,11 @@ class OracleSettingsDialog(QDialog):
                   1, 10000, decimals=1, suffix=' px')
         self.spin(watcher, '缩回后换位概率', 'overseer.relocation_probability', c.relocation_probability * 100,
                   0, 100, decimals=1, suffix=' %')
-        # hint = QLabel('*安全距离应当大于缩回距离')
-        # hint.setWordWrap(True)
-        # hint.setStyleSheet(NOTE_STYLE)
-        # watcher.addRow(hint)
         watcher.addRow(PixelRuleThin())
-        self.spin(watcher, '监视者观察概率', 'overseer.observation_probability', c.observation_probability * 100,
+        self.spin(watcher, '观察概率', 'overseer.observation_probability', c.observation_probability * 100,
                   0, 100, decimals=1, suffix=' %')
-        self.spin(watcher, '间隔时间', 'overseer.observation_interval', c.observation_interval,
+        self.spin(watcher, '观察抽取间隔', 'overseer.observation_interval', c.observation_interval,
                   .1, 86400, decimals=2, suffix=' 秒')
-        # note = QLabel('*完全探出并能跟随鼠标时，每隔此时间可能会进行观察')
-        # note.setWordWrap(True)
-        # note.setStyleSheet(NOTE_STYLE)
-        # watcher.addRow(note)
         self.controls['overseer.enabled'].toggled.connect(self.sync_dependencies)
         mode.currentIndexChanged.connect(self.sync_dependencies)
 
@@ -862,15 +840,12 @@ class OracleSettingsDialog(QDialog):
         presets.addRow(self.appearance_presets)
         self.appearance_history = AppearanceHistoryControls()
         presets.addRow(self.appearance_history)
-        # appearance_button = QPushButton('调整外观细节')
-        # appearance_button.setAutoDefault(False)
-        # appearance_button.clicked.connect(lambda: self.tabs.setCurrentWidget(self.pages['appearance']))
-        # presets.addRow(appearance_button)
 
         self.controls['oracle.pearl_matrix_enabled'].toggled.connect(self.sync_dependencies)
         self.controls['oracle.pearl_matrix_count'].valueChanged.connect(self.sync_dependencies)
         self.controls['oracle.pearl_playback_probability'].valueChanged.connect(self.sync_dependencies)
         self.controls['oracle.pearl_orbits_enabled'].toggled.connect(self.sync_dependencies)
+        self.controls['oracle.pearl_fixed_enabled'].toggled.connect(self.sync_dependencies)
         self.controls['oracle.halo_enabled'].toggled.connect(self.sync_dependencies)
         self.controls['oracle.halo_arcs_enabled'].toggled.connect(self.sync_dependencies)
         self.controls['oracle.pearl_fixed_count'].valueChanged.connect(self.sync_dependencies)
@@ -890,7 +865,7 @@ class OracleSettingsDialog(QDialog):
         space_layout.addWidget(self.space_hint, 1)
         self.recommend_button = QPushButton('填入推荐设置')
         self.recommend_button.setAutoDefault(False)
-        self.recommend_button.setToolTip('仅填入机械臂缩放和活动带宽度，点击保存后生效')
+        self.recommend_button.setToolTip('仅填入机械臂缩放和活动带宽度')
         self.recommend_button.clicked.connect(self.fill_space_recommendation)
         space_layout.addWidget(self.recommend_button)
         form_layout.addWidget(self.space_panel)
@@ -906,18 +881,15 @@ class OracleSettingsDialog(QDialog):
         layout.addWidget(self.form, 1)
         self.personal_controls = PersonalControls()
         layout.addWidget(self.personal_controls)
-        self._status_message = message or ('点击保存启动桌宠' if first_run else
-                                           # '*修改显示大小、珍珠或活动参数时，人偶会重置位置')
-                                           '')
+        self._status_message = message or ('点击保存启动桌宠' if first_run else'')
         self.status = QLabel()
         self.status.setStyleSheet(NOTE_STYLE)
         self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         layout.addWidget(self.status)
         self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel)
-        self.reset_all_button = QPushButton('恢复程序默认设置')
+        self.reset_all_button = QPushButton('全部恢复默认值')
         self.reset_all_button.setAutoDefault(False)
-        self.reset_all_button.setToolTip('恢复所有分类及游戏目录的默认设置，点击保存后生效。')
         self.reset_all_button.clicked.connect(lambda: self.confirm_restore_defaults())
         self.save_button = self.buttons.button(QDialogButtonBox.StandardButton.Save)
         self.save_button.setText('保存并启动' if first_run else '保存并关闭')
@@ -947,12 +919,13 @@ class OracleSettingsDialog(QDialog):
                                                 *self.appearance_presets.dynamic_text_widgets,
                                                 *self.profile_presets.dynamic_text_widgets,
                                                 *self.behavior_styles.dynamic_text_widgets))
-        # Qt 会在 LanguageChange 中恢复标准按钮文字，在它处理完后重设自定义标题
+        # qt会在LanguageChange中恢复标准按钮文字，在它处理完后重设自定义标题
         self.buttons.installEventFilter(self)
         language_manager().changed.connect(self.retranslate)
         self.retranslate()
         for key, control in self.controls.items():
-            if key.startswith(('oracle.custom_appearance.', 'oracle.custom_colors.', 'oracle.colors.', 'oracle.outfit_settings.')):
+            if key.startswith(('oracle.custom_appearance.', 'oracle.custom_colors.', 'oracle.colors.',
+                               'oracle.outfit_settings.')):
                 signal = (control.group.buttonToggled if isinstance(control, OutfitSelector) else
                           control.currentIndexChanged if isinstance(control, QComboBox) else
                           control.toggled if isinstance(control, QCheckBox) else control.valueChanged)
@@ -1003,7 +976,7 @@ class OracleSettingsDialog(QDialog):
             editor.set_assets_active(active)
 
     def appearance_draft(self):
-        """导出不依赖游戏路径或其他页签是否填写完整，只读取当前主体的外观草稿"""
+        """导出只读取当前主体的外观草稿"""
         paths = appearance_paths(self.controls['oracle.body_appearance'].value())
         return self.scoped_draft(paths)
 
@@ -1043,9 +1016,9 @@ class OracleSettingsDialog(QDialog):
             self._fill_preset(config, paths)
 
     def _fill_preset(self, config, paths):
-        # 未展示字段同样进入草稿基准；仅填入本次范围，保留其他控件中的未保存修改
+        # 仅填入本次范围，保留其他控件中的未保存修改
         self.original = config
-        # 一组字段填完后再读图片，避免主体先切换而 PNG 路径仍属于上一个角色
+        # 一组字段填完后再读图片，避免主体先切换而png路径仍属于上一个角色
         self._filling_image_values = True
         self.sync_image_assets()
         try:
@@ -1063,7 +1036,7 @@ class OracleSettingsDialog(QDialog):
         self.queue_face_preview()
 
     def fill_control(self, key, control, value):
-        """预设载入和恢复默认值共用精确草稿值，避免显示位数造成参数损失"""
+        """预设载入和恢复默认值共用精确草稿值"""
         shown = display_value(key, value)
         if isinstance(control, QCheckBox):
             control.setChecked(shown)
@@ -1110,7 +1083,7 @@ class OracleSettingsDialog(QDialog):
             self.close_face_preview()
             return
         custom = self.controls['oracle.body_appearance'].value() == 'custom'
-        # 与保存共用嵌套字段组装，斗篷等子组不能作为带点号的 dataclass 参数传入
+        # 与保存共用嵌套字段组装
         draft = self.scoped_draft(appearance_paths('custom' if custom else 'bell')).oracle
         self.face_preview.set_appearance(draft.active_colors, draft.custom_appearance if custom else None,
                                          draft.outfit, draft.outfit_settings)
@@ -1176,7 +1149,7 @@ class OracleSettingsDialog(QDialog):
         for key, value in (('oracle.arm_scale', arm), ('oracle.edge_fraction', band)):
             self.controls[key].setValue(value*100)
         self.refresh_space()
-        self.set_status('已填入推荐设置，点击保存后生效')
+        self.set_status('已填入推荐设置')
 
     def show_space_settings(self):
         control = self.controls['oracle.edge_fraction']
@@ -1192,6 +1165,7 @@ class OracleSettingsDialog(QDialog):
         if hasattr(self, 'resource_settings'):
             self.resource_settings.restore()
         self._texts.retranslate()
+        retranslate_drag_expression_settings(self)
         if hasattr(self, 'preset_workflow'):
             self.preset_workflow.sync_ui()
 
@@ -1206,7 +1180,7 @@ class OracleSettingsDialog(QDialog):
         voice = self.controls['oracle.voice']
         voice.refresh_labels()
         mode = self.controls['overseer.appearance_mode']
-        for key, label in (('random', '随机出现'), ('resident', '常驻')):
+        for key, label in (('random', '随机'), ('resident', '常驻')):
             mode.setItemText(mode.findData(key), tr(label))
         for selector in self.controls['overseer.slots'].appearances.values():
             for key, label in (('standard', '普通'), ('friend', '朋友？')):
@@ -1229,14 +1203,13 @@ class OracleSettingsDialog(QDialog):
                 widest = max(control.fontMetrics().horizontalAdvance(control.textFromValue(value) + control.suffix())
                              for value in (control.minimum(), control.maximum()))
                 control.setFixedWidth(max(100, widest + 30))
-        # 长英文标签可换行，列内的数值仍靠右；不重建控件或修改输入值
+        # 长英文标签可换行，列内的数值仍靠右
         for label in self.form.findChildren(QLabel):
             label.setFont(self.font())  # 带局部字号样式的说明也更新字体族
             label.setWordWrap(True)
         if language == 'en' and self.width() < 780:
             rect = self._workarea if self._workarea is not None else self.screen().availableGeometry()
             self.resize(max(self.width(), min(780, rect.width() - 32)), self.height())
-            # 加宽不能把原本靠屏幕右侧的关闭按钮推到工作区外
             self.move(max(rect.left(), min(self.x(), rect.right() - self.width() + 1)),
                       max(rect.top(), min(self.y(), rect.bottom() - self.height() + 1)))
         if hasattr(self, 'resource_settings'):
@@ -1259,7 +1232,7 @@ class OracleSettingsDialog(QDialog):
         self.tabs.addTab(area, title)
         if not reset:
             return form
-        reset = QPushButton('恢复本页程序默认值')
+        reset = QPushButton('恢复本页默认值')
         reset.setAutoDefault(False)
         reset.clicked.connect(lambda checked=False, page=area: self.confirm_restore_defaults(self.tabs.indexOf(page)))
         self.reset_tab_buttons.append(reset)
@@ -1282,8 +1255,8 @@ class OracleSettingsDialog(QDialog):
         box = QMessageBox(self)
         box.setWindowTitle(tr('确认恢复默认值'))
         box.setTextFormat(Qt.TextFormat.PlainText)
-        box.setText(tr('将全部设置及游戏目录恢复为程序默认值？') if index is None else
-                    tr('将「{page}」页的设置恢复为程序默认值？', page=self.tabs.tabText(index)))
+        box.setText(tr('将全部设置恢复为默认值？') if index is None else
+                    tr('将「{page}」页的设置恢复为默认值？', page=self.tabs.tabText(index)))
         box.setInformativeText(tr('*若您开启了自动保存，此恢复操作将是不可撤销的'))
         box.setStandardButtons(QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel)
         box.button(QMessageBox.StandardButton.Ok).setText(tr('恢复默认值'))
@@ -1296,7 +1269,7 @@ class OracleSettingsDialog(QDialog):
         box.deleteLater()
 
     def restore_defaults(self, index=None):
-        """仅重置面板字段；按控件所属页划分，不按共享的 oracle 配置组划分"""
+        """重置面板字段；按控件所属页划分"""
         if self.worker is not None:
             return
         try:
@@ -1309,7 +1282,7 @@ class OracleSettingsDialog(QDialog):
         for key, control in self.controls.items():
             editors = self.color_editors.get(key, (control,))
             if key == 'oracle.body_appearance':
-                continue  # 程序参数重置不改变当前角色的绘制类型
+                continue
             if page is not None and not any(page.isAncestorOf(editor) for editor in editors):
                 continue
             if (page is not None and page.isAncestorOf(self.projection_color_panel)
@@ -1337,7 +1310,8 @@ class OracleSettingsDialog(QDialog):
 
     @staticmethod
     def two_columns(form):
-        """添加等宽双列行；标签/复选框靠左，输入框靠列右侧"""
+        """添加等宽双列行
+        标签/复选框靠左，输入框靠列右侧"""
         panel, columns = _parameter_columns()
         form.addRow(panel)
         return columns
@@ -1367,13 +1341,11 @@ class OracleSettingsDialog(QDialog):
                 if name is None:
                     continue
                 self.color(column, COLOR_LABELS[name], key+'.'+name, getattr(colors, name))
-        # 共用的播放光晕颜色单列收尾，与配色区第一列对齐
         row, columns = _parameter_columns(3)
         form.addRow(row)
-        self.color(columns[0], '珍珠播放特效色', 'oracle.pearl_bubble_color', bubble_color)
+        self.color(columns[0], '音乐珍珠特效色', 'oracle.pearl_bubble_color', bubble_color)
 
     def color_control(self, label, key, value):
-        """同一配色可在相关分类中编辑，共用草稿值和保存边界"""
         control = ColorButton(value, label)
         control.setFixedWidth(100)
         editors = self.color_editors.setdefault(key, [])
@@ -1388,7 +1360,7 @@ class OracleSettingsDialog(QDialog):
 
     @staticmethod
     def section_heading(form, title, *, default_collapsed=False):
-        """default_collapsed=True 默认折叠；仅影响窗口初始显示，不写入用户配置"""
+        """default_collapsed=True默认折叠"""
         return form.add_section(title, default_collapsed=default_collapsed)
 
     def reset_sections(self, *args):
@@ -1399,7 +1371,7 @@ class OracleSettingsDialog(QDialog):
         form.addRow(PixelRuleThin())
         self.section_heading(form, '衣袍领口与领边')
         prefix = 'oracle.custom_appearance.'
-        selector = OutfitSelector(shape.neckline_shape, choices=(('arc', '弧形'), ('v', 'V 型')), horizontal=True)
+        selector = OutfitSelector(shape.neckline_shape, choices=(('arc', '弧形'), ('v', 'v形')), horizontal=True)
         self.controls[prefix+'neckline_shape'] = selector
         form.addRow('衣袍领口形状', selector)
         left, right = self.two_columns(form)
@@ -1410,23 +1382,21 @@ class OracleSettingsDialog(QDialog):
                       decimals=1, step=.5, suffix=' px')
         self.spin(form, '领口起始高度', prefix+'neckline_height', shape.neckline_height,
                   -6, 8, decimals=1, step=.5, suffix=' px')
-        self.controls[prefix+'neckline_height'].setToolTip(
-            '相对胸部中心，正值向头部、负值向下摆；深度从此高度向下测量，修改宽度不会改变此高度')
         left, right = self.two_columns(form)
         self.spin(left, '弧形圆润度', prefix+'neckline_roundness', shape.neckline_roundness,
                   0, 1, decimals=2, step=.05)
-        self.controls[prefix+'neckline_roundness'].setToolTip('0 接近直线 V 形，数值越大越接近 U 形')
-        self.spin(right, 'V 型尖端圆角', prefix+'neckline_tip_radius', shape.neckline_tip_radius,
+        self.controls[prefix+'neckline_roundness'].setToolTip('0时接近v形，值越大越接近u形')
+        self.spin(right, 'v形尖端圆角', prefix+'neckline_tip_radius', shape.neckline_tip_radius,
                   0, 4, decimals=1, step=.5, suffix=' px')
         left, right = self.two_columns(form)
         self.check(left, '显示领边装饰', prefix+'neckline_trim_enabled', shape.neckline_trim_enabled)
-        self.neckline_color = self.color(right, '领边颜色', 'oracle.custom_colors.collar_trim', colors.collar_trim)
+        self.neckline_color = self.color(right, '领边颜色', 'oracle.custom_colors.collar_trim',
+                                         colors.collar_trim)
         left, right = self.two_columns(form)
         self.spin(left, '领边宽度', prefix+'neckline_trim_width', shape.neckline_trim_width,
                   0, 6, decimals=1, step=.5, suffix=' px')
         self.spin(right, '领边与开口距离', prefix+'neckline_trim_gap', shape.neckline_trim_gap,
                   0, 6, decimals=1, step=.5, suffix=' px')
-        self.controls[prefix+'neckline_trim_gap'].setToolTip('沿领口向衣料内侧留出的距离；0 为贴边包边，大于 0 为留有间隔的襟线')
         selector.group.buttonToggled.connect(self.sync_dependencies)
         self.controls[prefix+'neckline_trim_enabled'].toggled.connect(self.sync_dependencies)
 
@@ -1453,11 +1423,6 @@ class OracleSettingsDialog(QDialog):
         form.addRow('启动时所在边缘', row)
         self.spin(form, '启动时在边上的位置', 'oracle.base_fraction', config.base_fraction * 100,
                   0, 100, decimals=1, step=1, suffix=' %')
-        # pos_note = QLabel('*顶部/底部从左到右计算，左侧/右侧从上到下计算，50%为居中')
-        # pos_note.setStyleSheet(NOTE_STYLE)
-        # pos_note.setWordWrap(True)
-        # form.addRow(pos_note)
-
         form.addRow(PixelRuleThin())
 
         positions = {'top': (0, 1), 'right': (1, 2), 'bottom': (2, 1), 'left': (1, 0)}
@@ -1536,7 +1501,8 @@ class OracleSettingsDialog(QDialog):
             control.setVisible(key == self.projection_color_key())
         c['oracle.coarse_pixels_4x'].setEnabled(c['desktop.scale'].currentData() in (2., 4.))
         for key in c:
-            if key.startswith('overseer.') and key not in ('overseer.enabled', 'overseer.slots', 'overseer.appearance_mode'):
+            if key.startswith('overseer.') and key not in ('overseer.enabled', 'overseer.slots',
+                                                           'overseer.appearance_mode'):
                 c[key].setEnabled(c['overseer.enabled'].isChecked())
         random_mode = c['overseer.enabled'].isChecked() and c['overseer.appearance_mode'].currentData() == 'random'
         for field in ('check_interval', 'appearance_probability', 'duration_min', 'duration_max',
@@ -1552,7 +1518,9 @@ class OracleSettingsDialog(QDialog):
                               and c['oracle.pearl_playback_probability'].value() > 0)
         for name in ('inner', 'outer'):
             c[f'oracle.pearl_{name}_count'].setEnabled(c['oracle.pearl_orbits_enabled'].isChecked())
-        c['oracle.pearl_satellite_count'].setEnabled(c['oracle.pearl_fixed_count'].value() > 0)
+        fixed_enabled = c['oracle.pearl_fixed_enabled'].isChecked()
+        c['oracle.pearl_fixed_count'].setEnabled(fixed_enabled)
+        c['oracle.pearl_satellite_count'].setEnabled(fixed_enabled and c['oracle.pearl_fixed_count'].value() > 0)
         halo = c['oracle.halo_enabled'].isChecked()
         c['oracle.halo_scale'].setEnabled(halo)
         c['oracle.halo_arcs_enabled'].setEnabled(halo)
@@ -1565,16 +1533,32 @@ class OracleSettingsDialog(QDialog):
             editor.refresh()
 
     def browse(self):
-        path = QFileDialog.getExistingDirectory(self, tr('选择 Rain World 安装目录'), self.game_dir.text(),
+        path = QFileDialog.getExistingDirectory(self, tr('选择您的雨世界安装目录'), self.game_dir.text(),
                                                 QFileDialog.Option.DontUseNativeDialog)
         if path:
             self.game_dir.setText(path)
             self.resource_settings.schedule()
 
+    def sync_oracle_visibility(self, visible):
+        # 托盘即时修改此全局项
+        with self.preset_workflow.suspended():
+            self.original = replace(self.original, desktop=replace(self.original.desktop, oracle_visible=visible))
+            applied = self.preset_workflow.applied
+            self.preset_workflow.applied = replace(applied, desktop=replace(applied.desktop, oracle_visible=visible))
+            if hasattr(self, 'pending'):
+                self.pending = replace(self.pending, desktop=replace(self.pending.desktop, oracle_visible=visible))
+            key = 'desktop.oracle_visible'
+            control = self.controls[key]
+            blocked = control.blockSignals(True)
+            control.setChecked(visible)
+            control.blockSignals(blocked)
+            self.initial_values[key] = visible
+            self._reset_values.pop(key, None)
+
     def candidate(self):
         text = self.game_dir.text().strip().strip('"')
         if not text:
-            raise ValueError('请先选择 RainWorld 安装目录')
+            raise ValueError('请先选择您的雨世界安装目录')
         directory = Path(text).expanduser().resolve()
         validate_game_directory(directory)
         groups = {name: {} for name in ('desktop', 'interaction', 'audio', 'oracle', 'overseer')}
@@ -1584,8 +1568,9 @@ class OracleSettingsDialog(QDialog):
         for key, control in self.controls.items():
             value = self.value(control)
             if value == self.initial_values[key]:
+                # 不把未编辑的精确数值按控件显示位数重新舍入
                 if key not in self._reset_values:
-                    continue  # 不把未编辑的精确数值按控件显示位数重新舍入
+                    continue
                 value = self._reset_values[key]
             else:
                 value = stored_value(key, value)
@@ -1601,7 +1586,7 @@ class OracleSettingsDialog(QDialog):
         info = self.space_assessment(config)
         if info is not None and not info.valid:
             self.show_space_settings()
-            raise ValueError('场景空间不足，请扩大活动带、缩小机械臂或降低显示倍率')
+            raise ValueError('场景空间不足，请扩大活动带/缩小机械臂/降低缩放')
         return config
 
     def busy(self, value):
@@ -1619,7 +1604,7 @@ class OracleSettingsDialog(QDialog):
         if self.initializing:
             return
         if self.worker is not None or self.resource_settings.worker is not None:
-            self.set_status('正在检查资源，请稍候再保存')
+            self.set_status('正在检查资源，请稍后再保存')
             return
         try:
             self.pending = self.candidate()
@@ -1681,7 +1666,8 @@ class OracleSettingsDialog(QDialog):
             self.set_status('已保存并应用')
 
     def reject(self):
-        if not self.initializing and self.worker is None and self.resource_settings.worker is None and self.preset_workflow.before_close():
+        if (not self.initializing and self.worker is None and self.resource_settings.worker is None and
+                self.preset_workflow.before_close()):
             if self.resource_settings.has_pending_runtime:
                 self._close_after_resource_check = True
                 self.resource_settings.schedule()

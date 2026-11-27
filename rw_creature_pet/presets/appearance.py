@@ -18,7 +18,7 @@ MANIFEST = 'appearance.json'
 
 def appearance_paths(body):
     if body not in CHARACTERS:
-        raise ValueError('主体外观必须为 bell / custom / prince')
+        raise ValueError('主体外观必须为bell/custom/prince')
     if body == 'prince':
         allowed = {'oracle.body_appearance', 'oracle.pearl_bubble_color', 'oracle.prince_neck_width',
                    *('oracle.prince_colors.'+name for name in PRINCE_COLOR_NAMES)}
@@ -37,7 +37,7 @@ def appearance_mapping(oracle, *, full=False):
 
 def validate_config(data, *, full=False):
     if not isinstance(data, dict) or not isinstance(data.get('oracle'), dict):
-        raise ValueError('外观配置必须包含 oracle 对象')
+        raise ValueError('外观配置必须包含oracle对象')
     data = migrate_cord_tree(data)
     data = {**data, 'oracle': {key: complete_cord_colors(value)
                              if key in ('colors', 'custom_colors') and isinstance(value, dict) else value

@@ -63,7 +63,7 @@ class OracleBehavior:
         self.detail_random = Random(seed+2)
         self.timing_random = Random(seed+3)  # 停走节奏独立于路线、速度、观察与跨边抽样。
         self.pearl_random = Random(seed+4)
-        self.fixed_random = Random(seed+5)  # 固定珠选择不改变矩阵槽位的随机序列。
+        self.fixed_random = Random(seed+5)  # 固定珍珠选择不改变矩阵槽位的随机序列。
         self.playback_random = Random(seed+6)  # 播放分支不扰动选路、普通阅读时长或选珠。
         self.reading_timing_random = Random(seed+7)
         self.reading_return_pending = False

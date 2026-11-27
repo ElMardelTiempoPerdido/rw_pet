@@ -25,7 +25,7 @@ class MatrixHomeClearance:
         if key is None:
             return preferred
         if key != self._key:
-            # 使用将要停靠的槽位；抽出阅读时仍占位，归队后不会与固定珠重叠
+            # 使用将要停靠的槽位；抽出阅读时仍占位，归队后不会与固定珍珠重叠
             self._points = tuple(self.matrix.anchor.home+p.offset for p in self.matrix.pearls)
             self._key = key
         points = self._points

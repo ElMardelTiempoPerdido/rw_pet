@@ -1,4 +1,4 @@
-"""环绕珠真实图集近景、数量对照、四角迁移及静止身体缓存检查。"""
+"""环绕珍珠真实图集近景、数量对照、四角迁移及静止身体缓存检查。"""
 import os
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 from dataclasses import replace

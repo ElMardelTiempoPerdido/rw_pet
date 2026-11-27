@@ -1,4 +1,4 @@
-"""从本机 resources.assets 读取主图集，缓存到用户目录，不修改游戏。"""
+"""从本机resources.assets读取主图集缓存到用户目录"""
 from .messages import Message
 import hashlib
 import json
@@ -17,7 +17,7 @@ class AtlasError(RuntimeError):
 def extract_atlas(game_dir: Path) -> Path:
     source = game_dir / 'RainWorld_Data' / 'resources.assets'
     if not source.is_file():
-        raise AtlasError(Message('找不到游戏图集容器：{value0}；请检查 config.toml 的 game_dir', value0=source))
+        raise AtlasError(Message('找不到游戏图集容器：{value0}；请检查config.toml的game_dir', value0=source))
     stat = source.stat()
     identity = f'{source.resolve()}:{stat.st_size}:{stat.st_mtime_ns}'
     key = hashlib.sha256(identity.encode()).hexdigest()[:16]
@@ -42,10 +42,10 @@ def extract_atlas(game_dir: Path) -> Path:
                     raw = data.m_Script
                     if isinstance(raw, str):
                         raw = raw.encode('utf-8', 'surrogateescape')
-                    json.loads(raw)  # 写入完整且有效的映射后才公布缓存。
+                    json.loads(raw)  # 写入完整且有效的映射后才公布缓存
                     (temp / 'rainWorld.json').write_bytes(raw)
             if not all((temp / name).is_file() for name in ('rainWorld.png', 'rainWorld.json')):
-                raise AtlasError('resources.assets 中未找到完整 rainWorld 主图集')
+                raise AtlasError('resources.assets中未找到完整rainworld主图集')
             for name in ('rainWorld.png', 'rainWorld.json'):
                 (temp / name).replace(root / name)
     except AtlasError:
@@ -61,9 +61,9 @@ class Atlas:
             self.frames = json.loads((root / 'rainWorld.json').read_text(encoding='utf-8'))['frames']
             self.image = QImage(str(root / 'rainWorld.png'))
             if self.image.isNull():
-                raise ValueError('PNG 无法解码')
+                raise ValueError('png无法解码')
         except (OSError, ValueError, KeyError) as exc:
-            raise AtlasError(Message('无法读取图集缓存 {value0}：{value1}', value0=root, value1=exc)) from exc
+            raise AtlasError(Message('无法读取图集缓存{value0}：{value1}', value0=root, value1=exc)) from exc
         self.cache = {}
         self.root = root
 
@@ -96,7 +96,7 @@ class Atlas:
             painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_DestinationIn)
             painter.drawImage(0, 0, mask)
             painter.end()
-        # 动态颜色不能无限积累着色贴图。
+        # 动态颜色不能无限积累着色贴图
         if len(self.cache) >= 512:
             self.cache.pop(next(iter(self.cache)))
         self.cache[key] = image

@@ -72,7 +72,7 @@ class OraclePearlRenderTests(unittest.TestCase):
                                      255 if texture.getpixel((i*15+x, y))[0] < 128 else 0)
 
     def test_pearl_moves_without_rebuilding_sleeping_puppet(self):
-        # 本例验证单个运动对象的缓存；多固定珠的最近目标选择另有覆盖。
+        # 本例验证单个运动对象的缓存；多固定珍珠的最近目标选择另有覆盖。
         scene, renderer = OracleScene(OracleConfig(pearl_fixed_count=1)), OracleRenderer()
         for _ in range(650):
             scene.step()

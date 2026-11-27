@@ -54,7 +54,7 @@ class OracleDrag:
             if not hit_test(p):
                 return None
             if s.prince_posture is not None:
-                points = s.prince_posture.frame(s.appearance.upper, s.appearance.direction).points
+                points = s.appearance.prince_frame().points
                 index = min(range(len(points)), key=lambda i: (points[i]-p).length())
                 return DragHandle(('prince', index), points[index])
             index = min(range(len(s.body.chunks)), key=lambda i: (s.body.chunks[i].position-p).length())
@@ -73,6 +73,7 @@ class OracleDrag:
         self.prince_target = self.controller.target
         s.drag_reactions.begin(s)
         s.drag_expressions.begin(s)
+        s.cursor_strike.begin()
         if s.prince_tentacles is not None:
             s.prince_tentacles.begin_drag()
         return True
@@ -92,6 +93,7 @@ class OracleDrag:
     def release(self, *, cancel=False):
         if cancel:
             self.scene.drag_expressions.cancel(self.scene)
+            self.scene.cursor_strike.stop(cancel=True)
         if not self.controller.release():
             return
         self.prince_target = None
@@ -101,6 +103,7 @@ class OracleDrag:
         s.pose.recover_upright(s)
         s.drag_reactions.end(s, cancel=cancel)
         s.drag_expressions.release(s, cancel=cancel)
+        s.cursor_strike.stop(cancel=cancel)
         s.look_target = None
         if s.prince_tentacles is not None:
             support = s.prince_tentacles

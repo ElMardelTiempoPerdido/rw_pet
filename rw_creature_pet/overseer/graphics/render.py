@@ -13,6 +13,7 @@ from .friend.head import draw_head as draw_friend_head
 from .friend.light import draw_light as draw_friend_light, draw_pixels as draw_friend_pixels
 from .friend import filaments as friend_filaments
 from ...shared.geometry import Vec2
+from ...shared.glow import GlowLayer
 from ...shared.raster import pixel_density
 
 
@@ -41,6 +42,8 @@ class OverseerRenderer:
         self.atlas = atlas
         self._key = self.image = self.target = None
         self.hologram = LensHologramRenderer()
+        self.glow = GlowLayer()
+        self._glow_source = self._glow_source_key = None
 
     def sprite(self, painter, name, center, width, height, color, rotation=0):
         painter.save()
@@ -59,7 +62,7 @@ class OverseerRenderer:
         painter.restore()
 
     def draw(self, painter, model, alpha=1., *, pixel_mode='classic', raster_scale=None, guides=False,
-             coarse_pixels_4x=False):
+             coarse_pixels_4x=False, glow=None):
         if not model.active:
             return
         alpha = clamp(alpha, 0., 1.)
@@ -90,6 +93,8 @@ class OverseerRenderer:
             finally:
                 raster.end()
             self._key = key
+        if glow is not None:
+            self.draw_glow(painter, model, alpha, density, glow)
         painter.save()
         painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, False)
         painter.drawImage(self.target, self.image)
@@ -97,29 +102,55 @@ class OverseerRenderer:
         if guides:
             self.draw_guides(painter, model, alpha)
 
-    def _draw(self, painter, model, alpha, density=1.):
+    def draw_glow(self, painter, model, alpha, density, style):
+        if self._glow_source_key != self._key:
+            self._glow_source = QImage(self.image.size(), QImage.Format.Format_ARGB32_Premultiplied)
+            self._glow_source.fill(0)
+            raster = QPainter(self._glow_source)
+            try:
+                raster.scale(density, density)
+                raster.translate(-self.target.x(), -self.target.y())
+                b = model.bounds
+                raster.setClipRect(QRectF(b.left, b.top, b.right-b.left, b.bottom-b.top))
+                self._draw(raster, model, alpha, density, effects=False)
+            finally:
+                raster.end()
+            self._glow_source_key = self._key
+        self.glow.prepare(self._glow_source, self._glow_source_key, style.color, style.radius, density)
+        painter.save()
+        try:
+            b = model.bounds
+            painter.setClipRect(QRectF(b.left, b.top, b.right-b.left, b.bottom-b.top), Qt.ClipOperation.IntersectClip)
+            painter.setOpacity(painter.opacity()*style.opacity)
+            self.glow.draw(painter, self.target)
+        finally:
+            painter.restore()
+
+    def _draw(self, painter, model, alpha, density=1., *, effects=True):
         color = model.config.color
         extension = model.extension(alpha)
         head = model.eye_position(alpha)
         gaze, depth = model.head_gaze(alpha)
         # 常驻柔光放在身体和头部下方，朋友？沿用根部的固定紫色
-        glow_color = ROOT_COLOR if model.appearance == 'friend' else color
-        gradient = QRadialGradient(point(head), 11)
-        inner = QColor(glow_color)
-        inner.setAlpha(round(45*extension))
-        outer = QColor(glow_color)
-        outer.setAlpha(0)
-        gradient.setColorAt(0, inner)
-        gradient.setColorAt(1, outer)
         painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(gradient)
-        painter.drawEllipse(point(head), 11, 11)
+        if effects:
+            glow_color = ROOT_COLOR if model.appearance == 'friend' else color
+            gradient = QRadialGradient(point(head), 11)
+            inner = QColor(glow_color)
+            inner.setAlpha(round(45*extension))
+            outer = QColor(glow_color)
+            outer.setAlpha(0)
+            gradient.setColorAt(0, inner)
+            gradient.setColorAt(1, outer)
+            painter.setBrush(gradient)
+            painter.drawEllipse(point(head), 11, 11)
 
         if model.appearance == 'friend':
             self._filaments(painter, model, alpha, (0, 1), color)
             draw_friend_body(painter, model, alpha)
-            draw_friend_light(painter, model, alpha, density)
-            draw_friend_pixels(painter, model, alpha, self.hologram)
+            if effects:
+                draw_friend_light(painter, model, alpha, density)
+                draw_friend_pixels(painter, model, alpha, self.hologram)
             draw_friend_head(painter, model, alpha, density)
             return
 
@@ -156,7 +187,8 @@ class OverseerRenderer:
                     mixed(color, '#e8fff7', .7), rotation)
         pupil = head+gaze*(2*extension)+unit(gaze)*sin(gaze.length()*pi)*2
         self.sprite(painter, 'pixel', pupil, 1.5*extension, 1.5*extension, '#193e38')
-        self._lens(painter, model, alpha, head, gaze, extension, color)
+        if effects:
+            self._lens(painter, model, alpha, head, gaze, extension, color)
 
     def _lens(self, painter, model, alpha, head, gaze, extension, color):
         lines = model.lens.segments(head, gaze, extension, model.config.size, alpha)

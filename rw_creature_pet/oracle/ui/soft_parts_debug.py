@@ -13,7 +13,7 @@ from ..graphics.face_assets import face_image, import_face_png
 from .inputs import ColorButton, WheelSafeComboBox, WheelSafeDoubleSpinBox
 
 SHAPE_LABELS = (('rectangle', '矩形'), ('ellipse', '椭圆'), ('trapezoid', '梯形'),
-                ('triangle', '三角形'), ('line', '圆端直线'), ('png', 'PNG 贴图'))
+                ('triangle', '三角形'), ('line', '圆端直线'), ('png', 'png贴图'))
 
 
 def demo_shape(shape):
@@ -65,11 +65,11 @@ class SoftPartsDebugDialog(QDialog):
                 control.currentIndexChanged.connect(
                     lambda _, n=name, k=key, c=control: self.change(n, k, c.currentData()))
             anchor = controls['anchor'] = WheelSafeComboBox()
-            for key, label in zip(SOFT_ANCHORS, ('颈根（随胸肩）', '头部', '腰部')):
+            for key, label in zip(SOFT_ANCHORS, ('颈部', '头部', '腰部')):
                 anchor.addItem(label, key)
             anchor.setCurrentIndex(anchor.findData(values.anchor))
             form.addRow('固定点', anchor)
-            for key, label in (('offset_x', 'X 偏移'), ('offset_y', 'Y 偏移'), ('angle', '根部出发角度'),
+            for key, label in (('offset_x', 'x偏移'), ('offset_y', 'y偏移'), ('angle', '根部出发角度'),
                                ('length', '长度'), ('width', '宽度'), ('softness', '柔软程度'),
                                ('damping', '回摆衰减'), ('tip_width_ratio', '梯形末端宽度')):
                 control = controls[key] = WheelSafeDoubleSpinBox()
@@ -93,7 +93,7 @@ class SoftPartsDebugDialog(QDialog):
             filename = QLabel()
             filename.setWordWrap(True)
             buttons = QHBoxLayout()
-            browse, clear = QPushButton('选择 PNG…'), QPushButton('清除 PNG')
+            browse, clear = QPushButton('选择 PNG...'), QPushButton('清除 PNG')
             buttons.addWidget(browse)
             buttons.addWidget(clear)
             png_layout.addWidget(thumbnail)

@@ -91,7 +91,7 @@ def prepare_character(config, store, *, library=None, defaults=None):
     bell = bell or next((p for p in choices if p.appearance.oracle.body_appearance == 'bell'), None)
     if not choices:
         if report.errors:
-            raise ValueError(Message('角色目录无法读取，请先修复；原文件未改动：{path}', path=report.errors[0][0]))
+            raise ValueError(Message('无法读取角色目录：{path}', path=report.errors[0][0]))
         bell = library.export(default_bell(defaults), '手势之铃', preset_id=BELL_PROFILE_ID)
         choices = (*choices, bell)
     notice = False

@@ -5,6 +5,7 @@ game_dir = 'D:\steam\steamapps\common\Rain World'
 language = 'auto'               # 首次按系统界面语言选择，保存后固定为 zh / en
 
 [desktop]
+oracle_visible = true          # 显示迭代器人偶；关闭时停止人偶及其附件计算，监视者继续运行
 scale = 1.0                    # 桌宠显示大小：1 / 1.5 / 2 / 3 / 4
 autonomous = true              # 允许人偶自主活动
 screen = ''                    # 空值自动选择主屏；在设置→移动中选择后保存设备身份
@@ -21,6 +22,10 @@ hover_open_probability = 0.25   # 开始注视鼠标时睁眼的概率
 petting_enabled = true         # 轮廓内持续摸动后低头闭眼，与拖动和普通注视独立
 petting_seconds = 1.5          # 有效摸动累计时间，秒
 petting_grace_seconds = 0.6    # 越界或停止移动后的允许中断时间，秒
+petting_sway_enabled = false  # 摸摸时独立晃动上半身，旧角色默认关闭
+petting_sway_delay_seconds = 0.0 # 摸摸正式开始后等待多久才晃动，秒
+petting_sway_degrees = 8.0    # 向一侧倾斜的最大角度，0～20 度
+petting_sway_speed = 1.0      # 0.25～2 倍；1 倍完整往复约 4 秒
 
 [audio]
 enabled = true                  # 启用语音
@@ -68,6 +73,7 @@ pearl_bubble_color = '#ff0000'  # 播放光泡颜色；透明度仍由强度、�
 pearl_orbits_enabled = true
 pearl_inner_count = 4           # 0～32；原版内圈为 6
 pearl_outer_count = 2           # 0～32；原版外圈为 2
+pearl_fixed_enabled = true
 pearl_fixed_count = 2           # 0～32；原版完整房间有 11 颗，包含卫星母珠
 pearl_satellite_count = 1       # 0～32；原版有 5 颗。固定珠为 0 时不生成卫星
 projection_opacity = 0.5        # 投影不透明度：0 隐藏，0.5 半透明，1 完全不透明
@@ -429,6 +435,12 @@ large_only = false
 enabled = false
 weight = 1
 large_only = false
+
+[oracle.cursor_strike]
+enabled = false
+hold_seconds = 8.0
+interval_seconds = 3.0
+probability = 0.25
 
 [oracle.drag_reactions]
 enabled = true

@@ -3,14 +3,15 @@ from PySide6.QtCore import QPointF, QSize, Qt
 from PySide6.QtGui import QPainter, QPalette, QPolygonF
 from PySide6.QtWidgets import QAbstractButton, QFormLayout, QSizePolicy, QVBoxLayout, QWidget
 
-from .settings_style import NOTE_STYLE, PixelRuleThin
+from .settings_style import NOTE_STYLE, PixelRuleThin, parameter_group_background
 from .form_layout import ContentForm
 
 
 class SectionHeading(QAbstractButton):
     """NOTE 字体的一行标题，箭头独立绘制，翻译只处理标题文本"""
-    def __init__(self, title, parent):
+    def __init__(self, title, parent, *, trailing_arrow=False):
         super().__init__(parent)
+        self.trailing_arrow = trailing_arrow
         self.setText(title)
         self.setCheckable(True)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
@@ -29,27 +30,32 @@ class SectionHeading(QAbstractButton):
         role = (QPalette.ColorRole.Highlight if self.underMouse() or self.hasFocus()
                 else QPalette.ColorRole.ButtonText)
         color = self.palette().color(role)
+        metrics = self.fontMetrics()
+        if self.trailing_arrow:
+            rect = self.rect().adjusted(0, 0, -16, 0)
+        else:
+            rect = self.rect().adjusted(20, 0, 0, 0)
+        text = metrics.elidedText(self.text(), Qt.TextElideMode.ElideRight, max(0, rect.width()))
+        arrow_x = metrics.horizontalAdvance(text)+6 if self.trailing_arrow else 0
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(color)
         y = self.height()/2
         points = ((1, y-3), (9, y-3), (5, y+3)) if self.isChecked() else (
             (2, y-4), (2, y+4), (8, y))
-        painter.drawPolygon(QPolygonF([QPointF(x, y) for x, y in points]))
+        painter.drawPolygon(QPolygonF([QPointF(arrow_x+x, y) for x, y in points]))
         painter.setPen(color)
-        rect = self.rect().adjusted(20, 0, 0, 0)
-        text = self.fontMetrics().elidedText(self.text(), Qt.TextElideMode.ElideRight, max(0, rect.width()))
         painter.drawText(rect, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, text)
 
 
 class CollapsibleSection(QWidget):
-    def __init__(self, title, form, *, default_collapsed=False):
+    def __init__(self, title, form, *, default_collapsed=False, trailing_arrow=False):
         super().__init__(form.parentWidget())
         self.default_collapsed = default_collapsed
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(form.verticalSpacing())
-        self.heading = SectionHeading(title, self)
+        self.heading = SectionHeading(title, self, trailing_arrow=trailing_arrow)
         self.content = QWidget(self)
         self.body = ContentForm(self.content)
         self.body.setContentsMargins(0, 0, 0, 0)
@@ -74,6 +80,16 @@ class CollapsibleSection(QWidget):
 
     def restore_default(self):
         self.set_expanded(not self.default_collapsed)
+
+
+class ParameterGroup(CollapsibleSection):
+    """小节内独立折叠的参数组，标题左对齐，展开后显示灰底表单"""
+    def __init__(self, title, form):
+        super().__init__(title, form, default_collapsed=True, trailing_arrow=True)
+        parameter_group_background(self.content)
+        self.body.setContentsMargins(12, 12, 12, 12)
+        self.body.setVerticalSpacing(14)
+        form.addRow(self)
 
 
 class SectionForm(ContentForm):

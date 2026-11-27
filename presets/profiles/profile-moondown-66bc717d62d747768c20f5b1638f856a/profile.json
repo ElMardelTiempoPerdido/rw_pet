@@ -3,7 +3,7 @@
   "version": 2,
   "id": "2466730e-c7e8-431b-a807-4f49f0b3b878",
   "name": "moondown",
-  "updated_at": "2026-11-12T06:48:19.575901+00:00",
+  "updated_at": "2026-11-27T03:38:23.298218+00:00",
   "config": {
     "interaction": {
       "hover_avoidance_enabled": false,
@@ -13,7 +13,11 @@
       "hover_radius": 300.0,
       "petting_enabled": true,
       "petting_grace_seconds": 0.6,
-      "petting_seconds": 1.5
+      "petting_seconds": 1.5,
+      "petting_sway_degrees": 6.0,
+      "petting_sway_delay_seconds": 3.0,
+      "petting_sway_enabled": true,
+      "petting_sway_speed": 1.0
     },
     "oracle": {
       "antigravity_duration_seconds": 300.0,
@@ -50,6 +54,12 @@
         }
       },
       "cross_edge_probability": 0.05,
+      "cursor_strike": {
+        "enabled": false,
+        "hold_seconds": 8.0,
+        "interval_seconds": 3.0,
+        "probability": 0.25
+      },
       "daily_activity": {
         "cross_edge_check_seconds": 20.0,
         "cross_edge_cooldown_seconds": 60.0,
@@ -207,6 +217,7 @@
       },
       "pearl_bubble_max_size": 12.0,
       "pearl_fixed_count": 1,
+      "pearl_fixed_enabled": true,
       "pearl_follow_height": 280.0,
       "pearl_follow_width": 360.0,
       "pearl_inner_count": 1,
@@ -239,9 +250,9 @@
       "voice": "moon"
     }
   },
-  "state": "history/state-ab7b44dadf8f4e229670331caf48c18f.json",
+  "state": "history/state-5523c48f40cf400f9090abeaedc4e05a.json",
   "appearance": {
     "id": "2c26fcdd-bb52-443c-a054-26966f36d6a5",
-    "path": "appearance/ab7b44dadf8f4e229670331caf48c18f/appearance.json"
+    "path": "appearance/5523c48f40cf400f9090abeaedc4e05a/appearance.json"
   }
 }

@@ -5,6 +5,9 @@ import sys
 
 if __name__ == '__main__':
     multiprocessing.freeze_support()
+    if sys.argv[1:2] == ['--cursor-fall-worker']:
+        from rw_creature_pet.interaction.cursor_fall_worker import main
+        raise SystemExit(main())
     if sys.argv[1:2] == ['--self-test']:
         from frozen_smoke import main
         raise SystemExit(main(sys.argv[2:]))

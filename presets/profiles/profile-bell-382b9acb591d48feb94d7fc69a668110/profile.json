@@ -3,7 +3,7 @@
   "version": 2,
   "id": "797805d8-a9eb-4729-983e-32d7c0923f6f",
   "name": "bell",
-  "updated_at": "2026-11-09T13:55:30.806434+00:00",
+  "updated_at": "2026-11-25T11:42:22.916794+00:00",
   "config": {
     "interaction": {
       "hover_avoidance_enabled": true,
@@ -13,7 +13,11 @@
       "hover_radius": 300.0,
       "petting_enabled": true,
       "petting_grace_seconds": 0.6,
-      "petting_seconds": 1.5
+      "petting_seconds": 1.5,
+      "petting_sway_degrees": 8.0,
+      "petting_sway_delay_seconds": 0.0,
+      "petting_sway_enabled": false,
+      "petting_sway_speed": 1.0
     },
     "oracle": {
       "antigravity_duration_seconds": 300.0,
@@ -50,6 +54,12 @@
         }
       },
       "cross_edge_probability": 0.05,
+      "cursor_strike": {
+        "enabled": false,
+        "hold_seconds": 8.0,
+        "interval_seconds": 3.0,
+        "probability": 0.25
+      },
       "daily_activity": {
         "cross_edge_check_seconds": 20.0,
         "cross_edge_cooldown_seconds": 60.0,
@@ -239,9 +249,9 @@
       "voice": "bell"
     }
   },
-  "state": "history/state-7830d5c4174645cb97833866a5927b96.json",
+  "state": "history/state-597680f2f639421a98e0bc6d2950cded.json",
   "appearance": {
     "id": "6375c097-9801-4f03-9ca3-ea09025c2c29",
-    "path": "appearance/7830d5c4174645cb97833866a5927b96/appearance.json"
+    "path": "appearance/597680f2f639421a98e0bc6d2950cded/appearance.json"
   }
 }

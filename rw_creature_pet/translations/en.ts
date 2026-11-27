@@ -3,9 +3,21 @@
   <context>
     <name>BellPet</name>
     <message>
-      <location filename="../oracle/ui/settings.py" line="808" />
-      <location filename="../oracle/ui/settings.py" line="842" />
-      <location filename="../oracle/ui/settings.py" line="820" />
+      <source>显示迭代器人偶</source>
+      <translation>show iterator</translation>
+    </message>
+    <message>
+      <source>已隐藏迭代器人偶</source>
+      <translation>iterator hidden</translation>
+    </message>
+    <message>
+      <source>desktop.oracle_visible必须为布尔值</source>
+      <translation>desktop.oracle_visible must be a boolean</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/settings.py" line="809" />
+      <location filename="../oracle/ui/settings.py" line="843" />
+      <location filename="../oracle/ui/settings.py" line="821" />
       <location filename="../oracle/ui/behavior_settings.py" line="53" />
       <location filename="../oracle/ui/behavior_settings.py" line="67" />
       <location filename="../oracle/ui/behavior_settings.py" line="69" />
@@ -46,19 +58,14 @@
       <translation> s</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="493" />
+      <location filename="../oracle/ui/settings.py" line="494" />
       <source>*勾选此项时，人偶会自主移动</source>
-      <translation>*When enabled, Iterator moves on its own</translation>
+      <translation>*When enabled, iterator moves on its own</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="9" />
-      <source>*导入的外观数据将复制保存到当前角色设置中，即后续调整外观细节不会修改外观源文件</source>
-      <translation>*Imported appearance data is copied into this character's settings, so later appearance changes do not modify the source file</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/face_preview.py" line="114" />
-      <source>*常规眼睛默认闭眼时，仍可在观察或互动时睁开</source>
-      <translation>Normal eyes set to closed may briefly open during observation or interaction.</translation>
+      <source>*导入的外观数据将复制保存到当前角色设置中</source>
+      <translation>*imported appearance data will be copied into this character's full settings file</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="33" />
@@ -66,101 +73,83 @@
       <translation>*You can also create a subfolder in presets/voices, add custom .wav files, and select it here</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1478" />
+      <location filename="../oracle/ui/settings.py" line="1479" />
       <source>*至少选择一条边缘，选择多条边缘时，应当是连续的，以保证人偶能够正常到达</source>
-      <translation>*Select at least one edge. Multiple edges must be connected so Iterator can reach them.</translation>
+      <translation>*Select at least one edge. Multiple edges must be connected so iterator can reach them</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1287" />
+      <location filename="../oracle/ui/settings.py" line="1288" />
       <source>*若您开启了自动保存，此恢复操作将是不可撤销的</source>
-      <translation>*With auto-save enabled, this reset cannot be undone</translation>
+      <translation>*If auto-save enabled, this reset cannot be undone</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/cape_settings.py" line="50" />
-      <source>0 为贴边包边，大于 0 时向斗篷内侧留出间隔</source>
-      <translation>0 follows the hem edge; larger values leave an inset toward the inside of the cape</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="1418" />
-      <source>0 接近直线 V 形，数值越大越接近 U 形</source>
-      <translation>0 approaches a straight V; higher values make a fuller U shape.</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/soft_part_editor.py" line="88" />
-      <source>0 沿固定部位朝脚的方向，正值顺时针旋转</source>
-      <translation>0 points toward the feet relative to the anchor; positive values rotate clockwise</translation>
+      <location filename="../oracle/ui/settings.py" line="1419" />
+      <source>0时接近v形，值越大越接近u形</source>
+      <translation>0 approaches a straight V; higher values make a fuller U shape</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="77" />
-      <source>Bell 语音资源不可用</source>
-      <translation>Bell voice resources are unavailable</translation>
+      <source>bell语音资源不可用</source>
+      <translation>bell voice resources unavailable</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="100" />
-      <source>Moon 语音资源不可用</source>
-      <translation>Moon voice resources are unavailable</translation>
+      <source>moon语音资源不可用</source>
+      <translation>moon voice resources unavailable</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="55" />
       <location filename="../oracle/ui/desktop.py" line="194" />
       <location filename="../oracle/ui/desktop.py" line="491" />
-      <source>Oracle 缩放仅支持 1×、1.5×、2×、3×、4×</source>
-      <translation>Oracle supports only 1×, 1.5×, 2×, 3× and 4× scales</translation>
+      <source>缩放仅支持1×、1.5×、2×、3×、4×</source>
+      <translation>only 1×, 1.5×, 2×, 3× and 4× scales supported</translation>
     </message>
     <message>
       <location filename="../shared/atlas.py" line="64" />
-      <source>PNG 无法解码</source>
-      <translation>Could not decode the PNG image.</translation>
+      <source>png无法解码</source>
+      <translation>could not decode the png image</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="16" />
       <location filename="../oracle/ui/soft_part_editor.py" line="23" />
-      <source>PNG 贴图</source>
-      <translation>PNG image</translation>
+      <source>png贴图</source>
+      <translation>png image</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="118" />
-      <source>Pebbles 语音资源不可用</source>
-      <translation>Pebbles voice resources are unavailable</translation>
+      <source>pebbles语音资源不可用</source>
+      <translation>pebbles voice resources unavailable</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="136" />
-      <source>Prince 语音资源不可用</source>
-      <translation>Prince voice resources are unavailable</translation>
+      <source>prince语音资源不可用</source>
+      <translation>prince voice resources unavailable</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1402" />
+      <location filename="../oracle/ui/settings.py" line="1403" />
       <location filename="../oracle/ui/cape_settings.py" line="30" />
-      <source>V 型</source>
-      <translation>V-shaped</translation>
+      <source>v形</source>
+      <translation>v-shaped</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1419" />
+      <location filename="../oracle/ui/settings.py" line="1420" />
       <location filename="../oracle/ui/cape_settings.py" line="35" />
-      <source>V 型尖端圆角</source>
-      <translation>V-tip radius</translation>
+      <source>v形尖端圆角</source>
+      <translation>v-tip radius</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="91" />
-      <source>X 位移</source>
-      <translation>X offset</translation>
-    </message>
-    <message>
       <location filename="../oracle/ui/face_editor.py" line="55" />
       <location filename="../oracle/ui/soft_part_editor.py" line="69" />
-      <source>X 偏移</source>
-      <translation>X offset</translation>
+      <source>x偏移</source>
+      <translation>x offset</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/outfit_settings.py" line="91" />
-      <source>Y 位移</source>
-      <translation>Y offset</translation>
-    </message>
-    <message>
+          <location filename="../oracle/ui/outfit_settings.py" line="91" />
       <location filename="../oracle/ui/face_editor.py" line="55" />
       <location filename="../oracle/ui/soft_part_editor.py" line="69" />
-      <source>Y 偏移</source>
-      <translation>Y offset</translation>
+      <source>y偏移</source>
+      <translation>y offset</translation>
     </message>
     <message>
       <location filename="../oracle/ui/voice_selector.py" line="48" />
@@ -169,293 +158,303 @@
     </message>
     <message>
       <location filename="../oracle/config.py" line="399" />
-      <source>antigravity_duration_seconds 必须至少为 1 秒</source>
-      <translation>antigravity_duration_seconds must be at least 1 second.</translation>
+      <source>antigravity_duration_seconds必须至少为1秒</source>
+      <translation>antigravity_duration_seconds must be at least 1 second</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="397" />
-      <source>antigravity_probability 必须在 0～1 之间</source>
-      <translation>antigravity_probability must be between 0 and 1.</translation>
+      <source>antigravity_probability必须在0～1之间</source>
+      <translation>antigravity_probability must be between 0 and 1</translation>
     </message>
     <message>
-      <location filename="../interaction/config.py" line="45" />
-      <source>audio.enabled 必须为布尔值</source>
-      <translation>audio.enabled must be a boolean.</translation>
+      <location filename="../interaction/config.py" line="51" />
+      <source>audio.enabled必须为布尔值</source>
+      <translation>audio.enabled must be a boolean</translation>
     </message>
     <message>
-      <location filename="../interaction/config.py" line="48" />
-      <source>audio.volume 必须在 0～1 之间</source>
-      <translation>audio.volume must be between 0 and 1.</translation>
+      <location filename="../interaction/config.py" line="54" />
+      <source>audio.volume必须在0～1之间</source>
+      <translation>audio.volume must be between 0 and 1</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="395" />
-      <source>cross_edge_probability 必须在 0～1 之间</source>
-      <translation>cross_edge_probability must be between 0 and 1.</translation>
+      <source>cross_edge_probability必须在0～1之间</source>
+      <translation>cross_edge_probability must be between 0 and 1</translation>
     </message>
     <message>
       <location filename="../config.py" line="26" />
-      <source>desktop.autonomous 必须为布尔值</source>
-      <translation>desktop.autonomous must be a boolean.</translation>
+      <source>desktop.autonomous必须为布尔值</source>
+      <translation>desktop.autonomous must be a boolean</translation>
     </message>
     <message>
       <location filename="../config.py" line="24" />
-      <source>desktop.scale 必须为 1、1.5、2、3 或 4</source>
+      <source>desktop.scale必须为1、1.5、2、3或4</source>
       <translation>desktop.scale must be 1, 1.5, 2, 3 or 4</translation>
     </message>
     <message>
       <location filename="../config.py" line="28" />
-      <source>desktop.screen 必须为字符串</source>
+      <source>desktop.screen必须为字符串</source>
       <translation>desktop.screen must be a string</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="393" />
-      <source>drift_speed 必须在 0.3～1.8</source>
-      <translation>drift_speed must be between 0.3 and 1.8.</translation>
+      <source>drift_speed必须在0.3～1.8</source>
+      <translation>drift_speed must be between 0.3 and 1.8</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="391" />
-      <source>float_speed 必须在 0.3～2.0；base_speed 必须在 1.5～4.0</source>
-      <translation>float_speed must be between 0.3 and 2.0; base_speed between 1.5 and 4.0.</translation>
+      <source>float_speed必须在0.3～2.0；base_speed必须在1.5～4.0</source>
+      <translation>float_speed must be between 0.3 and 2.0; base_speed between 1.5 and 4.0</translation>
     </message>
     <message>
       <location filename="../config.py" line="69" />
-      <source>game_dir 必须为非空路径字符串</source>
-      <translation>game_dir must be a non-empty path string.</translation>
+      <source>game_dir必须为非空路径字符串</source>
+      <translation>game_dir must be a non-empty path string</translation>
     </message>
     <message>
-      <location filename="../interaction/config.py" line="22" />
-      <source>interaction.drag_enabled 必须为布尔值</source>
-      <translation>interaction.drag_enabled must be a boolean.</translation>
+      <location filename="../interaction/config.py" line="25" />
+      <source>interaction.drag_enabled必须为布尔值</source>
+      <translation>interaction.drag_enabled must be a boolean</translation>
     </message>
     <message>
-      <location filename="../interaction/config.py" line="24" />
-      <source>interaction.hover_avoidance_enabled 必须为布尔值</source>
+      <location filename="../interaction/config.py" line="27" />
+      <source>interaction.hover_avoidance_enabled必须为布尔值</source>
       <translation>interaction.hover_avoidance_enabled must be a boolean</translation>
     </message>
     <message>
-      <location filename="../interaction/config.py" line="26" />
-      <source>interaction.petting_enabled 必须为布尔值</source>
+      <location filename="../interaction/config.py" line="29" />
+      <source>interaction.petting_enabled必须为布尔值</source>
       <translation>interaction.petting_enabled must be a boolean</translation>
     </message>
     <message>
-      <location filename="../interaction/config.py" line="34" />
-      <source>interaction.{name} 必须在 {low}～{high} 之间</source>
-      <translation>interaction.{name} must be between {low} and {high}.</translation>
+      <location filename="../interaction/config.py" line="31" />
+      <source>interaction.petting_sway_enabled必须为布尔值</source>
+      <translation>interaction.petting_sway_enabled must be a boolean</translation>
+    </message>
+    <message>
+      <location filename="../interaction/config.py" line="40" />
+      <source>interaction.{name}必须在{low}～{high}之间</source>
+      <translation>interaction.{name} must be between {low} and {high}</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="428" />
-      <source>oracle 必须为配置表</source>
-      <translation>oracle must be a configuration table.</translation>
+      <source>oracle必须为配置表</source>
+      <translation>oracle must be a config table</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="361" />
-      <source>oracle.arm_scale 必须在 0.35～0.75 之间</source>
-      <translation>oracle.arm_scale must be between 0.35 and 0.75.</translation>
+      <source>oracle.arm_scale必须在0.35～0.75之间</source>
+      <translation>oracle.arm_scale must be between 0.35 and 0.75</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="359" />
-      <source>oracle.base_fraction 必须在 0～1 之间</source>
-      <translation>oracle.base_fraction must be between 0 and 1.</translation>
+      <source>oracle.base_fraction必须在0～1之间</source>
+      <translation>oracle.base_fraction must be between 0 and 1</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="356" />
-      <source>oracle.base_side 必须为 top / right / bottom / left</source>
-      <translation>oracle.base_side must be top / right / bottom / left.</translation>
+      <source>oracle.base_side必须为top/right/bottom/left</source>
+      <translation>oracle.base_side must be top / right / bottom / left</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="303" />
-      <source>oracle.coarse_pixels_4x 必须为布尔值</source>
+      <source>oracle.coarse_pixels_4x必须为布尔值</source>
       <translation>oracle.coarse_pixels_4x must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="107" />
-      <source>oracle.colors.{value0} 必须为 #RRGGBB 颜色</source>
-      <translation>oracle.colors.{value0} must be a #RRGGBB color.</translation>
+      <source>oracle.colors.{value0}必须为#RRGGBB颜色</source>
+      <translation>oracle.colors.{value0} must be a #RRGGBB color</translation>
     </message>
     <message>
       <location filename="../oracle/drag_reaction_config.py" line="48" />
-      <source>oracle.drag_reactions.enabled 必须为布尔值</source>
-      <translation>oracle.drag_reactions.enabled must be a boolean.</translation>
+      <source>oracle.drag_reactions.enabled必须为布尔值</source>
+      <translation>oracle.drag_reactions.enabled must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="354" />
-      <source>oracle.edge_fraction 必须在 0.20～0.499 之间</source>
+      <source>oracle.edge_fraction必须在0.20～0.499之间</source>
       <translation>oracle.edge_fraction must be between 0.20 and 0.499</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="318" />
-      <source>oracle.glow_enabled 必须为布尔值</source>
-      <translation>oracle.glow_enabled must be a boolean.</translation>
+      <source>oracle.glow_enabled必须为布尔值</source>
+      <translation>oracle.glow_enabled must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="338" />
-      <source>oracle.halo_arc_max_count 必须为 1～10 的整数</source>
-      <translation>oracle.halo_arc_max_count must be an integer from 1 to 10.</translation>
+      <source>oracle.halo_arc_max_count必须为1～10的整数</source>
+      <translation>oracle.halo_arc_max_count must be an integer from 1 to 10</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="336" />
-      <source>oracle.halo_arcs_enabled 必须为布尔值</source>
-      <translation>oracle.halo_arcs_enabled must be a boolean.</translation>
+      <source>oracle.halo_arcs_enabled必须为布尔值</source>
+      <translation>oracle.halo_arcs_enabled must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="334" />
-      <source>oracle.halo_enabled 必须为布尔值</source>
-      <translation>oracle.halo_enabled must be a boolean.</translation>
+      <source>oracle.halo_enabled必须为布尔值</source>
+      <translation>oracle.halo_enabled must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="341" />
-      <source>oracle.halo_scale 必须在 0.25～1.5</source>
-      <translation>oracle.halo_scale must be between 0.25 and 1.5.</translation>
+      <source>oracle.halo_scale必须在0.25～1.5</source>
+      <translation>oracle.halo_scale must be between 0.25 and 1.5</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="316" />
-      <source>oracle.hide_cords 必须为布尔值</source>
-      <translation>oracle.hide_cords must be a boolean.</translation>
+      <source>oracle.hide_cords必须为布尔值</source>
+      <translation>oracle.hide_cords must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="305" />
-      <source>oracle.outfit 必须为 normal / maid</source>
-      <translation>oracle.outfit must be normal / maid.</translation>
+      <source>oracle.outfit必须为normal/maid</source>
+      <translation>oracle.outfit must be normal/maid</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="368" />
-      <source>oracle.pearl_matrix_enabled 必须为布尔值</source>
-      <translation>oracle.pearl_matrix_enabled must be a boolean.</translation>
-    </message>
-    <message>
-      <location filename="../oracle/config.py" line="378" />
-      <source>oracle.pearl_orbits_enabled 必须为布尔值</source>
-      <translation>oracle.pearl_orbits_enabled must be a boolean.</translation>
-    </message>
-    <message>
-      <location filename="../oracle/config.py" line="343" />
-      <source>oracle.physics_backend 必须为 auto / python / numba</source>
-      <translation>oracle.physics_backend must be auto / python / numba.</translation>
-    </message>
-    <message>
-      <location filename="../oracle/config.py" line="328" />
-      <source>oracle.pixel_mode 必须为 classic / adaptive</source>
-      <translation>oracle.pixel_mode must be classic / adaptive.</translation>
+      <source>oracle.pearl_matrix_enabled必须为布尔值</source>
+      <translation>oracle.pearl_matrix_enabled must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="385" />
-      <source>oracle.projection_opacity 必须在 0～1 之间</source>
-      <translation>oracle.projection_opacity must be between 0 and 1.</translation>
+      <source>oracle.pearl_fixed_enabled必须为布尔值</source>
+      <translation>oracle.pearl_fixed_enabled must be a boolean</translation>
+    </message>
+    <message>
+      <location filename="../oracle/config.py" line="378" />
+      <source>oracle.pearl_orbits_enabled必须为布尔值</source>
+      <translation>oracle.pearl_orbits_enabled must be a boolean</translation>
+    </message>
+    <message>
+      <location filename="../oracle/config.py" line="343" />
+      <source>oracle.physics_backend必须为auto/python/numba</source>
+      <translation>oracle.physics_backend must be auto/python/numba</translation>
+    </message>
+    <message>
+      <location filename="../oracle/config.py" line="328" />
+      <source>oracle.pixel_mode必须为classic/adaptive</source>
+      <translation>oracle.pixel_mode must be classic/adaptive</translation>
+    </message>
+    <message>
+      <location filename="../oracle/config.py" line="385" />
+      <source>oracle.projection_opacity必须在0～1之间</source>
+      <translation>oracle.projection_opacity must be between 0 and 1</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="366" />
-      <source>oracle.sliding_base 必须为布尔值</source>
-      <translation>oracle.sliding_base must be a boolean.</translation>
+      <source>oracle.sliding_base必须为布尔值</source>
+      <translation>oracle.sliding_base must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="332" />
-      <source>oracle.voice 必须为内置语音或 custom:子目录名</source>
+      <source>oracle.voice必须为内置语音或custom:子目录名</source>
       <translation>oracle.voice must be a built-in voice or custom:subfolder name</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="330" />
-      <source>oracle.voice_directory 必须为非空路径字符串</source>
-      <translation>oracle.voice_directory must be a non-empty path string.</translation>
+      <source>oracle.voice_directory必须为非空路径字符串</source>
+      <translation>oracle.voice_directory must be a non-empty path string</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="383" />
-      <source>oracle.{value0} 必须为 0～{value1} 的整数</source>
-      <translation>oracle.{value0} must be an integer from 0 to {value1}.</translation>
+      <source>oracle.{value0}必须为0～{value1}的整数</source>
+      <translation>oracle.{value0} must be an integer from 0 to {value1}</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="352" />
-      <source>oracle.{value0} 必须为有限数值</source>
-      <translation>oracle.{value0} must be a finite number.</translation>
+      <source>oracle.{value0}必须为有限数值</source>
+      <translation>oracle.{value0} must be a finite number</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="70" />
-      <source>overseer.appearance_mode 必须为 random 或 resident</source>
+      <source>overseer.appearance_mode必须为random或resident</source>
       <translation>overseer.appearance_mode must be random or resident</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="93" />
-      <source>overseer.color 必须为 #RRGGBB 颜色</source>
-      <translation>overseer.color must be a #RRGGBB color.</translation>
+      <source>overseer.color必须为#RRGGBB颜色</source>
+      <translation>overseer.color must be a #RRGGBB color</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="86" />
-      <source>overseer.enabled 必须为布尔值</source>
-      <translation>overseer.enabled must be a boolean.</translation>
+      <source>overseer.enabled必须为布尔值</source>
+      <translation>overseer.enabled must be a boolean</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="110" />
-      <source>overseer.puppet_reemerge_distance 必须大于 puppet_withdraw_distance</source>
-      <translation>overseer.puppet_reemerge_distance must exceed puppet_withdraw_distance.</translation>
+      <source>overseer.puppet_reemerge_distance必须大于puppet_withdraw_distance</source>
+      <translation>overseer.puppet_reemerge_distance must exceed puppet_withdraw_distance</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="108" />
-      <source>overseer.reemerge_distance 必须大于 withdraw_distance</source>
-      <translation>overseer.reemerge_distance must exceed withdraw_distance.</translation>
+      <source>overseer.reemerge_distance必须大于withdraw_distance</source>
+      <translation>overseer.reemerge_distance must exceed withdraw_distance</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="35" />
-      <source>overseer.slots appearance 必须为 standard 或 friend</source>
+      <source>overseer.slots appearance必须为standard或friend</source>
       <translation>overseer.slots appearance must be standard or friend</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="39" />
-      <source>overseer.slots color 必须为 #RRGGBB 颜色</source>
+      <source>overseer.slots color必须为#RRGGBB颜色</source>
       <translation>overseer.slots color must be a #RRGGBB color</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="83" />
-      <source>overseer.slots id 不能重复</source>
+      <source>overseer.slots id不能重复</source>
       <translation>overseer.slots ids must be unique</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="33" />
-      <source>overseer.slots id 必须为 1～4 的整数</source>
+      <source>overseer.slots id必须为1～4的整数</source>
       <translation>overseer.slots id must be an integer from 1 to 4</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="81" />
-      <source>overseer.slots 必须为监视者槽位列表</source>
+      <source>overseer.slots必须为监视者槽位列表</source>
       <translation>overseer.slots must be a list of Overseer slots</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="76" />
-      <source>overseer.slots 最多允许 4 个槽位</source>
+      <source>overseer.slots最多允许4个槽位</source>
       <translation>overseer.slots allows at most 4 slots</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="99" />
-      <source>overseer.{value0} 必须为有限正数</source>
-      <translation>overseer.{value0} must be a finite positive number.</translation>
+      <source>overseer.{value0}必须为有限正数</source>
+      <translation>overseer.{value0} must be a finite positive number</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="103" />
-      <source>overseer.{value0} 必须为有限非负数</source>
-      <translation>overseer.{value0} must be a finite non-negative number.</translation>
+      <source>overseer.{value0}必须为有限非负数</source>
+      <translation>overseer.{value0} must be a finite non-negative number</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="91" />
-      <source>overseer.{value0} 必须在 0～1 之间</source>
-      <translation>overseer.{value0} must be between 0 and 1.</translation>
+      <source>overseer.{value0}必须在0～1之间</source>
+      <translation>overseer.{value0}mustbebetween0and1</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="106" />
-      <source>overseer.{value0}_min 不能大于 {value1}_max</source>
-      <translation>overseer.{value0}_min must not exceed {value1}_max.</translation>
+      <source>overseer.{value0}_min不能大于{value1}_max</source>
+      <translation>overseer.{value0}_min must not exceed {value1}_max</translation>
     </message>
     <message>
       <location filename="../shared/atlas.py" line="48" />
-      <source>resources.assets 中未找到完整 rainWorld 主图集</source>
-      <translation>The complete rainWorld main atlas was not found in resources.assets.</translation>
+      <source>resources.assets中未找到完整rainworld主图集</source>
+      <translation>the complete rainWorld main atlas was not found in resources.assets</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="462" />
-      <source>sig（未订阅猎手拓展，暂不可用）</source>
-      <translation>sig (Hunter Expansion not installed, unavailable)</translation>
+      <source>sig [未订阅猎手拓展，暂不可用]</source>
+      <translation>sig [*unavailable, hunter expansion mod not installed]</translation>
     </message>
     <message>
       <location filename="../ui_config.py" line="21" />
-      <source>ui.language 必须为 auto、zh 或 en</source>
-      <translation>ui.language must be auto, zh or en.</translation>
+      <source>ui.language必须为auto、zh或en</source>
+      <translation>ui.language must be auto, zh or en</translation>
     </message>
     <message>
       <location filename="../oracle/ui/resource_settings.py" line="93" />
@@ -466,905 +465,892 @@
     </message>
     <message>
       <location filename="../oracle/behavior_config.py" line="11" />
-      <source>{path} 必须为 {minimum}～{maximum} 之间的有限数值</source>
+      <source>{path}必须为{minimum}～{maximum}之间的有限数值</source>
       <translation>{path} must be a finite number between {minimum} and {maximum}</translation>
     </message>
     <message>
       <location filename="../oracle/behavior_config.py" line="17" />
       <location filename="../oracle/behavior_config.py" line="56" />
-      <source>{path} 的最小值不能大于最大值</source>
-      <translation>The minimum for {path} cannot exceed its maximum</translation>
+      <source>{path}的最小值不能大于最大值</source>
+      <translation>the minimum for {path} cannot exceed its maximum</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="537" />
-      <source>【注意】当前桌宠为未开发完成的测试版本，可能出现各种问题
-如需反馈bug或蹲蹲功能更新/正式版，欢迎添加此群 → 672754728
-
-此桌宠为非官方粉丝作品，项目及其衍生版本禁止用于任何商业活动
-原作名称/角色与素材归各自权利人所有，请支持 RainWorld！ &gt;ㅅ&lt;</source>
-      <translation>This version is still a wip, bugs may occur.
-For bug reports and updates, see: https://github.com/ElMardelTiempoPerdido/rw_pet
-
-This is an unofficial fan project. Commercial use of this project or its derivatives is prohibited.
-Original names, characters and assets belong to their respective owners. Please support Rain World! &gt;ㅅ&lt;</translation>
+      <location filename="../oracle/ui/settings.py" line="538" />
+      <source>【注意】此桌宠为非官方粉丝作品，项目及其衍生版本禁止用于任何商业活动
+请支持正版游戏噢！ &gt;ㅅ&lt;
+如需反馈bug或蹲蹲更新，欢迎添加此群：672754728
+项目地址：https://github.com/ElMardelTiempoPerdido/rw_pet</source>
+      <translation>This is an unofficial fan project. Commercial use of this project or its derivatives is prohibited.
+Please support Rain World! &gt;ㅅ&lt;
+For bug reports and updates, see: https://github.com/ElMardelTiempoPerdido/rw_pet</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="22" />
       <source>【角色设置】包含迭代器的【外观】与【影响行动风格的设置项】</source>
-      <translation>Character settings include appearance and behavior.</translation>
+      <translation>character settings include appearance and behavior</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="16" />
       <location filename="../oracle/ui/soft_part_editor.py" line="23" />
       <source>三角形</source>
-      <translation>Triangle</translation>
+      <translation>triangle</translation>
     </message>
     <message>
       <location filename="../oracle/ui/voice_selector.py" line="45" />
       <location filename="../oracle/ui/voice_selector.py" line="22" />
       <source>不使用语音</source>
-      <translation>No voice</translation>
+      <translation>no voice</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="56" />
       <source>不属于此配置类型的字段：{path}</source>
-      <translation>Field does not belong to this configuration type: {path}</translation>
+      <translation>field does not belong to this config type: {path}</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="114" />
       <source>不支持此配置文件版本，请使用匹配版本的桌宠</source>
-      <translation>Unsupported configuration file version. Use a matching version of the pet.</translation>
+      <translation>unsupported config file version. Use a matching version of the pet</translation>
     </message>
     <message>
       <location filename="../oracle/soft_part_config.py" line="46" />
       <source>不支持的柔性部件形状</source>
-      <translation>Unsupported soft part shape</translation>
+      <translation>unsupported soft component shape</translation>
     </message>
     <message>
       <location filename="../settings_store.py" line="113" />
       <source>不支持的用户设置文件版本</source>
-      <translation>Unsupported user settings file version.</translation>
+      <translation>unsupported user settings file version</translation>
     </message>
     <message>
       <location filename="../oracle/eye_config.py" line="36" />
       <source>不支持的眼睛形态：{kind}</source>
-      <translation>Unsupported eye shape: {kind}</translation>
+      <translation>unsupported eye shape: {kind}</translation>
     </message>
     <message>
       <location filename="../oracle/ear_config.py" line="25" />
       <source>不支持的耳机形状</source>
-      <translation>Unsupported earphone shape</translation>
+      <translation>unsupported earphone shape</translation>
     </message>
     <message>
       <location filename="../oracle/ear_config.py" line="27" />
       <source>不支持的耳机配色方式</source>
-      <translation>Unsupported earphone color mode</translation>
+      <translation>unsupported earphone color mode</translation>
     </message>
     <message>
       <location filename="../presets/workspace.py" line="122" />
       <source>不支持的角色工作目录格式</source>
-      <translation>Unsupported character folder format</translation>
+      <translation>unsupported character folder format</translation>
     </message>
     <message>
       <location filename="../presets/workspace.py" line="43" />
       <source>不支持的角色工作目录版本</source>
-      <translation>Unsupported character folder version</translation>
+      <translation>unsupported character folder version</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="23" />
       <source>不耐烦后移动概率</source>
-      <translation>Impatient move chance</translation>
+      <translation>impatient move chance</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/mouse_settings.py" line="38" />
+      <location filename="../oracle/ui/mouse_settings.py" line="36" />
       <source>不耐烦后，每次抽取短移动的概率</source>
-      <translation>Chance of a short move on each attempt after becoming impatient</translation>
+      <translation>chance of a short move on each attempt after becoming impatient</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="22" />
       <source>不耐烦时间</source>
-      <translation>Time until impatience</translation>
+      <translation>time until impatience</translation>
     </message>
     <message>
       <location filename="../presets/personal.py" line="27" />
       <location filename="../presets/personal.py" line="135" />
       <source>个人调整包含不属于外观或角色设置的字段</source>
-      <translation>Personal changes contain fields outside appearance or character settings</translation>
+      <translation>personal changes contain fields outside appearance or character settings</translation>
     </message>
     <message>
       <location filename="../presets/appearance.py" line="21" />
       <location filename="../oracle/config.py" line="309" />
-      <source>主体外观必须为 bell / custom / prince</source>
-      <translation>Body appearance must be bell / custom / prince</translation>
+      <source>主体外观必须为bell/custom/prince</source>
+      <translation>body appearance must be bell / custom / prince</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="144" />
-      <source>主屏幕（自动）</source>
-      <translation>Primary (automatic)</translation>
+      <location filename="../oracle/ui/settings.py" line="145" />
+      <source>主屏幕</source>
+      <translation>primary screen</translation>
     </message>
     <message>
       <location filename="../overseer/events.py" line="118" />
-      <source>事件已退场</source>
-      <translation>The Overseer has left.</translation>
+      <source>监视者事件已退场</source>
+      <translation>overseer has left</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="24" />
       <source>人偶前方</source>
-      <translation>In front of puppet</translation>
+      <translation>in front of puppet</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/behavior_settings.py" line="76" />
+      <location filename="../oracle/ui/behavior_settings.py" line="85" />
       <source>人偶可能会躲避鼠标</source>
-      <translation>Iterator may shy away from the mouse</translation>
+      <translation>iterator may shy away from the cursor</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="24" />
       <source>人偶后方</source>
-      <translation>Behind puppet</translation>
+      <translation>behind puppet</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="830" />
+      <location filename="../oracle/ui/behavior_settings.py" line="82" />
+      <source>人偶向一侧倾斜的最大角度</source>
+      <translation>the maximum angle the puppet tilts to either side</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/settings.py" line="831" />
       <source>人偶安全距离</source>
-      <translation>Safe distance from Iterator</translation>
+      <translation>safe distance from Iterator</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="491" />
+      <location filename="../oracle/ui/settings.py" line="492" />
       <source>人偶想去哪去哪</source>
-      <translation>Let Iterator move freely</translation>
+      <translation>let Iterator move freely</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1477" />
+      <location filename="../oracle/ui/settings.py" line="1478" />
       <source>人偶活动范围</source>
-      <translation>Allowed edges</translation>
+      <translation>allowed edges</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="828" />
+      <location filename="../oracle/ui/settings.py" line="829" />
       <source>人偶缩回距离</source>
-      <translation>Retreat distance from Iterator</translation>
+      <translation>retreat distance from iterator</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="893" />
-      <source>仅填入机械臂缩放和活动带宽度，点击保存后生效</source>
-      <translation>Fill the arm scale and edge band width; changes take effect when saved</translation>
+      <location filename="../oracle/ui/settings.py" line="894" />
+      <source>仅填入机械臂缩放和活动带宽度</source>
+      <translation>fill only the arm scale and edge band width</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_expression_settings.py" line="27" />
       <location filename="../oracle/ui/drag_expression_settings.py" line="37" />
       <source>仅大幅拖动时出现</source>
-      <translation>Large drags only</translation>
+      <translation>large drags only</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="32" />
-      <source>仅替换当前角色的外观，保留行为参数；可通过外观历史恢复</source>
-      <translation>Replace only this character’s appearance, keeping its behavior settings. Previous appearances remain in history.</translation>
+      <source>仅替换角色外观，保留行为参数</source>
+      <translation>replace only appearance, keep behavior settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="46" />
       <location filename="../oracle/ui/profile_presets.py" line="46" />
-      <source>从 ZIP 或 JSON 文件导入…</source>
-      <translation>Import from ZIP or JSON…</translation>
+      <source>从zip/json导入...</source>
+      <translation>import from zip/json...</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="43" />
-      <source>从文件选择…</source>
-      <translation>Choose from file…</translation>
+      <source>从文件选择...</source>
+      <translation>choose from file...</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="47" />
       <location filename="../oracle/ui/profile_presets.py" line="47" />
-      <source>从角色文件夹导入…</source>
-      <translation>Import from character folder…</translation>
+      <source>从角色文件夹导入...</source>
+      <translation>import from chara folder...</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="21" />
       <source>伴随移动距离</source>
-      <translation>Accompanying travel distance</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/outfit_settings.py" line="61" />
-      <source>位移使用逻辑像素，沿部件自身方向调整；正 X 向右、正 Y 向下，对称复制包含位移</source>
-      <translation>Offsets use logical pixels along each part's local axes: positive X moves right, positive Y moves down. Mirroring includes the offset.</translation>
+      <translation>accompanying travel distance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="22" />
       <source>低头</source>
-      <translation>Look down</translation>
+      <translation>look down</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="308" />
+      <location filename="../oracle/ui/settings.py" line="309" />
       <source>体型</source>
-      <translation>Body size</translation>
+      <translation>body size</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="143" />
       <source>使用导入版本（备份并替换本地配置）</source>
-      <translation>Use imported version (back up and replace local settings)</translation>
+      <translation>use imported version (backup and replace local settings)</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="489" />
+      <location filename="../oracle/ui/settings.py" line="490" />
       <source>使用更加狗啃的像素化效果</source>
-      <translation>Extra crunchy pixels</translation>
+      <translation>more crunchy pixel effect</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="32" />
       <source>使用的语音</source>
-      <translation>Voice</translation>
+      <translation>voice</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="20" />
       <source>侧倾伴随移动概率</source>
-      <translation>Lean move chance</translation>
+      <translation>lean move chance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="16" />
       <source>侧倾幅度</source>
-      <translation>Lean angle</translation>
+      <translation>lean angle</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="18" />
       <source>侧倾滞后</source>
-      <translation>Lean lag</translation>
+      <translation>lean lag</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/mouse_settings.py" line="46" />
+      <location filename="../oracle/ui/mouse_settings.py" line="42" />
       <source>侧倾躲避鼠标时，每秒改变的角度</source>
-      <translation>Degrees of lean angle change per second while leaning away from the mouse</translation>
+      <translation>degrees of lean angle change per second while leaning away from the cursor</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="19" />
       <source>侧倾速度</source>
-      <translation>Lean speed</translation>
+      <translation>lean speed</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="202" />
       <source>保存</source>
-      <translation>Save</translation>
+      <translation>save</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="778" />
-      <source>保存后将桌宠移至所选显示器。未连接时暂用主屏幕，重新连接后自动返回。</source>
-      <translation>Saving moves the pet to the selected display. If disconnected, the pet temporarily uses the primary screen and returns when it reconnects.</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="1667" />
+      <location filename="../oracle/ui/settings.py" line="1668" />
       <source>保存失败：{error}</source>
-      <translation>Could not save: {error}</translation>
+      <translation>could not save: {error}</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="923" />
+      <location filename="../oracle/ui/settings.py" line="924" />
       <source>保存并关闭</source>
-      <translation>Save and Close</translation>
+      <translation>save and Close</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="923" />
+      <location filename="../oracle/ui/settings.py" line="924" />
       <source>保存并启动</source>
-      <translation>Save and Start</translation>
+      <translation>save and Start</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="929" />
+      <location filename="../oracle/ui/settings.py" line="930" />
       <location filename="../oracle/ui/face_preview.py" line="158" />
       <source>保存并应用</source>
-      <translation>Save and Apply</translation>
+      <translation>save and Apply</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_controls.py" line="18" />
       <source>保存当前调整</source>
-      <translation>Save changes</translation>
+      <translation>save changes</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="177" />
       <source>保存方式</source>
-      <translation>Save mode</translation>
+      <translation>save mode</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="13" />
       <source>保留原有设置</source>
-      <translation>Keep your existing settings</translation>
+      <translation>keep your existing settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="144" />
       <source>保留本地版本</source>
-      <translation>Keep local version</translation>
+      <translation>keep local version</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/mouse_settings.py" line="42" />
+      <location filename="../oracle/ui/mouse_settings.py" line="38" />
       <source>倾斜躲避同时触发移动的概率</source>
-      <translation>Chance of also moving while leaning away</translation>
+      <translation>chance of also moving while leaning away</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="17" />
       <source>倾角大小偏好</source>
-      <translation>Lean angle preference</translation>
+      <translation>lean angle preference</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="10" />
       <source>停留</source>
-      <translation>Idle</translation>
+      <translation>idle</translation>
     </message>
     <message>
       <location filename="../oracle/behavior_config.py" line="59" />
-      <source>停留、移动和冥想权重不能同时为 0</source>
-      <translation>Idle, movement, and meditation weights cannot all be zero</translation>
+      <source>停留、移动和冥想权重不能同时为0</source>
+      <translation>idle, movement, and meditation weights cannot all be zero</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="68" />
       <source>允许中断时间</source>
-      <translation>Interruption tolerance</translation>
+      <translation>interruption tolerance</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="796" />
+      <location filename="../oracle/ui/settings.py" line="797" />
       <source>允许出现监视者</source>
-      <translation>Allow Overseer visits</translation>
+      <translation>show overseers</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="63" />
-      <source>允许活动的边缘不能重复。</source>
-      <translation>Allowed edges must not contain duplicates.</translation>
+      <source>允许活动的边缘不能重复</source>
+      <translation>duplicate allowed edges!</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="59" />
-      <source>允许活动的边缘必须为 top / right / bottom / left</source>
-      <translation>Allowed edges must be top / right / bottom / left.</translation>
+      <source>允许活动的边缘必须为top/right/bottom/left</source>
+      <translation>allowed edges must be top/right/bottom/left</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="63" />
-      <source>光环关闭或投影透明度为 0</source>
-      <translation>The halo is off or projection opacity is 0.</translation>
+      <source>光环关闭或投影透明度为0</source>
+      <translation>halo is off or projection opacity is 0</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="11" />
       <source>光环外圈闪烁</source>
-      <translation>Flash outer ring</translation>
+      <translation>flash outer ring</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="769" />
+      <location filename="../oracle/ui/settings.py" line="770" />
       <source>光环大小</source>
-      <translation>Halo size</translation>
+      <translation>halo size</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="11" />
       <source>光环实心化</source>
-      <translation>Fill halo</translation>
+      <translation>fill halo</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="10" />
       <source>光环扩张</source>
-      <translation>Expand halo</translation>
+      <translation>expand halo</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="23" />
       <source>全部睁眼</source>
-      <translation>All open</translation>
+      <translation>all open</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="23" />
       <source>全部闭眼</source>
-      <translation>All closed</translation>
+      <translation>all closed</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="50" />
       <source>关注鼠标范围半径</source>
-      <translation>Mouse hover radius</translation>
+      <translation>cursor hover radius</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="45" />
       <source>关节颜色</source>
-      <translation>Joint color</translation>
+      <translation>joint color</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_workflow.py" line="224" />
       <source>关闭</source>
-      <translation>Close</translation>
+      <translation>close</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="435" />
+      <location filename="../oracle/ui/settings.py" line="436" />
       <source>关闭设置</source>
-      <translation>Close settings</translation>
+      <translation>close settings</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="736" />
+      <location filename="../oracle/ui/settings.py" line="737" />
       <source>内圈数量</source>
-      <translation>Inner pearls</translation>
+      <translation>inner pearls</translation>
     </message>
     <message>
       <location filename="../oracle/ui/clothing_editor.py" line="16" />
       <location filename="../oracle/config.py" line="46" />
       <source>内搭</source>
-      <translation>Inner robe</translation>
+      <translation>inner robe</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="689" />
+      <location filename="../oracle/ui/settings.py" line="690" />
       <source>内搭与高领</source>
-      <translation>Inner garment and high collar</translation>
+      <translation>inner garment and high collar</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="10" />
       <source>冥想</source>
-      <translation>Meditate</translation>
+      <translation>meditate</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="19" />
       <source>冥想时间</source>
-      <translation>Meditation duration</translation>
+      <translation>meditation duration</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="816" />
+      <location filename="../oracle/ui/settings.py" line="817" />
       <source>冷却时间 - 最短</source>
-      <translation>Min. cooldown</translation>
+      <translation>min. cooldown</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="816" />
+      <location filename="../oracle/ui/settings.py" line="817" />
       <source>冷却时间 - 最长</source>
-      <translation>Max. cooldown</translation>
+      <translation>max. cooldown</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="807" />
-      <source>出现检查间隔</source>
-      <translation>Appearance check interval</translation>
+      <location filename="../oracle/ui/settings.py" line="808" />
+      <source>检查间隔</source>
+      <translation>check attempt interval</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="809" />
+      <location filename="../oracle/ui/settings.py" line="810" />
       <source>出现概率</source>
-      <translation>Appearance probability</translation>
+      <translation>appearance probability</translation>
     </message>
     <message>
       <location filename="../presets/sharing.py" line="92" />
       <source>分享副本与默认设置不一致</source>
-      <translation>The shared snapshot does not match its defaults</translation>
+      <translation>the shared snapshot does not match its defaults</translation>
     </message>
     <message>
       <location filename="../presets/sharing.py" line="76" />
       <source>分享压缩包校验失败</source>
-      <translation>Share archive verification failed</translation>
+      <translation>share archive verification failed</translation>
     </message>
     <message>
       <location filename="../presets/sharing.py" line="63" />
       <source>分享文件必须使用 .zip 扩展名</source>
-      <translation>Share files must use the .zip extension</translation>
+      <translation>share files must use the .zip extension</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_controls.py" line="45" />
       <source>切换前的外观</source>
-      <translation>Previous appearance</translation>
+      <translation>previous appearance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="311" />
       <location filename="../oracle/ui/character_menu.py" line="23" />
       <location filename="../oracle/ui/character_menu.py" line="100" />
       <source>切换角色</source>
-      <translation>Switch character</translation>
+      <translation>switch character</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="113" />
       <source>创建</source>
-      <translation>Create</translation>
+      <translation>create</translation>
     </message>
     <message>
       <location filename="../oracle/ui/game_detection.py" line="18" />
       <location filename="../oracle/ui/game_detection.py" line="27" />
       <source>初始化中</source>
-      <translation>Initializing</translation>
+      <translation>initializing</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_panel.py" line="41" />
       <source>刷新</source>
-      <translation>Refresh</translation>
+      <translation>refresh</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/behavior_settings.py" line="81" />
+      <source>勾选时，摸摸时人偶会左右摇晃</source>
+      <translation>When enabled, the puppet sways from side to side while being petted</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="25" />
       <source>单手划动</source>
-      <translation>One hand</translation>
+      <translation>one hand</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="18" />
       <source>单次移动距离</source>
-      <translation>Same-edge travel distance</translation>
+      <translation>same-edge travel distance</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="737" />
+      <location filename="../oracle/ui/settings.py" line="738" />
       <source>卫星珍珠数量</source>
-      <translation>Satellite pearls</translation>
+      <translation>satellite pearls</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="25" />
       <source>双手交替</source>
-      <translation>Alternating hands</translation>
+      <translation>alternating hands</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="20" />
       <source>双手交替动作占比</source>
-      <translation>Alternating gesture share</translation>
+      <translation>alternating gesture share</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="51" />
       <source>双手动作中比较稳定的交替摆手占比，其余比例为随机扑腾</source>
-      <translation>Chance of alternating the hands during a two-hand gesture; otherwise they flutter randomly.</translation>
+      <translation>chance of alternating the hands during a two-hand gesture; otherwise they flutter randomly</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="19" />
       <source>双手动作占比</source>
-      <translation>Two-hand gesture share</translation>
+      <translation>two-hand gesture share</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="49" />
       <source>双手摆动的概率，其余比例为单手摆动</source>
-      <translation>Chance of using both hands when a gesture starts; otherwise a one-hand gesture is used.</translation>
+      <translation>chance of using both hands when a gesture starts; otherwise a one-hand gesture is used</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="17" />
-      <source>双面色</source>
-      <translation>Two tones</translation>
+      <source>自动底色+高光</source>
+      <translation>auto base+highlight</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="10" />
       <location filename="../oracle/ui/behavior_styles.py" line="15" />
       <source>反重力漫游</source>
-      <translation>Antigravity drift</translation>
+      <translation>antigravity drift</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="523" />
+      <location filename="../oracle/ui/settings.py" line="524" />
       <source>发光不透明度</source>
-      <translation>Glow opacity</translation>
+      <translation>glow opacity</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="326" />
-      <source>发光不透明度必须在 0～1 之间</source>
-      <translation>Glow opacity must be between 0 and 1.</translation>
+      <source>发光不透明度必须在0～1之间</source>
+      <translation>glow opacity must be between 0 and 1</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="530" />
+      <location filename="../oracle/ui/settings.py" line="531" />
       <source>发光半径</source>
-      <translation>Glow radius</translation>
+      <translation>glow radius</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="323" />
-      <source>发光半径必须在 1～24 逻辑像素之间</source>
-      <translation>Glow radius must be between 1 and 24 logical pixels.</translation>
+      <source>发光半径必须在1～24逻辑像素之间</source>
+      <translation>glow radius must be between 1 and 24 logical pixels</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="529" />
+      <location filename="../oracle/ui/settings.py" line="530" />
       <source>发光颜色</source>
-      <translation>Glow color</translation>
+      <translation>glow color</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="320" />
-      <source>发光颜色必须为 #RRGGBB 颜色</source>
-      <translation>Glow color must be a #RRGGBB color.</translation>
+      <source>发光颜色必须为#RRGGBB颜色</source>
+      <translation>glow color must be a #RRGGBB color</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="31" />
       <source>发现鼠标后，等待此时间后开始躲避</source>
-      <translation>After noticing the mouse, wait this long before starting to avoid it</translation>
+      <translation>after noticing the cursor, wait this long before starting to avoid it</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="926" />
-      <location filename="../oracle/ui/settings.py" line="1290" />
+      <location filename="../oracle/ui/settings.py" line="927" />
+      <location filename="../oracle/ui/settings.py" line="1291" />
       <location filename="../oracle/ui/preset_dialogs.py" line="49" />
       <location filename="../oracle/ui/preset_dialogs.py" line="114" />
       <location filename="../oracle/ui/preset_dialogs.py" line="151" />
       <location filename="../oracle/ui/preset_dialogs.py" line="203" />
       <location filename="../oracle/ui/preset_workflow.py" line="224" />
       <source>取消</source>
-      <translation>Cancel</translation>
+      <translation>cancel</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="96" />
       <source>古人工程师模拟器</source>
-      <translation>Ancient Engineer Simulator</translation>
+      <translation>ancient engineer simulator</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="17" />
       <location filename="../oracle/ui/toolbar.py" line="38" />
       <source>古人调试模拟器</source>
-      <translation>Ancient Debug Simulator</translation>
+      <translation>ancient debug simulator</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="174" />
       <source>另存为新文件</source>
-      <translation>Save as a new file</translation>
+      <translation>save as new file</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="140" />
       <source>只能更新配置库内的文件</source>
-      <translation>Only files inside the configuration library can be updated</translation>
+      <translation>only files inside the config library can be updated</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="43" />
       <source>召近阅读距离</source>
-      <translation>Recalled pearl distance</translation>
+      <translation>recalled pearl distance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="64" />
       <source>可以摸摸小迭</source>
-      <translation>Allow petting reactions</translation>
+      <translation>allow petting reactions</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="511" />
+      <location filename="../oracle/ui/settings.py" line="512" />
       <source>可能会节省一些计算开销</source>
-      <translation>May reduce CPU usage.</translation>
+      <translation>may reduce cpu usage</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1438" />
+      <location filename="../oracle/ui/settings.py" line="1439" />
       <source>右侧</source>
-      <translation>Right</translation>
+      <translation>right</translation>
     </message>
     <message>
       <location filename="../oracle/ui/clothing_editor.py" line="16" />
       <source>右袖子</source>
-      <translation>Right sleeve</translation>
+      <translation>right sleeve</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_controls.py" line="23" />
       <source>右键参数可恢复默认值</source>
-      <translation>Right-click a parameter to reset it</translation>
+      <translation>rightclick a param can reset it</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="106" />
       <location filename="../oracle/ui/preset_dialogs.py" line="186" />
       <source>名称</source>
-      <translation>Name</translation>
+      <translation>name</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="21" />
       <source>向右看</source>
-      <translation>Look right</translation>
+      <translation>look right</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="21" />
       <source>向左看</source>
-      <translation>Look left</translation>
+      <translation>look left</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/mouse_settings.py" line="43" />
+      <location filename="../oracle/ui/mouse_settings.py" line="39" />
       <source>向远离鼠标方向移动躲避时，路线会此范围内随机偏转</source>
-      <translation>When moving away from the mouse, the direction varies randomly within this angular range</translation>
+      <translation>when moving away from the cursor, the direction varies randomly within this angular range</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/settings.py" line="1455" />
+      <source>启动时在边上的位置</source>
+      <translation>position along starting edge</translation>
     </message>
     <message>
       <location filename="../oracle/ui/settings.py" line="1454" />
-      <source>启动时在边上的位置</source>
-      <translation>Position along starting edge</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="1453" />
       <source>启动时所在边缘</source>
-      <translation>Starting edge</translation>
+      <translation>starting edge</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="68" />
-      <source>启动时的位置必须包含在允许活动的边缘中。</source>
-      <translation>The starting edge must be among the allowed edges.</translation>
+      <source>启动时的位置必须包含在允许活动的边缘中</source>
+      <translation>the starting edge must be among the allowed edges</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_expression_settings.py" line="27" />
       <location filename="../oracle/ui/drag_expression_settings.py" line="37" />
       <source>启用</source>
-      <translation>Enabled</translation>
+      <translation>enabled</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="11" />
       <source>启用拖动动作</source>
-      <translation>Enable drag actions</translation>
+      <translation>enable drag actions</translation>
     </message>
     <message>
       <location filename="../oracle/ui/cape_settings.py" line="24" />
       <source>启用斗篷</source>
-      <translation>Enable cape</translation>
+      <translation>enable cape</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="20" />
-      <source>启用柔性部件 1</source>
-      <translation>Enable soft part 1</translation>
+      <source>启用柔性部件1</source>
+      <translation>enable soft component1</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="20" />
-      <source>启用柔性部件 2</source>
-      <translation>Enable soft part 2</translation>
+      <source>启用柔性部件2</source>
+      <translation>enable soft component2</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="692" />
+      <location filename="../oracle/ui/behavior_settings.py" line="75" />
+      <source>启用身体晃动</source>
+      <translation>enable body swaying</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/settings.py" line="693" />
       <source>启用高领</source>
-      <translation>Enable high collar</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="502" />
-      <source>启用鼠标拖动</source>
-      <translation>Enable mouse dragging</translation>
+      <translation>enable high collar</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="72" />
       <source>回摆衰减</source>
-      <translation>Swing damping</translation>
+      <translation>swing damping</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="15" />
       <source>回正延迟</source>
-      <translation>Upright recovery delay</translation>
+      <translation>upright recovery delay</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_controls.py" line="31" />
       <source>回退到导入前的上一外观</source>
-      <translation>Restore previous appearance</translation>
+      <translation>restore previous appearance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_controls.py" line="32" />
-      <source>回退到指定的历史外观…</source>
-      <translation>Restore a selected past appearance…</translation>
+      <source>回退到指定的历史外观...</source>
+      <translation>restore a selected past appearance...</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="64" />
       <source>固定点</source>
-      <translation>Anchor</translation>
+      <translation>anchor</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="737" />
+      <location filename="../oracle/ui/settings.py" line="738" />
       <source>固定珍珠数量</source>
-      <translation>Fixed pearls</translation>
+      <translation>fixed pearls</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="19" />
-      <source>固定珠</source>
-      <translation>Fixed pearl</translation>
+      <source>固定珍珠</source>
+      <translation>fixed pearl</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="62" />
       <source>图层</source>
-      <translation>Layer</translation>
+      <translation>layer</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="23" />
       <source>圆端直线</source>
-      <translation>Round-ended line</translation>
+      <translation>round-ended line</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="664" />
-      <source>圆角半径；0 为直角，实际半径受袖宽与袖长限制</source>
-      <translation>Corner radius; 0 gives square corners. The effective radius is limited by sleeve width and length</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="602" />
+      <location filename="../oracle/ui/settings.py" line="603" />
       <location filename="../oracle/ui/face_preview.py" line="55" />
       <source>在预览视图中调整面部！</source>
-      <translation>Adjust Face in Preview Window</translation>
+      <translation>adjust Face in Preview Window</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1604" />
+      <location filename="../oracle/ui/settings.py" line="1605" />
       <location filename="../oracle/ui/desktop.py" line="638" />
       <location filename="../oracle/ui/preset_workflow.py" line="106" />
       <location filename="../oracle/config.py" line="364" />
-      <source>场景空间不足，请扩大活动带、缩小机械臂或降低显示倍率</source>
-      <translation>Not enough space: widen the edge band, reduce the arm scale, or lower the display scale</translation>
+      <source>场景空间不足，请扩大活动带/缩小机械臂/降低缩放</source>
+      <translation>not enough space, please: widen movement area/reduce arm scale/lower display scale</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="580" />
-      <location filename="../oracle/ui/settings.py" line="640" />
+      <location filename="../oracle/ui/settings.py" line="581" />
+      <location filename="../oracle/ui/settings.py" line="641" />
       <source>基础体型</source>
-      <translation>Body shape and dimensions</translation>
+      <translation>body shape and dimensions</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="891" />
+      <location filename="../oracle/ui/settings.py" line="892" />
       <source>填入推荐设置</source>
-      <translation>Fill recommended settings</translation>
+      <translation>fill recommended settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="134" />
       <source>处理角色导入冲突</source>
-      <translation>Resolve character import conflict</translation>
+      <translation>resolve character import conflict</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="736" />
+      <location filename="../oracle/ui/settings.py" line="737" />
       <source>外圈数量</source>
-      <translation>Outer pearls</translation>
+      <translation>outer pearls</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="61" />
       <source>外形</source>
-      <translation>Shape</translation>
+      <translation>shape</translation>
     </message>
     <message>
       <location filename="../oracle/graphics/face_assets.py" line="28" />
-      <source>外观 PNG 文件不能超过 1 MB</source>
-      <translation>Appearance PNG files must not exceed 1 MB</translation>
+      <source>外观png文件不能超过1MB</source>
+      <translation>appearance png files must not exceed 1 MB</translation>
     </message>
     <message>
       <location filename="../oracle/graphics/face_assets.py" line="34" />
-      <source>外观 PNG 的宽和高必须为 1～{limit} 像素</source>
-      <translation>Appearance PNG width and height must be between 1 and {limit} pixels</translation>
+      <source>外观png的宽和高必须为1～{limit}像素</source>
+      <translation>appearance png width and height must be between 1 and {limit} pixels</translation>
     </message>
     <message>
       <location filename="../presets/personal.py" line="149" />
       <source>外观历史中包含非外观字段</source>
-      <translation>Appearance history contains non-appearance fields</translation>
+      <translation>appearance history contains non-appearance fields</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="14" />
       <source>外观名称</source>
-      <translation>Appearance name</translation>
+      <translation>appearance name</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="78" />
+      <location filename="../oracle/ui/settings.py" line="79" />
       <source>外观细节</source>
-      <translation>Appearance details</translation>
+      <translation>appearance details</translation>
     </message>
     <message>
       <location filename="../presets/personal.py" line="46" />
       <source>外观贴图不存在，无法保存当前调整</source>
-      <translation>An appearance image is missing; personal changes could not be saved</translation>
+      <translation>an appearance image is missing; personal changes could not be saved</translation>
     </message>
     <message>
       <location filename="../oracle/graphics/face_assets.py" line="36" />
-      <source>外观贴图仅支持静态 PNG</source>
-      <translation>Appearance images must be static PNG files</translation>
+      <source>外观贴图仅支持静态png</source>
+      <translation>appearance images must be static png files</translation>
     </message>
     <message>
       <location filename="../oracle/face_config.py" line="30" />
-      <source>外观贴图偏移必须在 -{limit}～{limit} 逻辑像素之间</source>
-      <translation>Appearance texture offsets must be between -{limit} and {limit} logical pixels</translation>
+      <source>外观贴图偏移必须在-{limit}～{limit}逻辑像素之间</source>
+      <translation>appearance texture offsets must be between -{limit} and {limit} logical pixels</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="8" />
       <source>外观配置</source>
-      <translation>Appearance configuration</translation>
+      <translation>appearance config</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="13" />
       <location filename="../oracle/ui/preset_dialogs.py" line="68" />
       <source>外观配置 (*.json)</source>
-      <translation>Appearance configuration (*.json)</translation>
+      <translation>appearance config (*.json)</translation>
     </message>
     <message>
       <location filename="../presets/appearance.py" line="40" />
-      <source>外观配置必须包含 oracle 对象</source>
-      <translation>Appearance configuration must contain an oracle object</translation>
+      <source>外观配置必须包含oracle对象</source>
+      <translation>appearance config must contain an oracle object</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="314" />
       <source>外观配色必须为颜色配置</source>
-      <translation>Appearance colors must be a color configuration</translation>
+      <translation>appearance colors must be a color config</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/mouse_settings.py" line="45" />
-      <source>大于1更偏好小倾角，小于1 更偏好大倾角</source>
-      <translation>Values above 1 favor smaller lean angles; values below 1 favor larger angles</translation>
+      <location filename="../oracle/ui/mouse_settings.py" line="41" />
+      <source>该值越大人偶偏好的躲避倾角越小</source>
+      <translation>values above 1 favor smaller lean angles</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="25" />
       <source>头部</source>
-      <translation>Head</translation>
+      <translation>head</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="22" />
       <source>头部上方</source>
-      <translation>Above head</translation>
+      <translation>above head</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="22" />
       <source>头部下方</source>
-      <translation>Behind head</translation>
+      <translation>behind head</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="644" />
+      <location filename="../oracle/ui/settings.py" line="645" />
       <source>头部长度</source>
-      <translation>Head length</translation>
+      <translation>head length</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="20" />
       <source>头顶</source>
-      <translation>Head crown</translation>
+      <translation>head crown</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/outfit_settings.py" line="87" />
-      <source>头顶随头部运动，身体领口随胸肩运动，衣袍领口随衣袍摆动；切换锚点保留 X/Y 位移</source>
-      <translation>Head crown follows the head; body collar follows the chest and shoulders; gown collar follows the gown. Changing the anchor keeps X/Y offsets.</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="174" />
+      <location filename="../oracle/ui/settings.py" line="175" />
       <source>女仆套装</source>
-      <translation>Maid outfit</translation>
+      <translation>maid outfit</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="86" />
       <source>实际大小</source>
-      <translation>Actual size</translation>
+      <translation>actual size</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="44" />
@@ -1375,1534 +1361,1525 @@ Original names, characters and assets belong to their respective owners. Please 
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="48" />
       <source>导入</source>
-      <translation>Import</translation>
+      <translation>import</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_editor.py" line="31" />
       <location filename="../oracle/ui/soft_part_editor.py" line="104" />
-      <source>导入 PNG</source>
-      <translation>Import PNG</translation>
+      <source>导入png</source>
+      <translation>import png</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="144" />
       <source>导入为新角色</source>
-      <translation>Import as a new character</translation>
+      <translation>import as a new character</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="13" />
       <source>导入外观</source>
-      <translation>Import appearance</translation>
+      <translation>import appearance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="28" />
       <source>导入外观到当前角色设置</source>
-      <translation>Import appearance into current character</translation>
+      <translation>import appearance into current character</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="8" />
-      <source>导入外观到当前角色设置…</source>
-      <translation>Import appearance into current character…</translation>
+      <source>导入外观到当前角色设置...</source>
+      <translation>import appearance into current character...</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="13" />
       <source>导入外观失败：{error}</source>
-      <translation>Could not import appearance: {error}</translation>
+      <translation>could not import appearance: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_editor.py" line="153" />
       <location filename="../oracle/ui/ear_editor.py" line="103" />
       <location filename="../oracle/ui/soft_part_editor.py" line="201" />
       <source>导入失败：{error}</source>
-      <translation>Import failed: {error}</translation>
+      <translation>import failed: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="26" />
       <source>导入角色设置</source>
-      <translation>Import character settings</translation>
+      <translation>import character settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="20" />
-      <source>导入角色设置…</source>
-      <translation>Import character settings…</translation>
+      <source>导入角色设置...</source>
+      <translation>import character settings...</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="27" />
       <source>导入角色设置失败：{error}</source>
-      <translation>Could not import the character settings: {error}</translation>
+      <translation>could not import the character settings: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="20" />
       <location filename="../oracle/ui/profile_presets.py" line="97" />
       <source>导出分享此角色</source>
-      <translation>Export character for sharing</translation>
+      <translation>export character for sharing</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="14" />
       <source>导出外观</source>
-      <translation>Export appearance</translation>
+      <translation>export appearance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="15" />
       <source>导出外观失败：{error}</source>
-      <translation>Could not export appearance: {error}</translation>
+      <translation>could not export appearance: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="8" />
-      <source>导出当前角色的外观…</source>
-      <translation>Export current character appearance…</translation>
+      <source>导出当前角色的外观...</source>
+      <translation>export current character appearance...</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="27" />
       <source>导出角色设置</source>
-      <translation>Export character settings</translation>
+      <translation>export character settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="28" />
       <source>导出角色设置失败：{error}</source>
-      <translation>Could not export the character settings: {error}</translation>
+      <translation>could not export the character settings: {error}</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/settings.py" line="1287" />
+      <source>将「{page}」页的设置恢复为默认值？</source>
+      <translation>reset settings on the [{page}] tab to defaults?</translation>
     </message>
     <message>
       <location filename="../oracle/ui/settings.py" line="1286" />
-      <source>将「{page}」页的设置恢复为程序默认值？</source>
-      <translation>Reset settings on the "{page}" tab to application defaults?</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="1285" />
-      <source>将全部设置及游戏目录恢复为程序默认值？</source>
-      <translation>Reset all settings and the game directory to application defaults?</translation>
+      <source>将全部设置恢复为默认值？</source>
+      <translation>reset all settings to defaults?</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="71" />
-      <source>将鼠标悬浮在人偶上可以摸摸噢，不会打断人偶当前已经开始的动作</source>
-      <translation>Pet the puppet by hovering the cursor over it; actions already in progress will not be interrupted</translation>
+      <source>将鼠标悬浮在人偶上可以摸摸噢</source>
+      <translation>pet the puppet by hovering the cursor over it</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_editor.py" line="134" />
       <location filename="../oracle/ui/soft_part_editor.py" line="183" />
-      <source>尚未选择 PNG</source>
-      <translation>No PNG selected</translation>
+      <source>尚未选择png</source>
+      <translation>no png selected</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="82" />
       <source>层级</source>
-      <translation>Layer</translation>
+      <translation>layer</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/outfit_settings.py" line="89" />
-      <source>层级按锚点所属部位提供；围裙在身体部位仍裁剪到衣物范围，移到头顶时解除衣物裁剪</source>
-      <translation>Available layers follow the anchor region. The apron stays clipped to clothing on body anchors; the head anchor removes this clip.</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="77" />
+      <location filename="../oracle/ui/settings.py" line="78" />
       <source>屏幕</source>
-      <translation>Screen</translation>
+      <translation>screen</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="782" />
+      <location filename="../oracle/ui/settings.py" line="783" />
       <source>屏幕边缘活动带宽度</source>
-      <translation>Edge activity band width</translation>
+      <translation>movement area width</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="760" />
       <source>工作区暂不可用</source>
-      <translation>The work area is temporarily unavailable.</translation>
+      <translation>workspace temporarily unavailable</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1438" />
+      <location filename="../oracle/ui/settings.py" line="1439" />
       <source>左侧</source>
-      <translation>Left</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="660" />
-      <source>左右袖根参考点之间的距离；调大时上肩向外展开、肩线更平，胸肩和袖口尺寸保持不变</source>
-      <translation>Distance between the two sleeve roots; increasing it broadens and flattens the upper shoulders without resizing the chest or cuffs</translation>
+      <translation>left</translation>
     </message>
     <message>
       <location filename="../oracle/ui/clothing_editor.py" line="16" />
       <source>左袖子</source>
-      <translation>Left sleeve</translation>
+      <translation>left sleeve</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="479" />
       <source>已临时缩小至 {scale:.2f}×，保存的倍率不变</source>
-      <translation>Temporarily reduced to {scale:.2f}x; your saved scale is unchanged</translation>
+      <translation>temporarily reduced to {scale:.2f}x; your saved scale is unchanged</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1681" />
+      <location filename="../oracle/ui/settings.py" line="1682" />
       <source>已保存并应用</source>
-      <translation>Saved and applied</translation>
+      <translation>saved and applied</translation>
     </message>
     <message>
       <location filename="../settings_store.py" line="234" />
-      <source>已保留原有设置，但无法保存新增设置：{error}
-本次仍可使用；请检查设置文件的写入权限后重试。</source>
-      <translation>Your settings were kept, but new defaults could not be saved: {error}
-You can continue for now. Check write permissions for the settings file and try again.</translation>
+      <source>无法保存新增设置：{error}
+请检查设置文件的写入权限后重试</source>
+      <translation>your settings were kept, but new defaults could not be saved: {error}
+You can continue for now. Check write permissions for the settings file and try again</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="25" />
       <source>已加载当前选中的角色设置！</source>
-      <translation>Character settings and appearance loaded</translation>
+      <translation>character settings and appearance loaded</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="782" />
       <source>已召近矩阵珍珠进行观察</source>
-      <translation>A matrix pearl has been called over for inspection.</translation>
+      <translation>a matrix pearl has been called over for inspection</translation>
     </message>
     <message>
       <location filename="../presets/appearance.py" line="105" />
       <source>已启用的部件缺少贴图：{path}</source>
-      <translation>An enabled part is missing its image: {path}</translation>
+      <translation>an enabled part is missing its image: {path}</translation>
     </message>
     <message>
       <location filename="../overseer/events.py" line="233" />
       <source>已在墙内换位，等待安全后探出</source>
-      <translation>Relocated inside the wall; waiting until it is safe to emerge.</translation>
+      <translation>relocated inside the wall; waiting until it is safe to emerge</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1179" />
-      <source>已填入推荐设置，点击保存后生效</source>
-      <translation>Recommended settings filled in; save to apply</translation>
+      <location filename="../oracle/ui/settings.py" line="1180" />
+      <source>已填入推荐设置</source>
+      <translation>recommended settings filled</translation>
     </message>
     <message>
       <location filename="../presets/sharing.py" line="229" />
       <source>已存在同 ID 的不同角色设置，请选择导入处理方式</source>
-      <translation>Different settings already exist for this character ID. Choose how to import them</translation>
+      <translation>different settings already exist for this character ID. Choose how to import them</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="138" />
       <source>已存在角色「{name}」，导入包与本地的当前配置或默认配置不同</source>
-      <translation>Character "{name}" already exists. The imported current settings or defaults differ from the local copy.</translation>
+      <translation>character "{name}" already exists. The imported current settings or defaults differ from the local copy</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="113" />
       <source>已导出分享包：{path}</source>
-      <translation>Share package exported to: {path}</translation>
+      <translation>share package exported to: {path}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_panel.py" line="233" />
       <source>已导出至：{path}</source>
-      <translation>Exported to: {path}</translation>
+      <translation>exported to: {path}</translation>
     </message>
     <message>
       <location filename="../overseer/events.py" line="193" />
       <source>已开始事件</source>
-      <translation>The Overseer visit has started.</translation>
+      <translation>the Overseer visit has started</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="780" />
       <source>已开始反重力漫游</source>
-      <translation>Zero-gravity drift started.</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="1335" />
-      <source>已恢复[全部]默认设置，点击保存后生效</source>
-      <translation>All settings have been reset to defaults. Save to apply.</translation>
+      <translation>Zero-gravity drift started</translation>
     </message>
     <message>
       <location filename="../oracle/ui/settings.py" line="1336" />
+      <source>已恢复[全部]默认设置，点击保存后生效</source>
+      <translation>all settings have been reset to defaults. Save to apply</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/settings.py" line="1337" />
       <source>已恢复[本页]默认设置，点击保存后生效</source>
-      <translation>This tab has been reset to defaults. Save to apply.</translation>
+      <translation>this tab has been reset to defaults. Save to apply</translation>
     </message>
     <message>
       <location filename="../oracle/ui/game_detection.py" line="92" />
-      <source>已找到雨世界安装目录，确认后点击“保存并启动”</source>
-      <translation>Rain World found. Confirm the folder, then click Save and start</translation>
+      <source>已找到雨世界安装目录，确认后点击[保存并启动]</source>
+      <translation>rain World found. Confirm the folder, then click Save and start</translation>
     </message>
     <message>
       <location filename="../overseer/events.py" line="178" />
       <source>已有事件，请先完成退场</source>
-      <translation>An Overseer visit is in progress; wait for it to finish.</translation>
+      <translation>an Overseer visit is in progress; wait for it to finish</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="794" />
       <source>已触发 {count} 条电弧</source>
-      <translation>Electric arcs triggered: {count}.</translation>
+      <translation>electric arcs triggered: {count}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="785" />
       <source>已触发光环扩张</source>
-      <translation>Halo expansion triggered.</translation>
+      <translation>halo expansion triggered</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="788" />
       <source>已触发外圈闪烁</source>
-      <translation>Outer ring flash triggered.</translation>
+      <translation>outer ring flash triggered</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="791" />
       <source>已触发实心化</source>
-      <translation>Halo fill triggered.</translation>
+      <translation>halo fill triggered</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="773" />
       <source>已触发监视者</source>
-      <translation>Overseer visit triggered.</translation>
+      <translation>overseer visit triggered</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_panel.py" line="147" />
       <source>已跳过无效配置文件：{path}
 {error}</source>
-      <translation>Skipped invalid configuration file: {path}
+      <translation>skipped invalid config file: {path}
 {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="12" />
       <source>已载入外观</source>
-      <translation>Appearance loaded</translation>
+      <translation>appearance loaded</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="77" />
-      <location filename="../oracle/ui/settings.py" line="174" />
+      <location filename="../oracle/ui/settings.py" line="78" />
+      <location filename="../oracle/ui/settings.py" line="175" />
       <source>常规</source>
-      <translation>General</translation>
+      <translation>general</translation>
     </message>
     <message>
       <location filename="../oracle/eye_config.py" line="9" />
       <source>常规眼睛</source>
-      <translation>Normal</translation>
+      <translation>normal</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="799" />
-      <location filename="../oracle/ui/settings.py" line="1209" />
+      <location filename="../oracle/ui/settings.py" line="800" />
+      <location filename="../oracle/ui/settings.py" line="1210" />
       <source>常驻</source>
-      <translation>Resident</translation>
+      <translation>resident</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="14" />
       <source>底座移速</source>
-      <translation>Arm base speed</translation>
+      <translation>arm base speed</translation>
     </message>
     <message>
       <location filename="../oracle/ui/cape_settings.py" line="47" />
       <source>底边彩边宽度</source>
-      <translation>Hem trim width</translation>
+      <translation>hem trim width</translation>
     </message>
     <message>
       <location filename="../oracle/ui/cape_settings.py" line="45" />
       <source>底边彩边颜色</source>
-      <translation>Hem trim color</translation>
+      <translation>hem trim color</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1438" />
+      <location filename="../oracle/ui/settings.py" line="1439" />
       <source>底部</source>
-      <translation>Bottom</translation>
+      <translation>bottom</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="515" />
+      <location filename="../oracle/ui/settings.py" line="516" />
       <source>开启人偶语音</source>
-      <translation>Enable Iterator's voice</translation>
+      <translation>enable Iterator's voice</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="522" />
+      <location filename="../oracle/ui/settings.py" line="523" />
       <source>开启外发光</source>
-      <translation>Enable outer glow</translation>
+      <translation>enable outer glow</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="268" />
       <location filename="../oracle/ui/desktop.py" line="306" />
-      <source>开启鼠标拖动</source>
-      <translation>Enable mouse dragging</translation>
+    <location filename="../oracle/ui/settings.py" line="503" />
+      <source>启用鼠标拖动</source>
+      <translation>enable mouse dragging</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1402" />
+      <location filename="../oracle/ui/settings.py" line="1403" />
       <location filename="../oracle/ui/cape_settings.py" line="30" />
       <source>弧形</source>
-      <translation>Curved</translation>
+      <translation>curved</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1416" />
+      <location filename="../oracle/ui/settings.py" line="1417" />
       <location filename="../oracle/ui/cape_settings.py" line="34" />
       <source>弧形圆润度</source>
-      <translation>Curve roundness</translation>
+      <translation>curve roundness</translation>
     </message>
     <message>
       <location filename="../oracle/ui/space.py" line="26" />
-      <source>当前 {scale:g}× 对应约 {width:.0f} × {height:.0f} 逻辑像素</source>
-      <translation>At {scale:g}x, the scene is approximately {width:.0f} x {height:.0f} logical pixels</translation>
+      <source>当前{scale:g}×</source>
+      <translation>at {scale:g}x</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="20" />
       <source>当前使用角色</source>
-      <translation>Current character settings</translation>
+      <translation>current chara settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="10" />
       <source>当前外观（不关联文件）</source>
-      <translation>Current appearance (not linked to a file)</translation>
+      <translation>current appearance (not linked to file)</translation>
     </message>
     <message>
       <location filename="../oracle/ui/space.py" line="30" />
-      <source>当前组合可用</source>
-      <translation>Your current combination fits</translation>
+      <source>当前机械臂/活动带缩放组合可用</source>
+      <translation>arm scale+movement area width ok</translation>
     </message>
     <message>
       <location filename="../oracle/ui/space.py" line="30" />
-      <source>当前组合空间不足，无法按所选倍率应用</source>
-      <translation>Your current combination does not fit at the selected scale</translation>
+      <source>当前机械臂/活动带缩放组合空间不足，无法按所选倍率应用</source>
+      <translation>not enough space for this arm scale+movement area width</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="315" />
       <location filename="../oracle/ui/desktop.py" line="460" />
       <location filename="../oracle/ui/desktop.py" line="695" />
-      <source>当前缩放 {scale:g}×</source>
-      <translation>Current scale: {scale:g}×</translation>
+      <source>当前{scale:g}×</source>
+      <translation>current scale:{scale:g}×</translation>
     </message>
     <message>
       <location filename="../presets/workspace.py" line="64" />
       <location filename="../presets/workspace.py" line="138" />
       <location filename="../presets/sharing.py" line="28" />
-      <source>当前角色与 original 的 ID 不一致</source>
-      <translation>The current character ID does not match the original defaults</translation>
+      <source>当前角色与original的ID不一致</source>
+      <translation>current chara ID does not match the original defaults</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="23" />
-      <source>当前角色设置（不关联文件）</source>
-      <translation>Current character settings (not linked to a file)</translation>
+      <source>（不关联文件）</source>
+      <translation>(unlinked to file)</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_workflow.py" line="79" />
       <location filename="../oracle/ui/preset_workflow.py" line="167" />
       <location filename="../oracle/ui/preset_workflow.py" line="201" />
-      <source>当前调整保存失败，已保留当前选择</source>
-      <translation>Could not save personal changes. Your current selection has been kept.</translation>
+      <source>当前调整保存失败，已暂存</source>
+      <translation>could not save changes</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_workflow.py" line="94" />
       <location filename="../oracle/ui/preset_workflow.py" line="197" />
       <source>当前调整尚未保存</source>
-      <translation>Personal changes not saved</translation>
+      <translation>changes not saved</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_workflow.py" line="147" />
       <location filename="../oracle/ui/preset_workflow.py" line="197" />
       <source>当前调整已保存</source>
-      <translation>Personal changes saved</translation>
+      <translation>changes saved</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="32" />
       <source>形状</source>
-      <translation>Shape</translation>
+      <translation>shape</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="47" />
       <source>彩珍珠主色</source>
-      <translation>Primary pearl color</translation>
+      <translation>primary pearl color</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="47" />
       <source>彩珍珠辅色</source>
-      <translation>Secondary pearl color</translation>
+      <translation>secondary pearl color</translation>
     </message>
     <message>
       <location filename="../oracle/ui/cape_settings.py" line="47" />
       <source>彩边与底边距离</source>
-      <translation>Hem trim inset</translation>
+      <translation>hem trim inset</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/mouse_settings.py" line="35" />
+      <location filename="../oracle/ui/mouse_settings.py" line="33" />
       <source>影响检测鼠标位置并侧倾躲避的跟随灵敏度，值越大越迟缓</source>
-      <translation>Controls how responsively the puppet tracks the mouse position and leans away; higher values respond more slowly</translation>
+      <translation>controls how responsively the puppet tracks the cursor position and leans away, respond more slowly at higher values</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="46" />
       <source>念珠</source>
-      <translation>Necklace beads</translation>
+      <translation>necklace beads</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_controls.py" line="34" />
-      <source>恢复当前角色设置原本提供的外观，保留行为参数</source>
-      <translation>Restore the appearance originally provided by this character, keeping behavior settings.</translation>
+      <source>恢复当前角色设置原本提供的外观</source>
+      <translation>reset to the appearance originally provided by this character</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="920" />
-      <source>恢复所有分类及游戏目录的默认设置，点击保存后生效。</source>
-      <translation>Restore defaults for every tab and the game directory. Save to apply.</translation>
+      <location filename="../oracle/ui/settings.py" line="921" />
+      <source>恢复所有分类及游戏目录的默认设置，点击保存后生效</source>
+      <translation>reset every tab and the game dir to defaults. save to apply</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1262" />
-      <source>恢复本页程序默认值</source>
-      <translation>Restore app defaults for this tab</translation>
+      <location filename="../oracle/ui/settings.py" line="1263" />
+      <source>恢复本页默认值</source>
+      <translation>reset this tab to defaults</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="854" />
+      <location filename="../oracle/ui/settings.py" line="855" />
       <source>恢复此角色默认值</source>
-      <translation>Restore character defaults</translation>
+      <translation>reset to character defaults</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_controls.py" line="64" />
       <source>恢复此项默认值</source>
-      <translation>Restore this parameter's default</translation>
+      <translation>reset this param to default</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="918" />
-      <source>恢复程序默认设置</source>
-      <translation>Restore app defaults</translation>
+      <location filename="../oracle/ui/settings.py" line="919" />
+      <source>全部恢复默认值</source>
+      <translation>reset all to defaults</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_proportions.py" line="91" />
       <source>恢复这组默认值</source>
-      <translation>Reset this group to defaults</translation>
+      <translation>reset this group to defaults</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1289" />
+      <location filename="../oracle/ui/settings.py" line="1290" />
       <source>恢复默认值</source>
-      <translation>Reset to defaults</translation>
+      <translation>reset to defaults</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_controls.py" line="33" />
       <source>恢复默认外观</source>
-      <translation>Restore default appearance</translation>
+      <translation>reset to default appearance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="14" />
       <source>我的外观</source>
-      <translation>My appearance</translation>
+      <translation>my appearance</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="780" />
+      <location filename="../oracle/ui/settings.py" line="781" />
       <source>所在屏幕</source>
-      <translation>Screen</translation>
+      <translation>screen</translation>
     </message>
     <message>
       <location filename="../oracle/ui/clothing_editor.py" line="29" />
       <source>所属部位</source>
-      <translation>Target part</translation>
+      <translation>parent part</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/mouse_settings.py" line="36" />
+      <location filename="../oracle/ui/mouse_settings.py" line="34" />
       <source>所有类型躲避行为的抽取间隔</source>
-      <translation>Interval between attempts for all types of avoidance behavior</translation>
+      <translation>attempt interval for all types of avoidance behavior</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="66" />
-      <source>所选边缘必须连续：不能只选顶部和底部，或只选左侧和右侧。</source>
-      <translation>Selected edges must be connected. You cannot select only top and bottom, or only left and right.</translation>
+      <source>所选边缘必须连续：不能只选顶部和底部，或只选左侧和右侧</source>
+      <translation>selected edges must be connected (cannot select only top+bottom/only left+right</translation>
     </message>
     <message>
       <location filename="../oracle/ui/resource_settings.py" line="80" />
       <source>所需资源不可用</source>
-      <translation>Required resources are unavailable</translation>
+      <translation>required resources unavailable</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="69" />
-      <source>手动触发一次；自动出现关闭或冷却时也可使用，仍遵守安全选点</source>
-      <translation>Trigger one visit, even when automatic visits are off or cooling down. Safe placement still applies.</translation>
+      <source>手动触发一次</source>
+      <translation>trigger once</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="549" />
+      <location filename="../oracle/ui/settings.py" line="550" />
       <location filename="../oracle/ui/profile_presets.py" line="120" />
       <location filename="../presets/startup.py" line="95" />
       <source>手势之铃</source>
-      <translation>Bell</translation>
+      <translation>bell</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="60" />
       <source>扑腾时双手同步摆动的倾向</source>
-      <translation>Tendency for both hands to move in sync while fluttering</translation>
+      <translation>tendency for both hands to move in sync while fluttering</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="285" />
       <location filename="../oracle/ui/desktop.py" line="307" />
       <source>打开工具栏</source>
-      <translation>Open action toolbar</translation>
+      <translation>open action toolbar</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_panel.py" line="48" />
       <source>打开文件夹</source>
-      <translation>Open folder</translation>
+      <translation>open folder</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="284" />
       <location filename="../oracle/ui/desktop.py" line="306" />
       <location filename="../oracle/ui/character_menu.py" line="69" />
       <source>打开设置菜单</source>
-      <translation>Open settings</translation>
+      <translation>open settings menu</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="62" />
       <source>扫描投影图片缺失或损坏</source>
-      <translation>Scan projection images are missing or damaged</translation>
+      <translation>scan projection images missing or damaged</translation>
     </message>
     <message>
       <location filename="../presets/workspace.py" line="97" />
       <source>找不到唯一对应的角色目录，请恢复原目录或检查重复角色</source>
-      <translation>Cannot identify a unique character folder. Restore the original folder or check for duplicate characters</translation>
+      <translation>cannot identify a unique chara folder. Please restore the original folder, or check for duplicate characters</translation>
     </message>
     <message>
       <location filename="../shared/atlas.py" line="20" />
-      <source>找不到游戏图集容器：{value0}；请检查 config.toml 的 game_dir</source>
-      <translation>Game atlas container not found: {value0}. Check game_dir in config.toml.</translation>
+      <source>找不到游戏图集容器：{value0}；请检查config.toml的game_dir</source>
+      <translation>game atlas container not found: {value0}. Check game_dir in config.toml</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="78" />
+      <location filename="../oracle/ui/settings.py" line="79" />
       <location filename="../oracle/config.py" line="48" />
       <source>投影</source>
-      <translation>Projection</translation>
+      <translation>projection</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="749" />
+      <location filename="../oracle/ui/settings.py" line="750" />
       <source>投影不透明度</source>
-      <translation>Projection opacity</translation>
+      <translation>projection opacity</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="46" />
       <source>投影保持时间</source>
-      <translation>Projection duration</translation>
+      <translation>projection duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="47" />
       <source>投影后抬手延迟</source>
-      <translation>Pointing delay after projection</translation>
+      <translation>pointing delay after projection</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="44" />
       <source>投影抽取间隔</source>
-      <translation>Projection attempt interval</translation>
+      <translation>projection attempt interval</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="759" />
-      <location filename="../oracle/ui/settings.py" line="756" />
+      <location filename="../oracle/ui/settings.py" line="760" />
+      <location filename="../oracle/ui/settings.py" line="757" />
       <source>投影颜色</source>
-      <translation>Projection color</translation>
+      <translation>projection color</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="22" />
       <source>抬头</source>
-      <translation>Look up</translation>
+      <translation>look up</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="10" />
       <source>抽取矩阵珍珠</source>
-      <translation>Read a matrix pearl</translation>
+      <translation>read a matrix pearl</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_expression_settings.py" line="20" />
       <source>拖动出现表情概率</source>
-      <translation>Expression chance during dragging</translation>
+      <translation>expression chance during dragging</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_styles.py" line="16" />
       <source>拖动动作</source>
-      <translation>Drag actions</translation>
+      <translation>drag actions</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/behavior_settings.py" line="81" />
+      <location filename="../oracle/ui/behavior_settings.py" line="90" />
       <source>拖动反应</source>
-      <translation>Drag reactions</translation>
+      <translation>drag reactions</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="41" />
       <source>拖动投影冷却时间</source>
-      <translation>Drag projection cooldown</translation>
+      <translation>drag projection cooldown</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="389" />
-      <source>拖动投影冷却时间必须在 0～3600 秒之间</source>
-      <translation>Drag projection cooldown must be between 0 and 3600 seconds</translation>
+      <source>拖动投影冷却时间必须在0～3600秒之间</source>
+      <translation>drag projection cooldown must be between 0 and 3600 seconds</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="40" />
       <source>拖动投影触发概率</source>
-      <translation>Drag projection chance</translation>
+      <translation>drag projection chance</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="387" />
-      <source>拖动投影触发概率必须在 0～1 之间</source>
-      <translation>Drag projection chance must be between 0 and 1</translation>
+      <source>拖动投影触发概率必须在0～1之间</source>
+      <translation>drag projection chance must be between 0 and 1</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="18" />
       <location filename="../oracle/ui/drag_settings.py" line="29" />
       <source>拖动时睁眼概率</source>
-      <translation>Eye-opening probability</translation>
+      <translation>eye-opening probability</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="59" />
       <source>拖动结束后可用</source>
-      <translation>Available after dragging ends.</translation>
+      <translation>available after dragging ends</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/drag_expression_settings.py" line="19" />
+      <location filename="../oracle/ui/behavior_settings.py" line="108" />
       <source>拖动表情</source>
-      <translation>Drag expressions</translation>
+      <translation>drag expressions</translation>
     </message>
     <message>
       <location filename="../oracle/drag_expression_config.py" line="40" />
       <location filename="../oracle/drag_expression_config.py" line="55" />
       <source>拖动表情候选配置无效</source>
-      <translation>Invalid drag expression candidate settings</translation>
+      <translation>invalid drag expression candidate settings</translation>
     </message>
     <message>
       <location filename="../oracle/drag_expression_config.py" line="50" />
       <location filename="../oracle/config.py" line="297" />
       <source>拖动表情配置无效</source>
-      <translation>Invalid drag expression settings</translation>
+      <translation>invalid drag expression settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="21" />
       <location filename="../oracle/ui/drag_settings.py" line="33" />
       <source>拖动触发语音概率</source>
-      <translation>Voice probability while dragged</translation>
+      <translation>voice probability while dragged</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="503" />
+      <location filename="../oracle/ui/settings.py" line="504" />
       <source>拖动跟手程度</source>
-      <translation>Drag responsiveness</translation>
+      <translation>drag responsiveness</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="815" />
+      <location filename="../oracle/ui/settings.py" line="816" />
       <source>持续时间 - 最短</source>
-      <translation>Min. duration</translation>
+      <translation>min. duration</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="815" />
+      <location filename="../oracle/ui/settings.py" line="816" />
       <source>持续时间 - 最长</source>
-      <translation>Max. duration</translation>
+      <translation>max. duration</translation>
     </message>
     <message>
       <location filename="../shared/atlas.py" line="54" />
       <source>提取游戏图集失败：{value0}</source>
-      <translation>Could not extract the game atlas: {value0}</translation>
+      <translation>could not extract the game atlas: {value0}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="20" />
       <source>摆手幅度</source>
-      <translation>Gesture amplitude</translation>
+      <translation>gesture amplitude</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="18" />
       <source>摆手持续时间</source>
-      <translation>Gesture duration</translation>
+      <translation>gesture duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="17" />
       <location filename="../oracle/ui/drag_settings.py" line="15" />
       <source>摆手触发概率</source>
-      <translation>Gesture probability</translation>
+      <translation>gesture probability</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="19" />
       <source>摆手速度倍率</source>
-      <translation>Gesture speed multiplier</translation>
+      <translation>gesture speed multiplier</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="17" />
       <source>摆手间隔</source>
-      <translation>Gesture interval</translation>
+      <translation>gesture attempt interval</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="73" />
-      <source>摸摸人偶期间允许鼠标短暂离开范围，返回后可以继续</source>
-      <translation>While petting, the cursor may briefly leave the area and return to continue</translation>
+      <source>摸摸人偶期间允许鼠标短暂离开范围</source>
+      <translation>allow brief leave while petting</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="66" />
       <source>摸摸反应触发延迟</source>
-      <translation>Petting time to respond</translation>
+      <translation>petting respond delay</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="743" />
-      <source>播放光晕特效大小</source>
-      <translation>Playback bubble size</translation>
+      <location filename="../oracle/ui/settings.py" line="744" />
+      <source>音乐珍珠特效大小</source>
+      <translation>music pearl effect size</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="374" />
-      <source>播放光泡最大直径必须在 6～64 逻辑像素之间</source>
-      <translation>Playback bubble diameter must be between 6 and 64 logical pixels.</translation>
+      <source>音乐珍珠特效最大直径必须在6～64逻辑像素之间</source>
+      <translation>music pearl effect diameter must be between 6-64 logical pixels</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="376" />
-      <source>播放光泡颜色必须为 #RRGGBB 颜色</source>
-      <translation>Playback bubble color must be a #RRGGBB color.</translation>
+      <source>音乐珍珠特效颜色必须为#RRGGBB颜色</source>
+      <translation>music pearl effect color must be #RRGGBB color</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="25" />
-      <source>播放动画阅读时间</source>
-      <translation>Playback reading duration</translation>
+      <source>音乐珍珠播放时长</source>
+      <translation>pearl music duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="90" />
       <source>放大检查</source>
-      <translation>Magnified view</translation>
+      <translation>magnified view</translation>
     </message>
     <message>
       <location filename="../oracle/graphics/face_assets.py" line="31" />
-      <source>文件内容不是有效的 PNG 图片</source>
-      <translation>The file does not contain a valid PNG image</translation>
+      <source>文件内容不是有效的png图片</source>
+      <translation>this file does not contain a valid png image</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_panel.py" line="231" />
       <source>文件已导出，但当前调整尚未保存：{error}</source>
-      <translation>File exported, but personal changes could not be saved: {error}</translation>
+      <translation>file exported, but changes could not be saved: {error}</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="712" />
+      <location filename="../oracle/ui/settings.py" line="713" />
       <source>斗篷</source>
-      <translation>Cape</translation>
+      <translation>cape</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="25" />
       <source>斗篷上方且项链下方</source>
-      <translation>Above cape, below necklace</translation>
+      <translation>above cape, below necklace</translation>
     </message>
     <message>
       <location filename="../oracle/cape_config.py" line="39" />
-      <source>斗篷参数 {name} 必须为布尔值</source>
-      <translation>Cape parameter {name} must be a boolean</translation>
+      <source>斗篷参数{name}必须为布尔值</source>
+      <translation>cape parameter {name} must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/cape_config.py" line="50" />
-      <source>斗篷参数 {name} 必须在 {low}～{high} 之间</source>
-      <translation>Cape parameter {name} must be between {low} and {high}</translation>
+      <source>斗篷参数{name}必须在{low}～{high}之间</source>
+      <translation>cape parameter {name} must be between {low} and {high}</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="176" />
       <source>斗篷必须为斗篷配置</source>
-      <translation>Cape must use a cape configuration</translation>
+      <translation>cape must use a cape config</translation>
     </message>
     <message>
       <location filename="../oracle/ui/cape_settings.py" line="27" />
       <source>斗篷长度</source>
-      <translation>Cape length</translation>
+      <translation>cape length</translation>
     </message>
     <message>
       <location filename="../oracle/ui/cape_settings.py" line="32" />
       <source>斗篷领口形状</source>
-      <translation>Cape neckline</translation>
+      <translation>cape neckline</translation>
     </message>
     <message>
       <location filename="../oracle/ui/cape_settings.py" line="25" />
       <source>斗篷颜色</source>
-      <translation>Cape color</translation>
+      <translation>cape color</translation>
     </message>
     <message>
       <location filename="../oracle/cape_config.py" line="45" />
-      <source>斗篷颜色必须为 #RRGGBB</source>
-      <translation>Cape colors must use #RRGGBB</translation>
+      <source>斗篷颜色必须为#RRGGBB</source>
+      <translation>cape colors must use #RRGGBB</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="40" />
-      <source>新建角色…</source>
-      <translation>New character…</translation>
+      <source>新建角色...</source>
+      <translation>new character...</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="104" />
       <source>新建迭代器111</source>
-      <translation>new iterator 111</translation>
+      <translation>new iterator111</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="45" />
       <source>旋转</source>
-      <translation>Rotation</translation>
+      <translation>rotation</translation>
     </message>
     <message>
       <location filename="../presets/personal.py" line="126" />
       <source>无效的个人调整类型</source>
-      <translation>Invalid personal changes type</translation>
+      <translation>invalid custom changes type</translation>
     </message>
     <message>
       <location filename="../oracle/graphics/face_assets.py" line="62" />
       <source>无法准备外观贴图副本</source>
-      <translation>Unable to prepare a copy of the appearance image</translation>
+      <translation>unable to prepare a copy of the appearance image</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_workflow.py" line="235" />
       <location filename="../oracle/ui/preset_workflow.py" line="291" />
       <source>无法恢复外观：{error}</source>
-      <translation>Could not restore appearance: {error}</translation>
+      <translation>unable to restore appearance: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_proportions.py" line="85" />
       <location filename="../oracle/ui/preset_workflow.py" line="254" />
       <source>无法恢复此项默认值：{error}</source>
-      <translation>Cannot restore this default: {error}</translation>
+      <translation>unable to restore this to default: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_panel.py" line="240" />
       <source>无法打开文件夹</source>
-      <translation>Could not open folder</translation>
+      <translation>unable to open folder</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="125" />
       <source>无法新建角色：{error}</source>
-      <translation>Could not create character: {error}</translation>
+      <translation>unable to create character: {error}</translation>
     </message>
     <message>
       <location filename="../shared/atlas.py" line="66" />
-      <source>无法读取图集缓存 {value0}：{value1}</source>
-      <translation>Could not read atlas cache {value0}: {value1}</translation>
+      <source>无法读取图集缓存{value0}：{value1}</source>
+      <translation>unable to read atlas cache {value0}: {value1}</translation>
     </message>
     <message>
       <location filename="../oracle/graphics/face_assets.py" line="39" />
-      <source>无法读取外观 PNG 图片</source>
-      <translation>Unable to read the appearance PNG</translation>
+      <source>无法读取外观png图片</source>
+      <translation>unable to read the appearance png</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="10" />
       <source>无法读取外观库：{error}</source>
-      <translation>Could not read the appearance library: {error}</translation>
+      <translation>unable to read the appearance library: {error}</translation>
     </message>
     <message>
       <location filename="../settings_store.py" line="226" />
-      <source>无法读取已保存设置：{error}
-请重新确认，保存时会保留旧文件的备份。</source>
-      <translation>Could not read saved settings: {error}
-Please review your settings. The old file will be backed up when you save.</translation>
+      <source>无法读取已保存设置：{error}</source>
+      <translation>unable to read saved settings: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/character_menu.py" line="71" />
       <location filename="../oracle/ui/profile_presets.py" line="23" />
       <source>无法读取角色设置库：{error}</source>
-      <translation>Could not read the character settings library: {error}</translation>
+      <translation>unable to read the character settings library: {error}</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1305" />
+      <location filename="../oracle/ui/settings.py" line="1306" />
       <source>无法读取默认设置：{error}</source>
-      <translation>Could not read default settings: {error}</translation>
+      <translation>unable to read default settings: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="12" />
       <location filename="../oracle/ui/preset_dialogs.py" line="74" />
       <source>无法载入外观：{error}</source>
-      <translation>Could not load appearance: {error}</translation>
+      <translation>unable to load appearance: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="25" />
       <source>无法载入角色设置：{error}</source>
-      <translation>Could not load the character settings: {error}</translation>
+      <translation>unable to load the character settings: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_styles.py" line="15" />
       <source>日常活动</source>
-      <translation>Daily activity</translation>
+      <translation>daily activity</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="301" />
       <source>日常活动或阅读配置无效</source>
-      <translation>Invalid daily activity or reading configuration</translation>
+      <translation>invalid daily activity or reading config</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="14" />
-      <source>旧版角色的外观和行动设置已迁入各自的角色目录
-已保留用户调整，并备份原 settings 和引用图片
-活动范围、音量等本机设置仍保存在 settings 中</source>
-      <translation>Legacy appearance and behavior settings have been moved into each character's folder.
-Your adjustments are preserved, with backups of the original settings and referenced images.
-Device preferences such as activity area and volume remain in settings.</translation>
+      <source>已自动迁移旧版桌宠配置数据</source>
+      <translation>legacy pet settings have been migrated successfully</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="96" />
       <source>明度</source>
-      <translation>Brightness</translation>
+      <translation>brightness</translation>
     </message>
     <message>
       <location filename="../oracle/ui/eye_editor.py" line="29" />
       <source>显示</source>
-      <translation>Visible</translation>
+      <translation>visible</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="78" />
       <source>显示倍率</source>
-      <translation>Scale</translation>
+      <translation>scale</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="768" />
+      <location filename="../oracle/ui/settings.py" line="769" />
       <source>显示光环</source>
-      <translation>Show halo</translation>
+      <translation>show halo</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="691" />
+      <location filename="../oracle/ui/settings.py" line="692" />
       <source>显示内搭</source>
-      <translation>Show inner garment</translation>
+      <translation>show inner garment</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="15" />
       <source>显示围裙</source>
-      <translation>Show apron</translation>
+      <translation>show apron</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="16" />
       <source>显示头部蝴蝶结</source>
-      <translation>Show head ribbon</translation>
+      <translation>show head ribbon</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="13" />
       <source>显示头饰</source>
-      <translation>Show headdress</translation>
+      <translation>show headdress</translation>
     </message>
     <message>
       <location filename="../oracle/ui/cape_settings.py" line="44" />
       <source>显示底边彩边</source>
-      <translation>Show hem trim</translation>
+      <translation>show hem trim</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="735" />
+      <location filename="../oracle/ui/settings.py" line="729" />
+      <source>显示固定珍珠</source>
+      <translation>show fixed pearls</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/settings.py" line="736" />
       <source>显示环绕珍珠</source>
-      <translation>Show orbiting pearls</translation>
+      <translation>show orbiting pearls</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="773" />
+      <location filename="../oracle/ui/settings.py" line="774" />
       <source>显示电弧</source>
-      <translation>Show electric arcs</translation>
+      <translation>show electric arcs</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="731" />
+      <location filename="../oracle/ui/settings.py" line="732" />
       <source>显示矩阵珍珠</source>
-      <translation>Show pearl matrix</translation>
+      <translation>show matrix pearls</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="14" />
       <source>显示肩部花边</source>
-      <translation>Show shoulder lace</translation>
+      <translation>show shoulder lace</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="17" />
       <source>显示胸口蝴蝶结</source>
-      <translation>Show chest ribbon</translation>
+      <translation>show chest ribbon</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_styles.py" line="35" />
       <source>显示详细参数</source>
-      <translation>Show detailed parameters</translation>
+      <translation>show detailed parameters</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1422" />
+      <location filename="../oracle/ui/settings.py" line="1423" />
       <source>显示领边装饰</source>
-      <translation>Show neckline trim</translation>
+      <translation>show neckline trim</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="290" />
-      <location filename="../oracle/ui/settings.py" line="1212" />
+      <location filename="../oracle/ui/behavior_settings.py" line="77" />
+      <source>开始摇晃延迟</source>
+      <translation>sway start delay</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/behavior_settings.py" line="80" />
+      <source>晃动倾角</source>
+      <translation>sway angle</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/behavior_settings.py" line="79" />
+      <source>晃动速度</source>
+      <translation>sway speed</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/settings.py" line="291" />
+      <location filename="../oracle/ui/settings.py" line="1213" />
       <source>普通</source>
-      <translation>Standard</translation>
+      <translation>standard</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="36" />
       <source>普通停顿</source>
-      <translation>Normal pause</translation>
+      <translation>normal pause</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="39" />
       <source>普通停顿时间</source>
-      <translation>Normal pause duration</translation>
+      <translation>normal pause duration</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="47" />
       <source>普通珍珠色</source>
-      <translation>Shared pearl color</translation>
+      <translation>shared pearl color</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="26" />
       <source>普通连续漂浮</source>
-      <translation>Normal drift bout</translation>
+      <translation>normal drift bout</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="29" />
       <source>普通连续漂浮时间</source>
-      <translation>Normal drift bout duration</translation>
+      <translation>normal drift bout duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="14" />
       <source>普通阅读时间</source>
-      <translation>Normal reading duration</translation>
+      <translation>normal reading duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="265" />
       <location filename="../oracle/ui/desktop.py" line="305" />
       <location filename="../oracle/ui/desktop.py" line="826" />
       <source>暂停桌宠</source>
-      <translation>Pause Iterator</translation>
+      <translation>pause Iterator</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="176" />
       <source>更新已有文件</source>
-      <translation>Update an existing file</translation>
+      <translation>update an existing file</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="25" />
       <source>最前层</source>
-      <translation>Foreground</translation>
+      <translation>foreground</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="784" />
-      <source>最高 49.9%，仍保留中央避让和机械臂可达范围限制</source>
-      <translation>Up to 49.9%; center clearance and arm reach limits still apply</translation>
+      <location filename="../oracle/ui/settings.py" line="785" />
+      <source>最高49.9%</source>
+      <translation>up to 49.9%</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="291" />
-      <location filename="../oracle/ui/settings.py" line="1212" />
+      <location filename="../oracle/ui/settings.py" line="292" />
+      <location filename="../oracle/ui/settings.py" line="1213" />
       <source>朋友？</source>
-      <translation>Friend?</translation>
+      <translation>friend?</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="704" />
+      <location filename="../oracle/ui/settings.py" line="705" />
       <source>服装贴图</source>
-      <translation>Clothing textures</translation>
+      <translation>clothing textures</translation>
     </message>
     <message>
       <location filename="../oracle/ui/clothing_editor.py" line="12" />
-      <source>服装贴图 1</source>
-      <translation>Clothing texture 1</translation>
+      <source>服装贴图1</source>
+      <translation>clothing texture1</translation>
     </message>
     <message>
       <location filename="../oracle/ui/clothing_editor.py" line="13" />
-      <source>服装贴图 2</source>
-      <translation>Clothing texture 2</translation>
+      <source>服装贴图2</source>
+      <translation>clothing texture2</translation>
     </message>
     <message>
       <location filename="../oracle/ui/clothing_editor.py" line="14" />
-      <source>服装贴图 3</source>
-      <translation>Clothing texture 3</translation>
+      <source>服装贴图3</source>
+      <translation>clothing texture3</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="178" />
       <source>服装贴图必须为服装贴图配置</source>
-      <translation>Clothing textures must use clothing texture configurations</translation>
+      <translation>clothing textures must use clothing texture configs</translation>
     </message>
     <message>
       <location filename="../oracle/clothing_config.py" line="21" />
-      <source>服装贴图部位必须为 robe / left_sleeve / right_sleeve / inner_robe</source>
-      <translation>Clothing texture target must be robe / left_sleeve / right_sleeve / inner_robe</translation>
+      <source>服装贴图部位必须为robe/left_sleeve/right_sleeve/inner_robe</source>
+      <translation>clothing texture target must be robe/left_sleeve/right_sleeve/inner_robe</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="201" />
-      <source>未找到完整可用的猎手拓展 Sig 对话语音</source>
-      <translation>A complete, playable set of Hunter Expansion Sig dialogue files was not found</translation>
+      <source>未找到完整可用的猎手拓展sig对话语音</source>
+      <translation>a complete, playable set of Hunter Expansion Sig dialogue files was not found</translation>
     </message>
     <message>
       <location filename="../config.py" line="66" />
       <source>未知配置字段：{value0}</source>
-      <translation>Unknown configuration fields: {value0}</translation>
+      <translation>unknown config fields: {value0}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/game_detection.py" line="96" />
-      <source>未能自动找到雨世界安装目录，请点击“浏览...”手动选择</source>
-      <translation>Rain World was not found automatically. Click Browse... to select its folder</translation>
+      <source>未能自动找到您的雨世界安装目录，请点击[浏览...]手动选择</source>
+      <translation>cannot find rainworld installation dir automatically, click [browse...] to select its folder</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="154" />
+      <location filename="../oracle/ui/settings.py" line="155" />
       <source>未连接：{name}</source>
-      <translation>Disconnected: {name}</translation>
+      <translation>disconnected: {name}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="589" />
-      <source>本次已生效，但下次启动无法复用：{error}</source>
-      <translation>Applied for this session, but could not be saved for next time: {error}</translation>
+      <source>{error}</source>
+      <translation>{error}</translation>
     </message>
     <message>
       <location filename="../overseer/events.py" line="206" />
       <source>本次未抽中</source>
-      <translation>No Overseer visit this time.</translation>
+      <translation>no overseer visit this time</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="44" />
       <source>机械臂主体</source>
-      <translation>Arm body</translation>
+      <translation>arm</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="785" />
+      <location filename="../oracle/ui/settings.py" line="786" />
       <source>机械臂缩放</source>
-      <translation>Mechanical arm scale</translation>
+      <translation>arm scale</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="44" />
       <source>机械臂高光</source>
-      <translation>Arm highlights</translation>
+      <translation>arm highlights</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_expression_settings.py" line="27" />
       <location filename="../oracle/ui/drag_expression_settings.py" line="44" />
       <source>权重</source>
-      <translation>Weight</translation>
+      <translation>weight</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="716" />
+      <location filename="../oracle/ui/settings.py" line="717" />
       <source>柔性部件</source>
-      <translation>Soft parts</translation>
+      <translation>soft components</translation>
     </message>
     <message>
       <location filename="../oracle/soft_part_config.py" line="57" />
-      <source>柔性部件 {name} 必须在 {low}～{high} 之间</source>
-      <translation>Soft part {name} must be between {low} and {high}</translation>
+      <source>柔性部件{name}必须在{low}～{high}之间</source>
+      <translation>soft component {name} must be between {low} and {high}</translation>
     </message>
     <message>
       <location filename="../oracle/soft_part_config.py" line="44" />
-      <source>柔性部件固定点必须为 neck / head / waist</source>
-      <translation>The soft part anchor must be neck, head, or waist</translation>
+      <source>柔性部件固定点必须为neck/head/waist</source>
+      <translation>soft component anchor must be neck/head/waist</translation>
     </message>
     <message>
       <location filename="../oracle/soft_part_config.py" line="48" />
-      <source>柔性部件图层必须为 back / front</source>
-      <translation>The soft part layer must be back or front</translation>
+      <source>柔性部件图层必须为back/front</source>
+      <translation>soft component layer must be backanchorfront</translation>
     </message>
     <message>
       <location filename="../oracle/soft_part_config.py" line="42" />
       <source>柔性部件开关必须为布尔值</source>
-      <translation>The soft part enabled field must be a boolean</translation>
+      <translation>soft component enabled field must be boolean</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="174" />
       <source>柔性部件必须为部件配置</source>
-      <translation>Soft parts must use soft part configuration objects</translation>
+      <translation>soft components must use soft component config object</translation>
     </message>
     <message>
       <location filename="../oracle/soft_part_config.py" line="50" />
       <source>柔性部件贴图路径和名称必须为字符串</source>
-      <translation>Soft part image paths and names must be strings</translation>
+      <translation>soft component image path and name must be string</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="65" />
       <source>柔性部件颜色</source>
-      <translation>Soft part color</translation>
+      <translation>soft component color</translation>
     </message>
     <message>
       <location filename="../oracle/soft_part_config.py" line="52" />
-      <source>柔性部件颜色必须为 #RRGGBB</source>
-      <translation>The soft part color must use #RRGGBB</translation>
+      <source>柔性部件颜色必须为#RRGGBB</source>
+      <translation>soft component color must use #RRGGBB</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="72" />
       <source>柔软程度</source>
-      <translation>Softness</translation>
+      <translation>softness</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="71" />
       <source>根部出发角度</source>
-      <translation>Root angle</translation>
+      <translation>root angle</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="217" />
       <location filename="../oracle/ui/desktop.py" line="304" />
       <source>桌宠</source>
-      <translation>Desktop Pet</translation>
+      <translation>desktop pet</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="399" />
+      <location filename="../oracle/ui/settings.py" line="400" />
       <source>桌宠初始化设置</source>
-      <translation>Setup</translation>
+      <translation>setup</translation>
     </message>
     <message>
       <location filename="../app.py" line="110" />
       <source>桌宠启动失败</source>
-      <translation>Could not start pet</translation>
+      <translation>could not start pet</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="762" />
-      <source>桌宠已暂停，可从托盘菜单继续</source>
-      <translation>Paused. Resume from the tray menu.</translation>
+      <source>已暂停</source>
+      <translation>paused</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="488" />
+      <location filename="../oracle/ui/settings.py" line="489" />
       <location filename="../oracle/ui/desktop.py" line="272" />
       <location filename="../oracle/ui/desktop.py" line="310" />
-      <source>桌宠显示大小</source>
-      <translation>Pet scale</translation>
+      <source>桌宠缩放</source>
+      <translation>pet scale</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="480" />
-      <source>桌宠活动空间提示</source>
-      <translation>Pet movement space</translation>
+      <source>桌宠移动空间提示</source>
+      <translation>pet movement space notice</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="399" />
+      <location filename="../oracle/ui/settings.py" line="400" />
       <source>桌宠设置</source>
-      <translation>Settings</translation>
+      <translation>settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="51" />
       <source>桌面坐标和缩放必须为有限数值</source>
-      <translation>Desktop coordinates and scale must be finite numbers.</translation>
+      <translation>desktop coordinates and scale must be finite numbers</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="53" />
-      <source>桌面工作区和 DPI 倍率必须大于零</source>
-      <translation>Desktop work area dimensions and DPI scale must be greater than zero.</translation>
+      <source>桌面工作区和dpi倍率必须大于零</source>
+      <translation>desktop workspace dimensions and dpi scale must be >0</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="15" />
       <location filename="../oracle/ui/soft_part_editor.py" line="22" />
       <source>梯形</source>
-      <translation>Trapezoid</translation>
+      <translation>trapezoid</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="71" />
       <source>梯形末端宽度</source>
-      <translation>Trapezoid tip width</translation>
+      <translation>trapezoid tip width</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="15" />
       <location filename="../oracle/ui/soft_part_editor.py" line="22" />
       <source>椭圆</source>
-      <translation>Ellipse</translation>
+      <translation>ellipse</translation>
     </message>
     <message>
       <location filename="../oracle/ui/game_detection.py" line="30" />
       <source>正在查找本机的雨世界安装目录</source>
-      <translation>Looking for Rain World on this computer</translation>
+      <translation>looking for Rain World on this computer</translation>
     </message>
     <message>
       <location filename="../oracle/ui/resource_settings.py" line="207" />
       <location filename="../oracle/ui/resource_settings.py" line="101" />
       <source>正在检查资源...</source>
-      <translation>Checking resources...</translation>
+      <translation>checking resources...</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1622" />
-      <source>正在检查资源，请稍候再保存</source>
-      <translation>Checking resources. Please wait before saving</translation>
+      <location filename="../oracle/ui/settings.py" line="1623" />
+      <source>正在检查资源，请稍后再保存</source>
+      <translation>checking resources, please wait...</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1631" />
+      <location filename="../oracle/ui/settings.py" line="1632" />
       <source>正在获取游戏资源，请稍候...</source>
-      <translation>Preparing game assets, please wait...</translation>
+      <translation>preparing game assets, please wait...</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_workflow.py" line="219" />
       <source>正在调整：{name}</source>
-      <translation>Editing: {name}</translation>
+      <translation>editing: {name}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="21" />
       <source>正面</source>
-      <translation>Front</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/space.py" line="29" />
-      <source>此空间不适合机械臂 75% 与活动带 20% 的组合</source>
-      <translation>This space cannot accommodate a 75% arm with a 20% edge band</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/drag_expression_settings.py" line="55" />
-      <source>每次随机尝试时的触发概率，与手势、睁眼、语音和投影独立</source>
-      <translation>Chance per random attempt, independent of gestures, eye opening, voice and projections.</translation>
+      <translation>front</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="79" />
       <source>水平对称复制</source>
-      <translation>Mirror horizontally</translation>
+      <translation>mirror horizontally</translation>
     </message>
     <message>
       <location filename="../overseer/events.py" line="226" />
       <source>没有其他安全位置，留在原位等待</source>
-      <translation>No other safe position; waiting in place.</translation>
+      <translation>no other safe position; waiting in place</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="58" />
       <source>没有可用的外观，请从文件选择</source>
-      <translation>No appearances available. Choose an appearance file.</translation>
+      <translation>no appearances available. Choose an appearance file</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="773" />
       <location filename="../overseer/events.py" line="182" />
       <source>没有安全的边缘位置，本次跳过</source>
-      <translation>No safe edge position; skipping this visit.</translation>
+      <translation>no safe edge position, skip</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="67" />
-      <source>没有空闲的监视者槽位，请在设置中添加或等待事件结束</source>
-      <translation>No free Overseer slots; add one in settings or wait for an event to end</translation>
+      <source>没有空闲的监视者槽位</source>
+      <translation>no free overseer slots</translation>
     </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="1429" />
-      <source>沿领口向衣料内侧留出的距离；0 为贴边包边，大于 0 为留有间隔的襟线</source>
-      <translation>Distance from the opening into the fabric: 0 creates an edge binding; positive values leave a gap before the trim.</translation>
-    </message>
+
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="57" />
       <source>注视鼠标时睁眼概率</source>
-      <translation>Eye-opening chance when watching the mouse</translation>
+      <translation>eye-opening chance when watching the cursor</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="453" />
+      <location filename="../oracle/ui/settings.py" line="454" />
       <source>浏览...</source>
-      <translation>Browse...</translation>
+      <translation>browse...</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="324" />
+      <location filename="../oracle/ui/settings.py" line="325" />
       <source>添加监视者</source>
-      <translation>Add Overseer</translation>
+      <translation>add Overseer</translation>
     </message>
     <message>
       <location filename="../shared/atlas.py" line="77" />
       <source>游戏主图集缺少贴图：{value0}</source>
-      <translation>Texture missing from the main game atlas: {value0}</translation>
+      <translation>texture missing from the main game atlas: {value0}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="22" />
       <source>漂浮移速</source>
-      <translation>Drift speed</translation>
+      <translation>drift speed</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="24" />
       <source>漂浮移速-随机倍率</source>
-      <translation>Drift speed multiplier</translation>
+      <translation>drift speed multiplier</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="14" />
       <source>漫游冷却时间</source>
-      <translation>Drift cooldown</translation>
+      <translation>drift cooldown</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="299" />
       <source>漫游或鼠标躲避配置无效</source>
-      <translation>Invalid drift or mouse avoidance configuration</translation>
+      <translation>invalid drift or cursor avoidance config</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="17" />
       <source>漫游时长</source>
-      <translation>Drift duration</translation>
+      <translation>drift duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="19" />
       <source>漫游时长浮动</source>
-      <translation>Duration variation</translation>
+      <translation>duration variation</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="12" />
       <source>漫游概率</source>
-      <translation>Drift probability</translation>
+      <translation>drift probability</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="31" />
       <source>漫游每段距离</source>
-      <translation>Distance per drift segment</translation>
+      <translation>distance per drift segment</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="909" />
+      <location filename="../oracle/ui/settings.py" line="910" />
       <source>点击保存启动桌宠</source>
-      <translation>Click Save and Start launch the pet.</translation>
+      <translation>click [Save and Start] to launch the pet</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="480" />
       <source>点击通知可打开设置</source>
-      <translation>Click this notification to open settings</translation>
+      <translation>click this notification to open settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="40" />
       <source>环绕珍珠</source>
-      <translation>Orbit</translation>
+      <translation>orbit</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="77" />
+      <location filename="../oracle/ui/settings.py" line="78" />
       <source>珍珠</source>
-      <translation>Pearls</translation>
+      <translation>pearl</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/behavior_settings.py" line="95" />
+      <location filename="../oracle/ui/behavior_settings.py" line="104" />
       <source>珍珠互动</source>
-      <translation>Pearl interaction</translation>
+      <translation>pearl interaction</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="46" />
       <source>珍珠字符素材不可用</source>
-      <translation>Pearl glyphs are unavailable</translation>
+      <translation>pearl glyphs unavailable</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="218" />
-      <source>珍珠播放动画数据缺失或损坏</source>
-      <translation>Pearl animation data is missing or damaged</translation>
+      <source>音乐珍珠播放特效数据缺失或损坏</source>
+      <translation>music pearl data missing or damaged</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="22" />
-      <source>珍珠播放动画概率</source>
-      <translation>Pearl playback probability</translation>
+      <source>抽到音乐珍珠概率</source>
+      <translation>music pearl probability</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="372" />
-      <source>珍珠播放动画概率必须在 0～1 之间</source>
-      <translation>Pearl playback probability must be between 0 and 1.</translation>
+      <source>珍珠播放动画概率必须在0～1之间</source>
+      <translation>music pearl probability must be between 0 and 1</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="745" />
-      <location filename="../oracle/ui/settings.py" line="1373" />
-      <source>珍珠播放特效色</source>
-      <translation>Playback bubble color</translation>
+      <location filename="../oracle/ui/settings.py" line="746" />
+      <location filename="../oracle/ui/settings.py" line="1374" />
+      <source>音乐珍珠特效色</source>
+      <translation>music pearl effect color</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="401" />
-      <source>珍珠跟随矩形的宽和高至少为 160 逻辑单位</source>
-      <translation>The pearl follow area must be at least 160 logical units wide and high.</translation>
+      <source>珍珠跟随矩形的宽和高至少为160逻辑单位</source>
+      <translation>pearl follow area must be at least 160</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="490" />
-      <source>用于 2× 和 4×：勾选后按 1× 计算像素并直接放大，关闭时使用 2× 像素</source>
-      <translation>At 2× and 4×: render at 1× and enlarge the pixels when enabled; otherwise use 2× pixels</translation>
+      <location filename="../oracle/ui/settings.py" line="491" />
+      <source>只对2×和4×缩放生效</source>
+      <translation>valid only at 2× and 4×</translation>
     </message>
     <message>
       <location filename="../app.py" line="98" />
       <source>用户设置未更新</source>
-      <translation>Settings could not be updated</translation>
+      <translation>settings could not be updated</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="774" />
+      <location filename="../oracle/ui/settings.py" line="775" />
       <source>电弧数量上限</source>
-      <translation>Maximum arcs</translation>
+      <translation>maximum arcs</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="65" />
       <source>电弧显示中</source>
-      <translation>Electric arcs are active.</translation>
+      <translation>electric arcs active</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="42" />
       <source>皮肤</source>
-      <translation>Skin</translation>
+      <translation>skin</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="78" />
+      <location filename="../oracle/ui/settings.py" line="79" />
       <source>监视者</source>
-      <translation>Overseer</translation>
+      <translation>overseer</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="280" />
-      <source>监视者 1</source>
-      <translation>Overseer 1</translation>
+      <location filename="../oracle/ui/settings.py" line="281" />
+      <source>监视者1</source>
+      <translation>overseer1</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="280" />
-      <source>监视者 2</source>
-      <translation>Overseer 2</translation>
+      <location filename="../oracle/ui/settings.py" line="281" />
+      <source>监视者2</source>
+      <translation>overseer2</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="280" />
-      <source>监视者 3</source>
-      <translation>Overseer 3</translation>
+      <location filename="../oracle/ui/settings.py" line="281" />
+      <source>监视者3</source>
+      <translation>overseer3</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="280" />
-      <source>监视者 4</source>
-      <translation>Overseer 4</translation>
+      <location filename="../oracle/ui/settings.py" line="281" />
+      <source>监视者4</source>
+      <translation>overseer4</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="17" />
-      <source>监视者体型必须在 0.5～1 范围内</source>
-      <translation>Overseer body size must be between 0.5 and 1</translation>
+      <source>监视者体型必须在0.5～1范围内</source>
+      <translation>overseer body size must be between 0.5-1</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="802" />
-      <source>监视者出现方式</source>
-      <translation>Overseer appearance mode</translation>
+      <location filename="../oracle/ui/settings.py" line="803" />
+      <source>出现方式</source>
+      <translation>overseer show mode</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="839" />
-      <source>监视者观察概率</source>
-      <translation>Overseer observation chance</translation>
+      <location filename="../oracle/ui/settings.py" line="840" />
+      <source>观察概率</source>
+      <translation>overseer observation chance</translation>
     </message>
     <message>
       <location filename="../overseer/config.py" line="19" />
-      <source>监视者触须数量必须为 3～5 的整数</source>
-      <translation>Overseer antenna count must be an integer from 3 to 5</translation>
+      <source>监视者触须数量必须为3～5的整数</source>
+      <translation>antenna count must be an integer from 3 to 5</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="295" />
+      <location filename="../oracle/ui/settings.py" line="296" />
       <source>监视者颜色</source>
-      <translation>Overseer color</translation>
+      <translation>overseer color</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="782" />
       <source>目前没有可抽取的矩阵珍珠</source>
-      <translation>No matrix pearl is available for reading.</translation>
+      <translation>no matrix pearl available for reading</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_panel.py" line="170" />
@@ -2913,360 +2890,324 @@ Device preferences such as activity area and volume remain in settings.</transla
       <location filename="../presets/sharing.py" line="173" />
       <location filename="../presets/sharing.py" line="187" />
       <source>目标文件已被修改，请刷新后重新选择</source>
-      <translation>The target file has changed. Refresh and select it again.</translation>
+      <translation>the target file has changed. refresh and select it again</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="161" />
       <source>目标文件的资源发生冲突，请刷新后重试</source>
-      <translation>The target file has conflicting assets. Refresh and try again.</translation>
+      <translation>the target file has conflicting assets. refresh and try again</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="16" />
       <source>直线</source>
-      <translation>Line</translation>
+      <translation>line</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="787" />
-      <source>相对于原作臂段长度，默认 60%；修改后会重新安置人偶并更新机械臂可达范围。</source>
-      <translation>Relative to the original arm segment lengths; default: 60%. Changing this repositions the puppet and updates the arm's reach.</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/outfit_settings.py" line="98" />
-      <source>相对原图的增量，0 保持原色；灰白区域不受色相和饱和度影响</source>
-      <translation>Adjustment relative to the original image. Zero keeps the original color; hue and saturation do not affect grayscale areas.</translation>
+      <location filename="../oracle/ui/settings.py" line="788" />
+      <source>相对原作长度的缩放</source>
+      <translation>relative to the original game size</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="89" />
-      <source>相对根部宽度的比例，仅影响梯形</source>
-      <translation>Percentage of the root width; applies only to trapezoids</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="1414" />
-      <location filename="../oracle/ui/cape_settings.py" line="42" />
-      <source>相对胸部中心，正值向头部、负值向下摆；深度从此高度向下测量，修改宽度不会改变此高度</source>
-      <translation>Relative to the chest center: positive toward the head, negative toward the hem. Depth is measured downward from this height; changing the width does not change it.</translation>
+      <source>仅影响梯形</source>
+      <translation>applies only to trapezoids</translation>
     </message>
     <message>
       <location filename="../oracle/ui/eye_editor.py" line="48" />
       <source>眼位高度</source>
-      <translation>Eye height</translation>
+      <translation>eye height</translation>
     </message>
     <message>
       <location filename="../oracle/eye_config.py" line="34" />
-      <source>眼位高度必须为 normal 或 lower</source>
-      <translation>Eye height must be normal or lower</translation>
+      <source>眼位高度必须为normal或lower</source>
+      <translation>eye height must be normal/lower</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="607" />
+      <location filename="../oracle/ui/settings.py" line="608" />
       <location filename="../oracle/ui/face_preview.py" line="118" />
       <location filename="../oracle/config.py" line="42" />
       <source>眼睛</source>
-      <translation>Eyes</translation>
+      <translation>eyes</translation>
     </message>
     <message>
       <location filename="../oracle/ui/eye_editor.py" line="12" />
       <source>眼睛1</source>
-      <translation>Eye 1</translation>
+      <translation>eye1</translation>
     </message>
     <message>
       <location filename="../oracle/ui/eye_editor.py" line="12" />
       <source>眼睛2</source>
-      <translation>Eye 2</translation>
+      <translation>eye2</translation>
     </message>
     <message>
       <location filename="../oracle/eye_config.py" line="32" />
-      <source>眼睛参数 {name} 必须为布尔值</source>
-      <translation>Eye parameter {name} must be a boolean</translation>
+      <source>眼睛参数{name}必须为布尔值</source>
+      <translation>eye parameter {name} must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_expression_settings.py" line="27" />
       <location filename="../oracle/ui/eye_editor.py" line="35" />
       <source>眼睛形态</source>
-      <translation>Eye shape</translation>
+      <translation>eye shape</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="172" />
       <source>眼睛必须为眼睛外观配置</source>
-      <translation>Eyes must use eye appearance settings</translation>
+      <translation>eyes must use eye appearance settings</translation>
     </message>
     <message>
       <location filename="../oracle/eye_config.py" line="29" />
-      <source>眼睛颜色必须为 #RRGGBB 颜色</source>
-      <translation>Eye color must use #RRGGBB format</translation>
+      <source>眼睛颜色必须为#RRGGBB颜色</source>
+      <translation>eye color must use #RRGGBB format</translation>
     </message>
     <message>
       <location filename="../oracle/ui/eye_editor.py" line="13" />
       <source>睁眼</source>
-      <translation>Open</translation>
+      <translation>open</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="32" />
       <source>睁眼保持时间</source>
-      <translation>Eyes open duration</translation>
+      <translation>eyes open duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="31" />
       <source>睁眼抽取间隔</source>
-      <translation>Eye opening attempt interval</translation>
+      <translation>eye opening attempt interval</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="15" />
       <location filename="../oracle/ui/soft_part_editor.py" line="22" />
       <source>矩形</source>
-      <translation>Rectangle</translation>
+      <translation>rectangle</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="732" />
+      <location filename="../oracle/ui/settings.py" line="733" />
       <source>矩阵珍珠数量</source>
-      <translation>Matrix pearls</translation>
+      <translation>matrix pearl num</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="19" />
-      <source>矩阵珠</source>
-      <translation>Matrix pearl</translation>
+      <source>矩阵珍珠</source>
+      <translation>matrix pearl</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="370" />
-      <source>矩阵避让半径必须在 0～300 逻辑像素之间</source>
-      <translation>Matrix avoidance radius must be between 0 and 300 logical pixels.</translation>
+      <source>矩阵避让半径必须在0～300逻辑像素之间</source>
+      <translation>matrix avoidance radius must be between 0 and 300 logical pixels</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="36" />
       <source>短暂停顿</source>
-      <translation>Short pause</translation>
+      <translation>short pause</translation>
     </message>
     <message>
       <location filename="../oracle/drift_config.py" line="58" />
-      <source>短暂停顿、普通停顿和长歇权重不能同时为 0</source>
-      <translation>Short, normal, and long pause weights cannot all be zero</translation>
+      <source>短暂停顿、普通停顿和长歇权重不能同时为0</source>
+      <translation>short, normal, and long pause weights cannot all be 0</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="38" />
       <source>短暂停顿时间</source>
-      <translation>Brief pause duration</translation>
+      <translation>short pause duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="18" />
       <source>确认</source>
-      <translation>Confirm</translation>
+      <translation>confirm</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1283" />
+      <location filename="../oracle/ui/settings.py" line="1284" />
       <source>确认恢复默认值</source>
-      <translation>Confirm reset to defaults</translation>
+      <translation>confirm reset to defaults</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="10" />
       <source>移动</source>
-      <translation>Move</translation>
+      <translation>move</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="40" />
       <source>移动与漫游</source>
-      <translation>Movement and roaming</translation>
+      <translation>movement and roaming</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="40" />
       <source>移来珍珠</source>
-      <translation>Recall</translation>
+      <translation>recall</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="298" />
+      <location filename="../oracle/ui/settings.py" line="299" />
       <source>移除</source>
-      <translation>Remove</translation>
+      <translation>remove</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_editor.py" line="32" />
       <location filename="../oracle/ui/soft_part_editor.py" line="105" />
       <source>移除贴图</source>
-      <translation>Remove image</translation>
+      <translation>remove image</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="27" />
-      <source>类似赞美诗珍珠的播放光晕特效（并不会实际播放bgm</source>
-      <translation>A playback glow effect like the hymn pearl's (no background music is played)</translation>
+      <source>类似赞美诗的播放特效（并不会实际播放音频</source>
+      <translation>a glow effect like the hymn pearl's (no music played</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="287" />
+      <location filename="../oracle/ui/settings.py" line="288" />
       <source>类型</source>
-      <translation>Type</translation>
+      <translation>type</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="196" />
       <source>系统托盘不可用，无法提供桌宠退出入口</source>
-      <translation>The system tray is unavailable, so the desktop pet cannot provide an exit menu</translation>
+      <translation>system tray unavailable, cannot provide an exit entrance for the desktop pet</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="49" />
       <source>细线缆-短1</source>
-      <translation>Thin cable - Short 1</translation>
+      <translation>thin cable - short1</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="49" />
       <source>细线缆-短2</source>
-      <translation>Thin cable - Short 2</translation>
+      <translation>thin cable - short2</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="50" />
       <source>细线缆-长1</source>
-      <translation>Thin cable - Long 1</translation>
+      <translation>thin cable - long1</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="50" />
       <source>细线缆-长2</source>
-      <translation>Thin cable - Long 2</translation>
+      <translation>thin cable - long2</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="150" />
       <source>继续</source>
-      <translation>Continue</translation>
+      <translation>continue</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="305" />
       <location filename="../oracle/ui/desktop.py" line="826" />
       <source>继续桌宠</source>
-      <translation>Resume</translation>
+      <translation>resume</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="760" />
-      <source>编辑当前主体外观的投影颜色，各角色配色分别保存</source>
-      <translation>Edit the current appearance's projection color; each character has a separate palette</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="832" />
+      <location filename="../oracle/ui/settings.py" line="833" />
       <source>缩回后换位概率</source>
-      <translation>Relocation probability after retreat</translation>
+      <translation>relocation probability after retreat</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="13" />
       <source>耳机主体</source>
-      <translation>Earphone body</translation>
+      <translation>earphone main part</translation>
     </message>
     <message>
       <location filename="../oracle/ear_config.py" line="32" />
-      <source>耳机参数 {name} 必须在 {low}～{high} 之间</source>
-      <translation>Earphone parameter {name} must be between {low} and {high}</translation>
+      <source>耳机参数{name}必须在{low}～{high}之间</source>
+      <translation>earphone parameter {name} must be between {low} and {high}</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="42" />
       <source>耳机底色</source>
-      <translation>Earphone base color</translation>
+      <translation>earphone base color</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="631" />
+      <location filename="../oracle/ui/settings.py" line="632" />
       <location filename="../oracle/ui/face_preview.py" line="148" />
       <source>耳机部件</source>
-      <translation>Earphone parts</translation>
+      <translation>earphone components</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="170" />
       <source>耳机部件必须为部件配置</source>
-      <translation>Earphone parts must use a part configuration</translation>
+      <translation>earphone component must use a component config</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="13" />
       <source>耳机配件 1</source>
-      <translation>Earphone part 1</translation>
+      <translation>earphone component 1</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="14" />
       <source>耳机配件 2</source>
-      <translation>Earphone part 2</translation>
+      <translation>earphone component 2</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="14" />
       <source>耳机配件 3</source>
-      <translation>Earphone part 3</translation>
+      <translation>earphone component 3</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="43" />
       <source>耳机高光</source>
-      <translation>Earphone highlights</translation>
+      <translation>earphone highlight color</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="657" />
+      <location filename="../oracle/ui/settings.py" line="658" />
       <source>肩膀宽度</source>
-      <translation>Shoulder width</translation>
+      <translation>shoulder width</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="652" />
-      <source>胸肩上缘高度</source>
-      <translation>Chest upper height</translation>
+      <location filename="../oracle/ui/settings.py" line="653" />
+      <source>肩膀高度</source>
+      <translation>shoulder height</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="650" />
-      <source>胸肩宽度</source>
-      <translation>Chest width</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="655" />
-      <source>胸部中心至胸肩最高点的距离；领口起始高度保持独立</source>
-      <translation>Distance from the chest center to its highest point; neckline start height stays independent</translation>
+      <location filename="../oracle/ui/settings.py" line="651" />
+      <source>躯干宽度</source>
+      <translation>chest width</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="25" />
       <source>腰部</source>
-      <translation>Waist</translation>
+      <translation>waist</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="675" />
+      <location filename="../oracle/ui/settings.py" line="676" />
       <source>腿部长度</source>
-      <translation>Leg length</translation>
+      <translation>leg length</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_controls.py" line="16" />
-      <source>自动保存修改</source>
-      <translation>Auto-save changes</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/preset_controls.py" line="17" />
-      <source>自动保存并应用当前角色的调整；关闭后切换角色或关闭设置会丢弃未保存修改；本机设置仍需点击保存并应用</source>
-      <translation>Automatically save and apply adjustments to this character. When disabled, switching characters or closing settings discards unsaved changes. Local preferences still require Save and apply.</translation>
+      <source>自动保存角色设置修改</source>
+      <translation>auto-save character changes</translation>
     </message>
     <message>
       <location filename="../oracle/ui/game_detection.py" line="94" />
-      <source>自动检测超时，请点击“浏览...”手动选择雨世界安装目录</source>
-      <translation>Detection timed out. Click Browse... to select your Rain World folder</translation>
+      <source>自动检测超时，请点击[浏览...]手动选择您的雨世界安装目录</source>
+      <translation>auto detection timedout. click [browse...] to select your raiworld folder</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_styles.py" line="86" />
       <source>自定义</source>
-      <translation>Custom</translation>
+      <translation>custom</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="166" />
-      <source>自定义外观 {name} 必须为布尔值</source>
-      <translation>Custom appearance {name} must be a boolean</translation>
+      <source>自定义外观{name}必须为布尔值</source>
+      <translation>custom appearance {name} must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="198" />
-      <source>自定义外观 {name} 必须在 {low}～{high} 之间</source>
-      <translation>Custom appearance {name} must be between {low} and {high}</translation>
+      <source>自定义外观{name}必须在{low}～{high}之间</source>
+      <translation>custom appearance {name} must be between {low} and {high}</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="311" />
       <source>自定义外观必须为尺寸配置</source>
-      <translation>Custom appearance must be a dimension configuration</translation>
+      <translation>custom appearance must be a dimension config</translation>
     </message>
     <message>
       <location filename="../oracle/audio/custom.py" line="9" />
-      <source>自定义语音目录中没有可用的 WAV 文件</source>
-      <translation>No usable WAV files in the custom voice folder</translation>
+      <source>自定义语音目录中没有可用的wav文件</source>
+      <translation>no valid wav files in this custom voice folder</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="549" />
+      <location filename="../oracle/ui/settings.py" line="550" />
       <source>自定义迭代器</source>
-      <translation>Custom iterator</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/cape_settings.py" line="29" />
-      <source>自然下垂时，从肩部上缘到下摆最低点的长度</source>
-      <translation>Length from the upper shoulder to the lowest hem point when hanging naturally</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="678" />
-      <source>自然姿态沿身体方向从腿根至脚中心的距离；不包含脚的大小，与衣袍长度独立</source>
-      <translation>Resting distance from the hip to the foot center along the body; excludes foot size and is independent of robe length</translation>
+      <translation>custom iterator</translation>
     </message>
     <message>
       <location filename="../oracle/ui/number_range.py" line="17" />
@@ -3276,486 +3217,477 @@ Device preferences such as activity area and volume remain in settings.</transla
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="96" />
       <source>色相</source>
-      <translation>Hue</translation>
+      <translation>hue</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="77" />
+      <location filename="../oracle/ui/settings.py" line="78" />
       <source>行为</source>
-      <translation>Behavior</translation>
+      <translation>behavior</translation>
     </message>
     <message>
       <location filename="../oracle/ui/clothing_editor.py" line="16" />
       <location filename="../oracle/config.py" line="43" />
       <source>衣袍</source>
-      <translation>Robe</translation>
+      <translation>robe</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="23" />
       <source>衣袍上方且袖子下方</source>
-      <translation>Above gown, below sleeves</translation>
+      <translation>above gown, below sleeves</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="680" />
+      <location filename="../oracle/ui/settings.py" line="681" />
       <source>衣袍下摆张开程度</source>
-      <translation>Robe hem flare</translation>
+      <translation>robe hem flare</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="682" />
+      <location filename="../oracle/ui/settings.py" line="683" />
       <source>衣袍底边弯曲程度</source>
-      <translation>Robe hem curvature</translation>
+      <translation>robe hem curvature</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="44" />
       <source>衣袍渐变色</source>
-      <translation>Robe gradient color</translation>
+      <translation>robe gradient</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="672" />
+      <location filename="../oracle/ui/settings.py" line="673" />
       <source>衣袍长度</source>
-      <translation>Robe length</translation>
+      <translation>robe length</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="21" />
       <source>衣袍领口</source>
-      <translation>Gown collar</translation>
+      <translation>gown collar</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1400" />
+      <location filename="../oracle/ui/settings.py" line="1401" />
       <source>衣袍领口与领边</source>
-      <translation>Robe neckline and trim</translation>
+      <translation>robe neckline and trim</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1404" />
+      <location filename="../oracle/ui/settings.py" line="1405" />
       <source>衣袍领口形状</source>
-      <translation>Robe neckline shape</translation>
+      <translation>robe neckline shape</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="46" />
       <source>衣袍领边</source>
-      <translation>Neckline trim</translation>
+      <translation>neckline trim</translation>
     </message>
     <message>
       <location filename="../oracle/drag_expression_config.py" line="20" />
       <source>表情启用与大幅拖动限制必须为布尔值</source>
-      <translation>Expression enablement and large-drag limits must be boolean values</translation>
+      <translation>expression enablement and large-drag limits must be boolean values</translation>
     </message>
     <message>
       <location filename="../oracle/drag_expression_config.py" line="22" />
       <source>表情权重必须是 0～1000 的整数</source>
-      <translation>Expression weights must be integers from 0 to 1000</translation>
+      <translation>expression weights must be integers from 0 to 1000</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="661" />
+      <location filename="../oracle/ui/settings.py" line="662" />
       <source>袖口圆角</source>
-      <translation>Cuff corner radius</translation>
+      <translation>cuff corner radius</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="668" />
+      <location filename="../oracle/ui/settings.py" line="669" />
       <source>袖口宽度</source>
-      <translation>Cuff width</translation>
+      <translation>cuff width</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="24" />
       <source>袖子上方且斗篷下方</source>
-      <translation>Above sleeves, below cape</translation>
+      <translation>above sleeves, below cape</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="666" />
+      <location filename="../oracle/ui/settings.py" line="667" />
       <source>袖根宽度</source>
-      <translation>Sleeve root width</translation>
+      <translation>sleeve root width</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="185" />
       <source>覆盖文件</source>
-      <translation>Overwrite file</translation>
+      <translation>overwrite</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="76" />
       <source>视角</source>
-      <translation>View</translation>
+      <translation>view</translation>
     </message>
     <message>
       <location filename="../presets/migration.py" line="177" />
       <source>角色 {name} 迁移未完成，旧数据及备份已保留：{error}</source>
-      <translation>Migration of {name} is incomplete. Legacy data and backups have been preserved: {error}</translation>
+      <translation>migration of {name} is incomplete. Legacy data and backups have been preserved: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="97" />
       <source>角色分享包 (*.zip)</source>
-      <translation>Character share package (*.zip)</translation>
+      <translation>character share package (*.zip)</translation>
     </message>
     <message>
       <location filename="../presets/workspace.py" line="73" />
       <source>角色历史引用的贴图不存在</source>
-      <translation>An image referenced by character history is missing</translation>
+      <translation>an image referenced by character history is missing</translation>
     </message>
     <message>
       <location filename="../presets/profile.py" line="85" />
       <location filename="../presets/workspace.py" line="40" />
       <source>角色历史文件过大</source>
-      <translation>The character history file is too large</translation>
+      <translation>character history file too large</translation>
     </message>
     <message>
       <location filename="../presets/sharing.py" line="110" />
       <source>角色压缩包包含无效文件名</source>
-      <translation>The character archive contains an invalid file name</translation>
+      <translation>this character archive contains an invalid file name</translation>
     </message>
     <message>
       <location filename="../presets/sharing.py" line="113" />
       <source>角色压缩包包含重复路径或链接</source>
-      <translation>The character archive contains duplicate paths or links</translation>
+      <translation>this character archive contains duplicate paths or links</translation>
     </message>
     <message>
       <location filename="../presets/sharing.py" line="155" />
       <source>角色压缩包损坏或格式无效</source>
-      <translation>The character archive is damaged or invalid</translation>
+      <translation>this character archive is damaged or invalid</translation>
     </message>
     <message>
       <location filename="../presets/sharing.py" line="99" />
       <source>角色压缩包过大或包含过多文件</source>
-      <translation>The character archive is too large or contains too many files</translation>
+      <translation>this character archive is too large or contains too many files</translation>
     </message>
     <message>
       <location filename="../presets/workspace.py" line="125" />
       <source>角色工作目录 ID 不一致</source>
-      <translation>The character folder ID does not match</translation>
+      <translation>dismatched character folder ID</translation>
     </message>
     <message>
       <location filename="../presets/workspace.py" line="45" />
       <location filename="../presets/workspace.py" line="48" />
       <location filename="../presets/workspace.py" line="61" />
       <source>角色工作目录格式或 ID 无效</source>
-      <translation>Invalid character folder format or ID</translation>
+      <translation>invalid character folder format or ID</translation>
     </message>
     <message>
       <location filename="../presets/profile.py" line="80" />
       <source>角色工作目录缺少有效的历史索引路径</source>
-      <translation>The character folder has no valid history index path</translation>
+      <translation>character folder has no valid history index path</translation>
     </message>
     <message>
       <location filename="../presets/personal.py" line="180" />
       <source>角色引用 ID 与工作目录不一致</source>
-      <translation>The character reference ID does not match its folder</translation>
+      <translation>character reference ID does not match its folder</translation>
     </message>
     <message>
       <location filename="../presets/workspace.py" line="179" />
       <source>角色文件已被修改，请重新载入后保存</source>
-      <translation>The character file has changed. Reload it before saving</translation>
+      <translation>this character file has changed. reload it before saving</translation>
     </message>
     <message>
       <location filename="../presets/sharing.py" line="138" />
       <location filename="../presets/sharing.py" line="128" />
       <source>角色文件路径超出了压缩包目录</source>
-      <translation>The character file path is outside the archive folder</translation>
+      <translation>the character file path is outside the archive folder</translation>
     </message>
     <message>
       <location filename="../presets/startup.py" line="94" />
-      <source>角色目录无法读取，请先修复；原文件未改动：{path}</source>
-      <translation>Cannot read the character folder. Repair it before continuing; the original files are unchanged: {path}</translation>
+      <source>无法读取角色目录：{path}</source>
+      <translation>cannot read the character folder:{path}</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="78" />
+      <location filename="../oracle/ui/settings.py" line="79" />
       <source>角色设置</source>
-      <translation>Character settings</translation>
+      <translation>character settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="26" />
       <source>角色设置 (*.zip *.json)</source>
-      <translation>Character settings (*.zip *.json)</translation>
+      <translation>character settings (*.zip *.json)</translation>
     </message>
     <message>
       <location filename="../app.py" line="79" />
       <source>角色设置初始化失败</source>
-      <translation>Could not initialize character settings</translation>
+      <translation>could not init character settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="28" />
       <source>角色设置名称</source>
-      <translation>Character settings name</translation>
+      <translation>character settings name</translation>
     </message>
     <message>
       <location filename="../presets/profile.py" line="42" />
       <source>角色设置字段类型无效：{path}</source>
-      <translation>Invalid character settings field type: {path}</translation>
+      <translation>invalid character settings field type: {path}</translation>
     </message>
     <message>
       <location filename="../presets/profile.py" line="76" />
       <source>角色设置引用的外观 ID 与包内文件不一致</source>
-      <translation>The referenced appearance ID does not match the bundled appearance</translation>
+      <translation>referenced appearance ID does not match the bundled appearance</translation>
     </message>
     <message>
       <location filename="../presets/profile.py" line="73" />
       <source>角色设置必须包含外观 ID 与包内路径</source>
-      <translation>Character settings must include an appearance ID and an in-package path</translation>
+      <translation>character settings must include an appearance ID and an in-package path</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="68" />
       <source>触发投影后，经过此延迟时间后会抬手指着投影</source>
-      <translation>After the projection is triggered, wait this delay before raising a hand to point at it</translation>
+      <translation>after projection triggered, wait this delay before raising a hand to point at it</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="11" />
       <source>触发电弧</source>
-      <translation>Trigger arcs</translation>
+      <translation>trigger arcs</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="12" />
       <source>触发监视者</source>
-      <translation>Trigger Overseer</translation>
+      <translation>trigger overseer</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="310" />
+      <location filename="../oracle/ui/settings.py" line="311" />
       <source>触须数量</source>
-      <translation>Antennae</translation>
+      <translation>antennae num</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="337" />
       <location filename="../oracle/ui/desktop.py" line="589" />
       <source>设置尚未保存</source>
-      <translation>Settings not saved</translation>
+      <translation>settings not saved</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="337" />
       <source>语言切换失败：{error}</source>
-      <translation>Could not change language: {error}</translation>
+      <translation>could not change language: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="35" />
       <source>语音抽取间隔</source>
-      <translation>Voice attempt interval</translation>
+      <translation>voice attempt interval</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="516" />
+      <location filename="../oracle/ui/settings.py" line="517" />
       <source>语音音量</source>
-      <translation>Voice volume</translation>
+      <translation>voice volume</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="61" />
-      <source>请先在设置菜单的“珍珠设置”中开启矩阵珍珠（数量需大于 0）</source>
-      <translation>Enable the pearl matrix in Settings &gt; Pearls and set its count above 0.</translation>
+      <source>请先在设置-珍珠中启用矩阵珍珠</source>
+      <translation>please enable the matrix pearl in settings-pearls and set its count above 0</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1577" />
-      <source>请先选择 RainWorld 安装目录</source>
-      <translation>Please select the Rain World installation folder first.</translation>
+      <location filename="../oracle/ui/settings.py" line="1578" />
+      <source>请先选择您的雨世界安装目录</source>
+      <translation>please select your rainworld installation folder</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="202" />
-      <source>请安装或修复 Hunter Expansion 后重新检查资源，无需在游戏中启用模组</source>
-      <translation>Install or repair Hunter Expansion, then check resources again. The mod does not need to be enabled in the game.</translation>
+      <source>请安装或修复猎手拓展mod，然后重新检查资源</source>
+      <translation>please install or repair hunter expansion, then check resources again</translation>
     </message>
     <message>
       <location filename="../oracle/ui/clothing_editor.py" line="59" />
-      <source>请导入服装 PNG，或关闭尚未配置的贴图</source>
-      <translation>Import a clothing PNG or disable the empty texture slot</translation>
+      <source>请导入服装png，或关闭尚未配置的贴图</source>
+      <translation>please import a clothing png or disable the empty texture slot</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="188" />
       <location filename="../oracle/ui/soft_part_editor.py" line="213" />
-      <source>请导入柔性部件 PNG、选择几何形状，或关闭此部件</source>
-      <translation>Import a soft part PNG, choose a geometric shape, or disable this part</translation>
+      <source>请导入柔性部件png、选择几何形状，或关闭此部件</source>
+      <translation>import a soft component png, choose a geometric shape, or disable this part</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="115" />
-      <source>请导入耳机 PNG、选择几何形状，或关闭此部件</source>
-      <translation>Import an earphone PNG, choose a geometric shape, or disable this part.</translation>
+      <source>请导入耳机png、选择几何形状，或关闭此部件</source>
+      <translation>import an earphone png, choose a geometric shape, or disable this part</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_editor.py" line="165" />
-      <source>请导入面部 PNG，或关闭尚未配置的贴图</source>
-      <translation>Import a face PNG, or disable the unconfigured image slot.</translation>
+      <source>请导入面部png，或关闭尚未配置的贴图</source>
+      <translation>import a face png, or disable the unconfigured image slot</translation>
     </message>
-    <message>
-      <location filename="../resources/catalog.toml" line="78" />
-      <source>请检查 Watcher 内容或本地 Bell 语音目录，然后重新检查资源</source>
-      <translation>Check the Watcher content or your local Bell voice folder, then recheck resources</translation>
-    </message>
-    <message>
+   <message>
+       <location filename="../resources/catalog.toml" line="78" />
       <location filename="../resources/catalog.toml" line="137" />
-      <source>请检查 Watcher 音效资源，然后重新检查资源</source>
-      <translation>Check the Watcher sound resources, then check resources again</translation>
+      <source>请检查观望者dlc音效资源，然后点击重新检查资源</source>
+      <translation>please check the watcher dlc sound resources, then click check resources again</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="47" />
       <location filename="../resources/catalog.toml" line="47" />
       <source>请检查游戏文件完整性，然后重新检查资源</source>
-      <translation>Verify the game files, then recheck resources</translation>
+      <translation>verify the game files, then recheck resources</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="101" />
       <location filename="../resources/catalog.toml" line="101" />
       <source>请检查游戏本体音效资源，然后重新检查资源</source>
-      <translation>Check the base game's sound resources, then check resources again</translation>
+      <translation>check the base game's sound resources, then check resources again</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="61" />
-      <source>请至少选择一条允许活动的边缘。</source>
-      <translation>Select at least one allowed edge.</translation>
+      <source>请至少选择一条允许活动的边缘</source>
+      <translation>select at least one allowed edge</translation>
     </message>
     <message>
       <location filename="../oracle/graphics/face_assets.py" line="26" />
-      <source>请选择 PNG 格式的外观贴图</source>
-      <translation>Please choose a PNG appearance image</translation>
+      <source>请选择png格式的外观贴图</source>
+      <translation>please choose a png image</translation>
     </message>
     <message>
       <location filename="../settings_store.py" line="60" />
-      <source>请选择 Rain World 安装目录：其中应包含 RainWorld_Data 文件夹及 resources.assets。</source>
-      <translation>Select the Rain World installation folder containing RainWorld_Data and resources.assets.</translation>
+      <source>请选择您本地的雨世界游戏安装目录：其中应包含RainWorld_Data文件夹及resources.assets</source>
+      <translation>select your rainworld installation folder (containing RainWorld_Data and resources.assets)</translation>
     </message>
     <message>
       <location filename="../presets/sharing.py" line="136" />
       <source>请选择只包含一个角色的文件夹或压缩包</source>
-      <translation>Choose a folder or archive containing exactly one character</translation>
+      <translation>choose a folder or archive containing exactly one character</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="463" />
+      <location filename="../oracle/ui/settings.py" line="464" />
       <source>请选择这台电脑上雨世界的安装目录
 一般名称为 Rain World，其中包含 RainWorld_Data、RainWorld.exe 等内容
 首次启动时，需要一点时间从安装目录中读取资源</source>
-      <translation>Select the Rain World installation folder on this computer.
+      <translation>select the Rain World installation folder on this computer.
 It is usually named Rain World and contains RainWorld_Data and RainWorld.exe.
-The first launch takes a little time to prepare game assets.</translation>
+The first launch takes a little time to prepare game assets</translation>
     </message>
     <message>
       <location filename="../resources/catalog.toml" line="219" />
-      <source>请重新解压完整的桌宠程序包，无需安装 DLC</source>
-      <translation>Extract the complete desktop pet package again. No DLC is needed</translation>
+      <source>请重新解压完整的桌宠程序包</source>
+      <translation>please try to unzip the desktop pet package again</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="13" />
       <source>读珍珠抽取间隔</source>
-      <translation>Reading attempt interval</translation>
+      <translation>reading attempt interval</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="12" />
       <source>读珍珠概率</source>
-      <translation>Reading chance</translation>
+      <translation>reading chance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_workflow.py" line="140" />
       <location filename="../oracle/ui/preset_workflow.py" line="162" />
       <source>调整尚未保存：{error}</source>
-      <translation>Changes not saved: {error}</translation>
+      <translation>changes not saved: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="761" />
       <source>调试窗口打开中，桌面人偶已暂停</source>
-      <translation>The debug window is open; the desktop pet is paused.</translation>
+      <translation>the debug window is open; the desktop pet is paused</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_editor.py" line="137" />
       <source>贴图不可用，请重新导入或关闭此贴图</source>
-      <translation>Image unavailable. Import it again or disable it.</translation>
+      <translation>image unavailable. Import it again or disable it</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="390" />
+      <location filename="../oracle/ui/settings.py" line="391" />
       <source>资源准备失败：{error}</source>
-      <translation>Could not prepare game assets: {error}</translation>
+      <translation>could not prepare game assets: {error}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/resource_settings.py" line="257" />
       <source>资源检查完成</source>
-      <translation>Resource check complete</translation>
+      <translation>resource check complete</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="87" />
       <source>资源路径超出了配置包目录：{path}</source>
-      <translation>Asset path is outside the configuration package directory: {path}</translation>
+      <translation>asset path is outside the config package directory: {path}</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="90" />
       <source>越高越容易弯折</source>
-      <translation>Higher values allow more bending</translation>
+      <translation>higher values allow more bending</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="91" />
       <source>越高越快停止回摆</source>
-      <translation>Higher values stop swinging sooner</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="506" />
-      <source>越高越跟手；50% 保持原手感，100% 直接跟随可达目标，不改变松手归位速度</source>
-      <translation>Higher values follow the mouse more closely; 50% preserves the original feel, 100% tracks reachable targets directly. Return speed after release is unchanged.</translation>
+      <translation>higher values stop swinging sooner</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="29" />
       <source>跨到相邻边概率</source>
-      <translation>Chance of moving to a neighboring edge</translation>
+      <translation>chance of moving to a neighboring edge</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="31" />
       <source>跨边冷却时间</source>
-      <translation>Crossing cooldown</translation>
+      <translation>crossing cooldown</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="34" />
       <source>跨边抽取间隔</source>
-      <translation>Cross-edge attempt interval</translation>
+      <translation>cross-edge attempt interval</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="70" />
-      <source>跳过等待，仍遵守距离及活动带限制</source>
-      <translation>Skip the wait; distance and activity band limits still apply.</translation>
+      <source>跳过等待</source>
+      <translation>skip the wait</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="20" />
       <source>身体领口</source>
-      <translation>Body collar</translation>
+      <translation>body collar</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="26" />
       <source>躲避移动偏角</source>
-      <translation>Avoidance angle variation</translation>
+      <translation>avoidance angle variation</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="24" />
       <source>躲避移动距离</source>
-      <translation>Avoidance travel distance</translation>
+      <translation>avoidance travel distance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="25" />
       <source>躲避移动速度</source>
-      <translation>Avoidance speed</translation>
+      <translation>avoidance speed</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="11" />
       <source>躲避触发延迟</source>
-      <translation>Avoidance delay</translation>
+      <translation>avoidance delay</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="10" />
       <source>躲避触发概率</source>
-      <translation>Avoidance chance</translation>
+      <translation>avoidance chance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="12" />
       <source>躲避进入距离</source>
-      <translation>Avoidance entry distance</translation>
+      <translation>avoidance entry distance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="13" />
       <source>躲避退出距离</source>
-      <translation>Avoidance exit distance</translation>
+      <translation>avoidance exit distance</translation>
     </message>
     <message>
       <location filename="../oracle/mouse_avoidance_config.py" line="70" />
-      <source>躲避退出距离至少比进入距离大 20 逻辑像素</source>
-      <translation>Avoidance release distance must exceed entry distance by at least 20 logical pixels</translation>
+      <source>躲避退出距离至少比进入距离大20</source>
+      <translation>avoidance release distance must exceed entry distance by at least 20</translation>
     </message>
     <message>
       <location filename="../oracle/ui/eye_editor.py" line="14" />
       <source>较低</source>
-      <translation>Lower</translation>
+      <translation>lower</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="100" />
       <source>这个迭代器叫什么名字？</source>
-      <translation>Name this iterator:</translation>
+      <translation>name this iterator:</translation>
     </message>
     <message>
       <location filename="../oracle/ui/mouse_settings.py" line="14" />
       <source>连续躲避间隔</source>
-      <translation>Repeated avoidance interval</translation>
+      <translation>continuous avoidance attempt interval</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="28" />
@@ -3766,553 +3698,580 @@ The first launch takes a little time to prepare game assets.</translation>
       <location filename="../oracle/ui/desktop.py" line="299" />
       <location filename="../oracle/ui/desktop.py" line="308" />
       <source>退出</source>
-      <translation>Exit</translation>
+      <translation>exit</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="452" />
-      <location filename="../oracle/ui/settings.py" line="1568" />
-      <source>选择 Rain World 安装目录</source>
-      <translation>Select the Rain World installation folder</translation>
+      <location filename="../oracle/ui/settings.py" line="453" />
+      <location filename="../oracle/ui/settings.py" line="1569" />
+      <source>选择您的雨世界安装目录</source>
+      <translation>select your rainworld installation folder</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="525" />
+      <location filename="../oracle/ui/settings.py" line="526" />
       <source>选择外发光颜色</source>
-      <translation>Choose glow color</translation>
+      <translation>choose glow color</translation>
     </message>
     <message>
       <location filename="../oracle/ui/preset_dialogs.py" line="68" />
       <source>选择外观文件</source>
-      <translation>Choose appearance file</translation>
+      <translation>choose appearance file</translation>
     </message>
     <message>
       <location filename="../oracle/ui/clothing_editor.py" line="52" />
-      <source>选择服装 PNG</source>
-      <translation>Choose clothing PNG</translation>
+      <source>选择服装png</source>
+      <translation>choose clothing png</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="192" />
-      <source>选择柔性部件 PNG</source>
-      <translation>Choose a soft part PNG</translation>
+      <source>选择柔性部件png</source>
+      <translation>choose a soft component png</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="92" />
-      <source>选择耳机 PNG</source>
-      <translation>Choose earphone PNG</translation>
+      <source>选择耳机png</source>
+      <translation>choose earphone png</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="57" />
       <source>选择角色文件夹</source>
-      <translation>Choose character folder</translation>
+      <translation>choose character folder</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_editor.py" line="144" />
-      <source>选择面部 PNG</source>
-      <translation>Choose face PNG</translation>
+      <source>选择面部png</source>
+      <translation>choose face png</translation>
     </message>
     <message>
       <location filename="../oracle/ui/eye_editor.py" line="14" />
       <source>通常</source>
-      <translation>Normal</translation>
+      <translation>normal</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="16" />
       <source>通常停留时间</source>
-      <translation>Normal idle duration</translation>
+      <translation>normal idle duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="13" />
       <source>通常移速</source>
-      <translation>Normal movement speed</translation>
+      <translation>normal movement speed</translation>
     </message>
     <message>
       <location filename="../overseer/events.py" line="221" />
       <source>避让后留在原位，等待安全</source>
-      <translation>Retreated; waiting in place until it is safe.</translation>
+      <translation>retreated and waiting in place until safe</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_styles.py" line="100" />
       <source>部分风格未能读取</source>
-      <translation>Some styles could not be loaded</translation>
+      <translation>some styles could not be loaded</translation>
     </message>
     <message>
       <location filename="../oracle/ui/toolbar.py" line="65" />
       <source>配置中已关闭电弧</source>
-      <translation>Electric arcs are disabled in settings.</translation>
+      <translation>electric arcs are disabled in settings</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="46" />
       <source>配置内容必须为对象</source>
-      <translation>Configuration content must be an object</translation>
+      <translation>config content must be an object</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="51" />
       <source>配置字段格式无效：{path}</source>
-      <translation>Invalid configuration field format: {path}</translation>
+      <translation>invalid config field format: {path}</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="79" />
       <source>配置引用路径必须为字符串</source>
-      <translation>Configuration reference paths must be strings</translation>
+      <translation>config reference paths must be strings</translation>
     </message>
     <message>
       <location filename="../config.py" line="63" />
       <location filename="../settings_store.py" line="115" />
       <source>配置必须为对象</source>
-      <translation>Configuration must be an object.</translation>
+      <translation>config must be an object</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="107" />
-      <source>配置文件不能超过 256 KB</source>
-      <translation>Configuration files must not exceed 256 KB</translation>
+      <source>配置文件不能超过256KB</source>
+      <translation>config files must not exceed 256 KB</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="101" />
       <source>配置文件包含无效数值</source>
-      <translation>The configuration file contains an invalid numeric value</translation>
+      <translation>the config file contains an invalid numeric value</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="95" />
       <source>配置文件包含重复字段：{path}</source>
-      <translation>The configuration file contains a duplicate field: {path}</translation>
+      <translation>the config file contains a duplicate field: {path}</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="118" />
       <source>配置文件字段不完整或包含未知字段</source>
-      <translation>The configuration file has missing or unknown fields</translation>
+      <translation>the config file has missing or unknown fields</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="73" />
-      <source>配置文件的 ID、名称或更新时间无效</source>
-      <translation>Invalid configuration ID, name, or update time</translation>
+      <source>配置文件的ID、名称或更新时间无效</source>
+      <translation>invalid config ID, name, or update time</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="204" />
       <source>配置文件路径超出了配置包目录</source>
-      <translation>Configuration file path is outside the configuration package directory</translation>
+      <translation>config file path is outside the config package directory</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="111" />
       <source>配置类型不匹配，请选择对应类型的文件</source>
-      <translation>Configuration type mismatch. Select a file of the correct type.</translation>
+      <translation>config type mismatch. Select a file of the correct type</translation>
     </message>
     <message>
       <location filename="../presets/common.py" line="83" />
       <source>配置资源必须使用包内相对路径：{path}</source>
-      <translation>Configuration assets must use relative paths within the package: {path}</translation>
+      <translation>config assets must use relative paths within the package: {path}</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="567" />
-      <location filename="../oracle/ui/settings.py" line="576" />
-      <location filename="../oracle/ui/settings.py" line="597" />
+      <location filename="../oracle/ui/settings.py" line="568" />
+      <location filename="../oracle/ui/settings.py" line="577" />
+      <location filename="../oracle/ui/settings.py" line="598" />
       <location filename="../oracle/ui/ear_editor.py" line="32" />
       <source>配色</source>
-      <translation>Color</translation>
+      <translation>color</translation>
     </message>
     <message>
       <location filename="../oracle/ui/appearance_presets.py" line="11" />
-      <source>重复外观「{name}」，最新有效版本列在第一项：
-{paths}</source>
-      <translation>Duplicate appearance "{name}"; newest valid version listed first:
-{paths}</translation>
+      <source>重复外观「{name}」</source>
+      <translation>duplicate appearance "{name}"</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="24" />
-      <source>重复角色设置「{name}」，最新有效版本列在第一项：
-{paths}</source>
-      <translation>Duplicate character settings "{name}"; newest valid version listed first:
-{paths}</translation>
+      <source>重复角色设置「{name}」</source>
+      <translation>duplicate character settings "{name}"</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="459" />
+      <location filename="../oracle/ui/settings.py" line="460" />
       <location filename="../oracle/ui/resource_settings.py" line="222" />
       <source>重新检查资源</source>
-      <translation>Recheck resources</translation>
+      <translation>recheck resources</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="288" />
       <location filename="../oracle/ui/desktop.py" line="307" />
       <source>重置桌宠位置</source>
-      <translation>Reset position</translation>
+      <translation>reset position</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="81" />
       <source>锚点</source>
-      <translation>Anchor</translation>
+      <translation>anchor</translation>
     </message>
     <message>
       <location filename="../oracle/ui/daily_activity_settings.py" line="17" />
       <source>长停留时间</source>
-      <translation>Long idle duration</translation>
+      <translation>long idle duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="70" />
       <source>长度</source>
-      <translation>Length</translation>
+      <translation>length</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="36" />
       <source>长歇</source>
-      <translation>Long pause</translation>
+      <translation>long pause</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="41" />
       <source>长歇时间</source>
-      <translation>Long pause duration</translation>
+      <translation>long pause duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="26" />
       <source>长段连续漂浮</source>
-      <translation>Long drift bout</translation>
+      <translation>long drift bout</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drift_settings.py" line="30" />
       <source>长段连续漂浮时间</source>
-      <translation>Long drift bout duration</translation>
+      <translation>long drift bout duration</translation>
     </message>
     <message>
       <location filename="../oracle/ui/eye_editor.py" line="13" />
       <source>闭眼</source>
-      <translation>Closed</translation>
+      <translation>closed</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="841" />
-      <source>间隔时间</source>
-      <translation>Observation interval</translation>
+      <location filename="../oracle/ui/settings.py" line="842" />
+      <source>观察抽取间隔</source>
+      <translation>observation attempt interval</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="15" />
       <source>阅读时睁眼概率</source>
-      <translation>Eye opening chance while reading</translation>
+      <translation>eye opening chance while reading</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_styles.py" line="17" />
       <source>阅读行动方式</source>
-      <translation>Reading method</translation>
+      <translation>reading method</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_styles.py" line="17" />
       <source>阅读频率</source>
-      <translation>Reading frequency</translation>
+      <translation>reading frequency</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="17" />
-      <source>附件底色</source>
-      <translation>Base color</translation>
+      <source>纯底色</source>
+      <translation>base color</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="17" />
-      <source>附件高光</source>
-      <translation>Highlight</translation>
+      <source>纯高光色</source>
+      <translation>highlight color</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="556" />
+      <location filename="../oracle/ui/settings.py" line="557" />
       <source>附加外观</source>
-      <translation>Additional appearance</translation>
+      <translation>additional appearance</translation>
     </message>
     <message>
       <location filename="../oracle/outfit_config.py" line="31" />
-      <source>附加外观参数 {name} 必须为布尔值</source>
-      <translation>Outfit parameter {name} must be a boolean</translation>
+      <source>附加外观参数{name}必须为布尔值</source>
+      <translation>outfit parameter {name} must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/outfit_config.py" line="37" />
-      <source>附加外观参数 {name} 必须在 {low}～{high} 之间</source>
-      <translation>Outfit parameter {name} must be between {low} and {high}</translation>
+      <source>附加外观参数{name}必须在{low}～{high}之间</source>
+      <translation>outfit parameter {name} must be between {low} and {high}</translation>
     </message>
     <message>
       <location filename="../oracle/outfit_config.py" line="26" />
       <source>附加外观的锚点或层级无效</source>
-      <translation>Invalid outfit anchor or layer</translation>
+      <translation>invalid outfit anchor or layer</translation>
     </message>
     <message>
       <location filename="../oracle/outfit_config.py" line="56" />
       <location filename="../oracle/outfit_config.py" line="62" />
       <source>附加外观部件配置无效</source>
-      <translation>Invalid outfit component settings</translation>
+      <translation>invalid outfit component settings</translation>
     </message>
     <message>
       <location filename="../oracle/outfit_config.py" line="72" />
       <location filename="../oracle/config.py" line="307" />
       <source>附加外观配置无效</source>
-      <translation>Invalid outfit settings</translation>
+      <translation>invalid outfit settings</translation>
     </message>
     <message>
       <location filename="../oracle/ui/desktop.py" line="794" />
       <source>附近没有符合距离与范围限制的端点</source>
-      <translation>No nearby endpoint meets the distance and activity band limits.</translation>
+      <translation>no nearby endpoint meets the distance and movement area limits</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="798" />
-      <location filename="../oracle/ui/settings.py" line="1209" />
-      <source>随机出现</source>
-      <translation>Random</translation>
+      <location filename="../oracle/ui/settings.py" line="799" />
+      <location filename="../oracle/ui/settings.py" line="1210" />
+      <source>随机</source>
+      <translation>random</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="25" />
       <source>随机扑腾</source>
-      <translation>Fluttering hands</translation>
+      <translation>fluttering hands</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="28" />
       <source>随机扑腾同步倾向</source>
-      <translation>Flutter synchronization chance</translation>
+      <translation>flutter synchronization chance</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="510" />
+      <location filename="../oracle/ui/settings.py" line="511" />
       <source>隐藏电缆</source>
-      <translation>Hide cables</translation>
+      <translation>hide cables</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="462" />
+      <location filename="../oracle/ui/settings.py" line="463" />
       <source>雨世界目录</source>
-      <translation>Rain World folder</translation>
+      <translation>rainworld folder</translation>
     </message>
     <message>
       <location filename="../oracle/behavior_config.py" line="104" />
-      <source>靠近、召近和绕珠权重不能同时为 0</source>
-      <translation>Approach, recall and orbit weights cannot all be zero</translation>
+      <source>靠近/召近/环绕权重不能同时为0</source>
+      <translation>approach/recall/orbit weights cannot all be 0</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="40" />
       <source>靠近珍珠</source>
-      <translation>Approach</translation>
+      <translation>approach</translation>
     </message>
     <message>
       <location filename="../oracle/ui/reading_settings.py" line="42" />
       <source>靠近观察距离</source>
-      <translation>Approach observation distance</translation>
+      <translation>approach observation distance</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="55" />
       <source>面向鼠标概率</source>
-      <translation>Mouse attention chance</translation>
+      <translation>cursor attention chance</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="623" />
+      <location filename="../oracle/ui/settings.py" line="624" />
       <location filename="../oracle/ui/face_preview.py" line="122" />
-      <source>面部装饰 PNG</source>
-      <translation>Face decoration PNG</translation>
+      <source>面部装饰png</source>
+      <translation>face decoration png</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="618" />
+      <location filename="../oracle/ui/settings.py" line="619" />
       <location filename="../oracle/ui/face_preview.py" line="128" />
       <source>面部贴图</source>
-      <translation>Face images</translation>
+      <translation>face images</translation>
     </message>
     <message>
       <location filename="../oracle/face_config.py" line="23" />
       <source>面部贴图开关必须为布尔值</source>
-      <translation>The face image toggle must be a boolean</translation>
+      <translation>the face image toggle must be a boolean</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="168" />
       <source>面部贴图必须为贴图配置</source>
-      <translation>Face images must use an image configuration</translation>
+      <translation>face images must use an image config</translation>
     </message>
     <message>
       <location filename="../oracle/face_config.py" line="25" />
       <source>面部贴图路径和名称必须为字符串</source>
-      <translation>Face image paths and names must be strings</translation>
+      <translation>face image paths and names must be strings</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1438" />
+      <location filename="../oracle/ui/settings.py" line="1439" />
       <source>顶部</source>
-      <translation>Top</translation>
-    </message>
-    <message>
-      <location filename="../oracle/ui/settings.py" line="1407" />
-      <location filename="../oracle/ui/cape_settings.py" line="33" />
-      <source>领口宽度</source>
-      <translation>Neckline width</translation>
-    </message>
-    <message>
-      <location filename="../oracle/cape_config.py" line="41" />
-      <location filename="../oracle/config.py" line="180" />
-      <source>领口形状必须为 arc / v</source>
-      <translation>Neckline shape must be arc / v</translation>
+      <translation>top</translation>
     </message>
     <message>
       <location filename="../oracle/ui/settings.py" line="1408" />
       <location filename="../oracle/ui/cape_settings.py" line="33" />
-      <source>领口深度</source>
-      <translation>Neckline depth</translation>
+      <source>领口宽度</source>
+      <translation>neckline width</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1411" />
+      <location filename="../oracle/cape_config.py" line="41" />
+      <location filename="../oracle/config.py" line="180" />
+      <source>领口形状必须为arc/v</source>
+      <translation>neckline shape must be arc/v</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/settings.py" line="1409" />
+      <location filename="../oracle/ui/cape_settings.py" line="33" />
+      <source>领口深度</source>
+      <translation>neckline depth</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/settings.py" line="1412" />
       <location filename="../oracle/ui/cape_settings.py" line="34" />
       <source>领口起始高度</source>
-      <translation>Neckline start height</translation>
+      <translation>neckline start height</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1427" />
+      <location filename="../oracle/ui/settings.py" line="1428" />
       <source>领边与开口距离</source>
-      <translation>Trim offset</translation>
+      <translation>trim offset</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1425" />
+      <location filename="../oracle/ui/settings.py" line="1426" />
       <source>领边宽度</source>
-      <translation>Trim width</translation>
+      <translation>trim width</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1423" />
+      <location filename="../oracle/ui/settings.py" line="1424" />
       <source>领边颜色</source>
-      <translation>Trim color</translation>
+      <translation>trim color</translation>
     </message>
     <message>
       <location filename="../oracle/ui/soft_part_editor.py" line="25" />
-      <source>颈根（随胸肩）</source>
-      <translation>Neck base (follows shoulders)</translation>
+      <source>颈部</source>
+      <translation>neck</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="581" />
-      <location filename="../oracle/ui/settings.py" line="647" />
+      <location filename="../oracle/ui/settings.py" line="582" />
+      <location filename="../oracle/ui/settings.py" line="648" />
       <source>颈部宽度</source>
-      <translation>Neck width</translation>
+      <translation>neck width</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="294" />
+      <location filename="../oracle/ui/settings.py" line="295" />
       <location filename="../oracle/ui/eye_editor.py" line="38" />
       <location filename="../oracle/ui/soft_part_editor.py" line="67" />
       <source>颜色</source>
-      <translation>Color</translation>
+      <translation>color</translation>
     </message>
     <message>
       <location filename="../oracle/config.py" line="45" />
       <source>额头标记</source>
-      <translation>Forehead mark</translation>
+      <translation>sigil</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="623" />
+      <location filename="../oracle/ui/settings.py" line="624" />
       <location filename="../oracle/ui/face_preview.py" line="122" />
-      <source>额头标记 PNG</source>
-      <translation>Forehead mark PNG</translation>
+      <source>额头标记png</source>
+      <translation>sigil png</translation>
     </message>
     <message>
       <location filename="../oracle/ui/outfit_settings.py" line="96" />
       <source>饱和度</source>
-      <translation>Saturation</translation>
+      <translation>saturation</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="43" />
       <source>首次投影等待</source>
-      <translation>First projection delay</translation>
+      <translation>first projection delay</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="16" />
       <source>首次摆手延迟</source>
-      <translation>First gesture delay</translation>
+      <translation>first gesture delay</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="30" />
       <source>首次睁眼延迟</source>
-      <translation>First eye opening delay</translation>
+      <translation>first eye opening delay</translation>
     </message>
     <message>
       <location filename="../oracle/ui/drag_settings.py" line="34" />
       <source>首次语音延迟</source>
-      <translation>First voice delay</translation>
+      <translation>first voice delay</translation>
     </message>
     <message>
       <location filename="../oracle/ui/ear_editor.py" line="44" />
       <source>高度</source>
-      <translation>Height</translation>
+      <translation>height</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="696" />
+      <location filename="../oracle/ui/settings.py" line="697" />
       <source>高领上口宽度</source>
-      <translation>Collar top width</translation>
+      <translation>collar top width</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="698" />
+      <location filename="../oracle/ui/settings.py" line="699" />
       <source>高领下口宽度</source>
-      <translation>Collar bottom width</translation>
+      <translation>collar bottom width</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="693" />
+      <location filename="../oracle/ui/settings.py" line="694" />
       <source>高领高度</source>
-      <translation>Collar height</translation>
+      <translation>collar height</translation>
     </message>
     <message>
       <location filename="../oracle/ui/eye_editor.py" line="43" />
       <source>默认状态</source>
-      <translation>Default state</translation>
+      <translation>default state</translation>
     </message>
     <message>
       <location filename="../oracle/ui/face_preview.py" line="23" />
       <source>默认表情</source>
-      <translation>Default expression</translation>
+      <translation>default expression</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="52" />
       <source>鼠标停留时间</source>
-      <translation>Mouse dwell time</translation>
+      <translation>cursor dwell time</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_styles.py" line="15" />
       <source>鼠标关注</source>
-      <translation>Cursor attention</translation>
+      <translation>cursor attention</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="825" />
+      <location filename="../oracle/ui/settings.py" line="826" />
       <source>鼠标安全距离</source>
-      <translation>Safe distance from cursor</translation>
+      <translation>safe distance from cursor</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/mouse_settings.py" line="34" />
+      <location filename="../oracle/ui/mouse_settings.py" line="32" />
       <source>鼠标离开后，延迟此时间才回正</source>
-      <translation>After the mouse leaves, wait this long before returning upright</translation>
+      <translation>after the cursor leaves, wait this delay before returning upright</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="823" />
+      <location filename="../oracle/ui/settings.py" line="824" />
       <source>鼠标缩回距离</source>
-      <translation>Retreat distance from cursor</translation>
+      <translation>retreat distance from cursor</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_settings.py" line="47" />
       <source>鼠标观察</source>
-      <translation>Mouse observation</translation>
+      <translation>cursor observation</translation>
     </message>
     <message>
       <location filename="../oracle/ui/behavior_styles.py" line="16" />
       <source>鼠标躲避</source>
-      <translation>Cursor avoidance</translation>
+      <translation>cursor avoidance</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/mouse_settings.py" line="37" />
+      <location filename="../oracle/ui/mouse_settings.py" line="35" />
       <source>鼠标靠近持续此时间后，人偶进入不耐烦状态</source>
-      <translation>The puppet becomes impatient after the mouse stays nearby for this long</translation>
+      <translation>the puppet becomes impatient after the cursor stays nearby for this long</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="150" />
+      <location filename="../oracle/ui/settings.py" line="151" />
       <source>（主屏幕）</source>
-      <translation> (primary)</translation>
+      <translation>(primary)</translation>
     </message>
     <message>
-      <location filename="../oracle/ui/settings.py" line="1474" />
+      <location filename="../oracle/ui/settings.py" line="1475" />
       <source>（屏幕）</source>
-      <translation>(Screen)</translation>
+      <translation>(screen)</translation>
     </message>
     <message>
       <location filename="../oracle/ui/character_menu.py" line="59" />
       <location filename="../oracle/ui/preset_panel.py" line="122" />
       <location filename="../oracle/ui/preset_panel.py" line="136" />
       <source>（已载入版本）</source>
-      <translation> (loaded version)</translation>
+      <translation>(loaded version)</translation>
     </message>
     <message>
       <location filename="../oracle/ui/profile_presets.py" line="21" />
       <source>（建议使用此按钮分享角色配置噢！自行压缩文件夹可能会出现奇怪问题</source>
-      <translation>We recommend using this button to share character settings. Manually zipping the folder may cause unexpected issues.</translation>
+      <translation>i recommend using this button to share chara settings! 
+manually zipping the folder may cause unexpected issues</translation>
     </message>
     <message>
       <location filename="../oracle/ui/space.py" line="34" />
-      <source>；建议机械臂 {arm:g}%，活动带 {band:g}%</source>
-      <translation>; recommended arm scale: {arm:g}%, edge band: {band:g}%</translation>
+      <source>...建议机械臂{arm:g}%，活动带{band:g}%</source>
+      <translation>... recommended arm scale:{arm:g}%, movement area:{band:g}%</translation>
     </message>
     <message>
       <location filename="../oracle/ui/space.py" line="36" />
-      <source>；建议降低显示倍率以留出活动余量</source>
-      <translation>; lower the display scale to allow more movement</translation>
+      <source>...建议降低显示倍率以留出活动余量</source>
+      <translation>... lower the display scale to allow more movement</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/behavior_settings.py" line="106" />
+      <source>击落鼠标</source>
+      <translation>cursor strike</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/cursor_strike_settings.py" />
+      <source>开启击落鼠标事件</source>
+      <translation>enable cursor strike</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/cursor_strike_settings.py" />
+      <source>拖动持续时间</source>
+      <translation>required drag duration</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/cursor_strike_settings.py" />
+      <source>持续拖动达到此时间后，人偶可能会击落鼠标</source>
+      <translation>after dragging continuously for this long, the puppet may strike the cursor</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/cursor_strike_settings.py" />
+      <source>击落鼠标抽取间隔</source>
+      <translation>cursor strike attempt interval</translation>
+    </message>
+    <message>
+      <location filename="../oracle/ui/cursor_strike_settings.py" />
+      <source>击落鼠标概率</source>
+      <translation>cursor strike chance</translation>
     </message>
   </context>
 </TS>

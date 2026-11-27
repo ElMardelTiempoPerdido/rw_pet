@@ -158,7 +158,7 @@ class ProfilePresetUiTests(unittest.TestCase):
         self.assertTrue(destination.is_file())
         language_manager().set_language('en')
         self.assertEqual(d.profile_presets.export_button.text(), 'Export character for sharing')
-        self.assertEqual(d.profile_presets.import_actions[0][0].text(), 'Import from ZIP or JSON…')
+        self.assertEqual(d.profile_presets.import_actions[0][0].text(), 'Import from ZIP or JSON...')
         language_manager().set_language('zh')
 
     def test_import_conflict_cancel_keeps_draft_and_local_files(self):
@@ -218,7 +218,7 @@ class ProfilePresetUiTests(unittest.TestCase):
         language_manager().set_language('en')
         self.app.processEvents()
         self.assertEqual(d.tabs.tabText(d.tabs.currentIndex()), 'Character settings')
-        self.assertEqual(d.profile_presets.import_button.text(), 'Import character settings…')
+        self.assertEqual(d.profile_presets.import_button.text(), 'Import character settings...')
         self.assertEqual(d.profile_presets.selector.currentText(), '用户命名 *')
         self.assertEqual(d._appearance_source.id, preset.appearance.id)
         self.assertEqual(profile_mapping(d.candidate()), profile_mapping(self.profile))

@@ -1,4 +1,4 @@
-"""用户设置存储：独立于安装目录，完整保留未在 GUI 中展示的配置。"""
+"""用户设置存储"""
 from dataclasses import asdict, replace
 from contextlib import contextmanager
 import json
@@ -22,7 +22,7 @@ def default_settings_path():
 
 
 def default_template_path():
-    # 打包后先找 exe 旁的默认配置，再找包内资源；不依赖启动快捷方式的工作目录。
+    # 打包后先找exe旁的默认配置，再找包内资源
     roots = ([Path(sys.executable).parent, Path(getattr(sys, '_MEIPASS', Path(sys.executable).parent))]
              if getattr(sys, 'frozen', False) else [Path(__file__).resolve().parents[1]])
     return next((root/'config.toml' for root in roots if (root/'config.toml').is_file()), None)
@@ -50,14 +50,14 @@ def absolute_paths(config, source=None):
 
 
 def load_defaults(source=None):
-    """启动、配置升级和面板重置共用同一份默认模板及路径解析。"""
+    """启动、配置升级和面板重置共用同一份默认模板及路径解析"""
     source = source if source is not None else default_template_path()
     return absolute_paths(AppConfig.load(source), source)
 
 
 def validate_game_directory(directory):
     if not is_game_directory(directory):
-        raise ValueError('请选择 Rain World 安装目录：其中应包含 RainWorld_Data 文件夹及 resources.assets。')
+        raise ValueError('请选择您本地的雨世界游戏安装目录：其中应包含RainWorld_Data文件夹及resources.assets')
 
 
 def _mapping(config):
@@ -67,7 +67,7 @@ def _mapping(config):
 
 
 def _fill_missing(data, defaults):
-    """只按键是否存在补齐，保留 false、0、空列表及用户的嵌套设置。"""
+    """只按键是否存在补齐，保留 false、0、空列表及用户的嵌套设置"""
     result, changed = dict(data), False
     for key, value in defaults.items():
         if key not in result:
@@ -171,7 +171,7 @@ class SettingsStore:
                 {'id': 1, 'color': watcher['color'], 'appearance': 'standard'}]}
         merged, changed = _fill_missing(user_config, defaults)
         changed |= migrated or palette_migrated or eyes_migrated or shoulders_migrated or character_staged or voice_migrated or reading_migrated or cords_migrated
-        # 默认路径已按 TOML 所在目录解析；用户自己的相对路径仍以用户文件为准。
+        # 默认路径已按 TOML 所在目录解析；用户自己的相对路径仍以用户文件为准
         config = absolute_paths(AppConfig.from_mapping(merged), self.path)
         if workspace:
             from .presets.personal import PersonalState, apply_values
@@ -208,7 +208,7 @@ class SettingsStore:
                 stream.flush()
                 os.fsync(stream.fileno())
             if self.path.exists():
-                # 保留上次完整文件，也为损坏文件重新确认设置后的恢复提供副本。
+                # 保留上次完整文件，也为损坏文件重新确认设置后的恢复提供副本
                 self.path.with_suffix('.json.bak').write_bytes(self.path.read_bytes())
             temporary.replace(self.path)
         finally:
@@ -216,21 +216,21 @@ class SettingsStore:
                 temporary.unlink(missing_ok=True)
 
     def startup(self, explicit=None):
-        """返回配置、是否需要首次设置、提示；显式 TOML 仅覆盖本次启动。"""
+        """返回配置、是否需要首次设置、提示"""
         first_run, message = not self.path.is_file(), ''
         defaults = load_defaults(explicit)
         if explicit is None and not first_run:
             try:
                 config, payload, changed = self._load(_mapping(defaults))
             except (OSError, ValueError, TypeError) as exc:
-                message = Message('无法读取已保存设置：{error}\n请重新确认，保存时会保留旧文件的备份。', error=exc)
+                message = Message('无法读取已保存设置：{error}', error=exc)
                 first_run = True
             else:
                 if changed:
                     try:
                         self._write(payload)
                     except OSError as exc:
-                        # 自动升级写入失败仍使用读出的用户值，不退回首次设置或默认值。
-                        message = Message('已保留原有设置，但无法保存新增设置：{error}\n本次仍可使用；请检查设置文件的写入权限后重试。', error=exc)
+                        # 自动升级写入失败仍使用读出的用户值，不退回首次设置或默认值
+                        message = Message('无法保存新增设置：{error}\n请检查设置文件的写入权限后重试', error=exc)
                 return config, False, message
         return defaults, first_run, message

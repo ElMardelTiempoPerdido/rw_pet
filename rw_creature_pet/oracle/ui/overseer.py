@@ -15,7 +15,9 @@ def puppet_position(scene):
     return scene.body.chunks[0].position.lerp(scene.body.chunks[1].position, .5)
 
 
-def spawn_context(scene, mouse):
+def spawn_context(scene, mouse, *, puppet_visible=True):
+    if not puppet_visible:
+        return SpawnContext(overseer_bounds(scene), scene.config.allowed_edges, mouse)
     points = [p.position for p in scene.appearance.body_points]
     points.extend(p.position for p in scene.body.chunks)
     puppet = Bounds(min(p.x for p in points)-20, min(p.y for p in points)-20,

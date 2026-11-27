@@ -6,9 +6,7 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QImage, QPainter, QTransform
 
 from ...shared.geometry import Vec2
-from ..scene import unit
-from .appearance import rotate
-from .glow import GlowLayer
+from ...shared.glow import GlowLayer
 from .outfit_definition import Anchor, Clip, Sampling, Slot, outfit_definition
 from .outfits import component_layers
 from .raster import aligned_sprite, attached_sprite_rect, painter_density, stable_pixel_angle
@@ -133,9 +131,9 @@ class OutfitRenderer:
         if scene.appearance.sleeping:
             alpha = 1.
         density = painter_density(painter, scene.config.pixel_mode, raster_scale, scene.config.coarse_pixels_4x)
-        upper, lower = [p.previous_position.lerp(p.position, alpha) for p in scene.body.chunks]
         app = scene.appearance
-        direction = rotate(unit(upper-lower), app.previous_sway+(app.sway-app.previous_sway)*alpha)
+        upper, direction = app.body_frame(scene, alpha)
+        lower = app.waist_origin(upper, direction, alpha)
         frames = {}
         mask = None
         if any(c.clip == Clip.CLOTHING for c in components):

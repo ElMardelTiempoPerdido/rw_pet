@@ -1,4 +1,4 @@
-"""当前配色的固定珠/卫星真实图集回放，覆盖观察、四角和二级卫星。"""
+"""当前配色的固定珍珠/卫星真实图集回放，覆盖观察、四角和二级卫星。"""
 import os
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 from dataclasses import replace
@@ -46,7 +46,7 @@ def main():
                 if tick % 25 == 0:
                     check_pixels(renderer, scene)
                 if tick % 4 == 0:
-                    frames.append(snapshot(renderer, scene, label=f'固定珠观察与卫星跟随 / {scene.behavior.state.value}'))
+                    frames.append(snapshot(renderer, scene, label=f'固定珍珠观察与卫星跟随 / {scene.behavior.state.value}'))
                 if scene.behavior.completed_cycles and scene.appearance.sleeping:
                     break
             assert tick < 999
@@ -76,7 +76,7 @@ def main():
     window = OracleDebugWindow(config, load_atlas=False)
     window.timer.stop()
     window.renderer = window.canvas.renderer = renderer
-    window.assets.setText('本机原版图集 - 正式固定珠与卫星珠；调试单珠已移除')
+    window.assets.setText('本机原版图集 - 正式固定珍珠与卫星珠；调试单珠已移除')
     window.set_paused(True)
     for _ in range(800):
         window.scene.step()

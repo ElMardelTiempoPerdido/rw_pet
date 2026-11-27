@@ -2,7 +2,7 @@
 from PySide6.QtGui import QPainter
 
 from .face_assets import face_image
-from .glow import GlowLayer
+from ...shared.glow import GlowLayer
 from .soft_mesh import rasterize_strip
 
 

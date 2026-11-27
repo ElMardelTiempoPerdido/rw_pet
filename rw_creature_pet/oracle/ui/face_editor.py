@@ -1,4 +1,4 @@
-"""两个面部贴图槽位的草稿编辑；导入副本不改变运行中的人偶"""
+"""两个面部贴图槽位的草稿编辑"""
 from dataclasses import replace
 from pathlib import Path
 
@@ -28,7 +28,7 @@ class FaceDecalEditor(ImagePreviewEditor):
         layout.setHorizontalSpacing(16)
         layout.setVerticalSpacing(12)
         self.enabled = QCheckBox(title)
-        self.import_button = QPushButton('导入 PNG')
+        self.import_button = QPushButton('导入png')
         self.clear_button = QPushButton('移除贴图')
         for button in (self.import_button, self.clear_button):
             button.setAutoDefault(False)
@@ -52,7 +52,7 @@ class FaceDecalEditor(ImagePreviewEditor):
             control.setSuffix(' px')
             control.setKeyboardTracking(True)
             control.setFixedWidth(100)
-        self.parameter_row(2, ('X 偏移', self.x_input), ('Y 偏移', self.y_input))
+        self.parameter_row(2, ('x偏移', self.x_input), ('y偏移', self.y_input))
         layout.setColumnStretch(1, 1)
         self.message = QLabel()
         self.message.setWordWrap(True)
@@ -131,7 +131,7 @@ class FaceDecalEditor(ImagePreviewEditor):
         self.y_input.setEnabled(bool(value.image_path))
         name = value.image_name or Path(value.image_path).name
         text = (Message('{name} - {width}×{height} px', name=name, width=image.width(), height=image.height())
-                if not image.isNull() else name or '尚未选择 PNG')
+                if not image.isNull() else name or '尚未选择png')
         self.file_label.setText(tr(text))
         self.file_label.setToolTip(value.image_path)
         error = (self._error or ('贴图不可用，请重新导入或关闭此贴图'
@@ -141,7 +141,7 @@ class FaceDecalEditor(ImagePreviewEditor):
         self.message.setVisible(bool(error))
 
     def choose_file(self):
-        source, _ = QFileDialog.getOpenFileName(self, tr('选择面部 PNG'), '', 'PNG (*.png)',
+        source, _ = QFileDialog.getOpenFileName(self, tr('选择面部png'), '', 'PNG (*.png)',
                                                options=QFileDialog.Option.DontUseNativeDialog)
         if source:
             self.import_file(source)
@@ -162,5 +162,5 @@ class FaceDecalEditor(ImagePreviewEditor):
     def validate(self):
         if self._value.enabled:
             if not self._value.image_path:
-                raise ValueError('请导入面部 PNG，或关闭尚未配置的贴图')
+                raise ValueError('请导入面部png，或关闭尚未配置的贴图')
             read_face_png(self._value.image_path, image_size_limit(self._value))

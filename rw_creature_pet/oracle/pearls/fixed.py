@@ -126,10 +126,10 @@ class FixedPearls:
     def __init__(self, world, body_region, center, normal, width, height, fixed_count, satellite_count,
                  *, matrix=None):
         if any(type(n) is not int or not 0 <= n <= 32 for n in (fixed_count, satellite_count)):
-            raise ValueError('固定珠和卫星珠数量必须为 0～32 的整数')
+            raise ValueError('固定珍珠和卫星珠数量必须为 0～32 的整数')
         self.width, self.height = width, height
         self.placement = MatrixHomeClearance(matrix)
-        # 没有母珠时不隐式补珠；保留配置，下次开启固定珠再恢复卫星。
+        # 没有母珠时不隐式补珠；保留配置，下次开启固定珍珠再恢复卫星。
         satellite_count = satellite_count if fixed_count else 0
         specs, reaches = [], [0.]*fixed_count
         for i in range(satellite_count):

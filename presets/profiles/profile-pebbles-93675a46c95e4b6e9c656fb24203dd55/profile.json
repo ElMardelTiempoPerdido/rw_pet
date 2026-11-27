@@ -3,7 +3,7 @@
   "version": 2,
   "id": "67cbd80d-d9db-4f4f-8f23-7985cc6a74b0",
   "name": "pebbles",
-  "updated_at": "2026-11-09T14:44:25.604229+00:00",
+  "updated_at": "2026-11-25T11:38:46.716062+00:00",
   "config": {
     "interaction": {
       "hover_avoidance_enabled": true,
@@ -13,7 +13,11 @@
       "hover_radius": 300.0,
       "petting_enabled": true,
       "petting_grace_seconds": 0.6,
-      "petting_seconds": 1.5
+      "petting_seconds": 1.5,
+      "petting_sway_degrees": 8.0,
+      "petting_sway_delay_seconds": 0.0,
+      "petting_sway_enabled": false,
+      "petting_sway_speed": 1.0
     },
     "oracle": {
       "antigravity_duration_seconds": 300.0,
@@ -50,6 +54,12 @@
         }
       },
       "cross_edge_probability": 0.05,
+      "cursor_strike": {
+        "enabled": true,
+        "hold_seconds": 3.0,
+        "interval_seconds": 1.0,
+        "probability": 1.0
+      },
       "daily_activity": {
         "cross_edge_check_seconds": 20.0,
         "cross_edge_cooldown_seconds": 60.0,
@@ -133,7 +143,7 @@
         "gesture_min_amplitude": 0.25,
         "gesture_probability": 0.9,
         "gesture_speed": 1.0,
-        "projection_delay_max_seconds": 1.5,
+        "projection_delay_max_seconds": 5.5,
         "projection_delay_min_seconds": 0.15,
         "projection_duration_max_seconds": 8.25,
         "projection_duration_min_seconds": 8.25,
@@ -239,9 +249,9 @@
       "voice": "pebbles"
     }
   },
-  "state": "history/state-1058d6850e1149548ef3d2f9bfe497a0.json",
+  "state": "history/state-de00dd485ce64274aaa7c7ee0de15456.json",
   "appearance": {
     "id": "36743694-3954-44ca-b3a3-f35f0268ccf1",
-    "path": "appearance/1058d6850e1149548ef3d2f9bfe497a0/appearance.json"
+    "path": "appearance/de00dd485ce64274aaa7c7ee0de15456/appearance.json"
   }
 }

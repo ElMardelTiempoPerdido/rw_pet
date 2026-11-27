@@ -1,4 +1,4 @@
-"""外观部件共用的 PNG 导入；绘制阶段只读取有界内存缓存"""
+"""外观部件共用的png导入；绘制阶段只读取有界内存缓存"""
 from dataclasses import replace
 from functools import lru_cache
 from hashlib import sha256
@@ -23,20 +23,20 @@ def image_size_limit(decal):
 def read_face_png(path, max_size=FACE_IMAGE_MAX_SIZE):
     path = Path(path)
     if path.suffix.lower() != '.png':
-        raise ValueError('请选择 PNG 格式的外观贴图')
+        raise ValueError('请选择png格式的外观贴图')
     if path.stat().st_size > MAX_FILE_BYTES:
-        raise ValueError('外观 PNG 文件不能超过 1 MB')
+        raise ValueError('外观png文件不能超过1MB')
     reader = QImageReader(str(path))
     if bytes(reader.format()).lower() != b'png':
-        raise ValueError('文件内容不是有效的 PNG 图片')
+        raise ValueError('文件内容不是有效的png图片')
     size = reader.size()
     if not (0 < size.width() <= max_size and 0 < size.height() <= max_size):
-        raise ValueError(Message('外观 PNG 的宽和高必须为 1～{limit} 像素', limit=max_size))
+        raise ValueError(Message('外观png的宽和高必须为1～{limit}像素', limit=max_size))
     if reader.supportsAnimation() and reader.imageCount() != 1:
-        raise ValueError('外观贴图仅支持静态 PNG')
+        raise ValueError('外观贴图仅支持静态png')
     image = reader.read()
     if image.isNull():
-        raise ValueError('无法读取外观 PNG 图片')
+        raise ValueError('无法读取外观png图片')
     return image.convertToFormat(QImage.Format.Format_ARGB32_Premultiplied)
 
 
@@ -52,7 +52,7 @@ def face_image(path, max_size=FACE_IMAGE_MAX_SIZE):
 
 
 def import_face_png(source, directory, decal):
-    """验证成功后原子保存规范化副本；不改变用户配置或原文件"""
+    """验证成功后原子保存规范化副本"""
     source, directory = Path(source), Path(directory)
     image = read_face_png(source, image_size_limit(decal))
     data = QByteArray()
@@ -77,7 +77,7 @@ def import_face_png(source, directory, decal):
 
 
 def decal_image(decal):
-    # 保持既有 32px 调用的缓存键一致，避免默认参数和显式参数各读一次文件
+    # 保持既有32px调用的缓存键一致，避免默认参数和显式参数各读一次文件
     limit = image_size_limit(decal)
     return face_image(decal.image_path) if limit == FACE_IMAGE_MAX_SIZE else face_image(decal.image_path, limit)
 

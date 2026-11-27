@@ -45,7 +45,7 @@ class DragReactionConfig:
 
     def __post_init__(self):
         if type(self.enabled) is not bool:
-            raise ValueError('oracle.drag_reactions.enabled 必须为布尔值')
+            raise ValueError('oracle.drag_reactions.enabled必须为布尔值')
         prefix = 'oracle.drag_reactions.'
         for field in fields(self):
             name = field.name

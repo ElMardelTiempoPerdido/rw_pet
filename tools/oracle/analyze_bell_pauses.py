@@ -187,13 +187,13 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT/'artifacts/oracle-voice-reference/pause-analysis')
     parser.add_argument('--drop-db', type=float, default=18.)
     parser.add_argument('--min-core', type=float, default=.18)
-    parser.add_argument('--plot', action='store_true', help='额外输出音量图，需要离线依赖 matplotlib')
+    parser.add_argument('--plot', action='store_true', help='额外输出音量图，需要离线依赖matplotlib')
     args = parser.parse_args()
     if not np.isfinite(args.drop_db) or args.drop_db <= 0 or not np.isfinite(args.min_core) or args.min_core <= 0:
-        parser.error('--drop-db 和 --min-core 必须是有限正数')
+        parser.error('--drop-db和--min-core必须是有限正数')
     paths = [args.input/f'bell_{i:02}.wav' for i in range(1, 6)]
     if any(not path.is_file() for path in paths):
-        parser.error('输入目录须包含 bell_01.wav 至 bell_05.wav')
+        parser.error('输入目录须包含bell_01.wav至bell_05.wav')
     analyses = [analyze(path, drop_db=args.drop_db, minimum_core=args.min_core) for path in paths]
     report = dict(input_directory=str(args.input.resolve()),
         settings=dict(window_seconds=.02, hop_seconds=.005, reference_percentile=95,

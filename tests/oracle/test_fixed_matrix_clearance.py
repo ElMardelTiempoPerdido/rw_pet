@@ -1,4 +1,4 @@
-"""固定珠避让矩阵：初生、迁移、观察归位、尺寸变化与静止开销"""
+"""固定珍珠避让矩阵：初生、迁移、观察归位、尺寸变化与静止开销"""
 import os
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 from types import SimpleNamespace

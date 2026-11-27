@@ -1,4 +1,4 @@
-"""自定义耳机的对称主体和三个刚性配件，不依赖 Qt"""
+"""自定义耳机的对称主体和三个刚性配件"""
 from dataclasses import dataclass
 from functools import lru_cache
 from math import hypot, isfinite
@@ -29,7 +29,7 @@ class EarPart(FaceDecal):
             value = getattr(self, name)
             if (isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value)
                     or not low <= value <= high):
-                raise ValueError(Message('耳机参数 {name} 必须在 {low}～{high} 之间', name=name, low=low, high=high))
+                raise ValueError(Message('耳机参数{name}必须在{low}～{high}之间', name=name, low=low, high=high))
 
 
 @lru_cache(maxsize=128)

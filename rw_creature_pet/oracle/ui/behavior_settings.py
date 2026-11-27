@@ -5,11 +5,13 @@ from .voice_selector import VoiceSelector
 from .behavior_styles import BehaviorStyles
 
 from .settings_style import NOTE_STYLE, PixelRuleThin
+from .sections import ParameterGroup
 from .daily_activity_settings import build_daily_activity_settings
 from .drift_settings import build_drift_settings
 from .mouse_settings import build_mouse_avoidance_settings
 from .drag_settings import build_drag_settings, sync_drag_timing_dependencies
 from .drag_expression_settings import build_drag_expression_settings, sync_drag_expression_settings
+from .cursor_strike_settings import build_cursor_strike_settings, sync_cursor_strike_settings
 from .reading_settings import build_reading_settings, build_pearl_interaction_settings, sync_reading_dependencies
 
 
@@ -68,10 +70,22 @@ def build_behavior_settings(dialog, form, config):
     dialog.spin(right, '允许中断时间', 'interaction.petting_grace_seconds', interaction.petting_grace_seconds,
                 0, 10, decimals=2, step=.1, suffix=' 秒')
     dialog.controls['interaction.petting_enabled'].setToolTip(
-        '将鼠标悬浮在人偶上可以摸摸噢，不会打断人偶当前已经开始的动作')
+        '将鼠标悬浮在人偶上可以摸摸噢')
     dialog.controls['interaction.petting_grace_seconds'].setToolTip(
-        '摸摸人偶期间允许鼠标短暂离开范围，返回后可以继续')
+        '摸摸人偶期间允许鼠标短暂离开范围')
     dialog.controls['interaction.petting_enabled'].toggled.connect(dialog.sync_dependencies)
+    left, right = dialog.two_columns(form)
+    dialog.check(left, '启用身体晃动', 'interaction.petting_sway_enabled', interaction.petting_sway_enabled)
+    dialog.spin(right, '开始摇晃延迟', 'interaction.petting_sway_delay_seconds', interaction.petting_sway_delay_seconds,
+                0, 60, decimals=2, step=.1, suffix=' 秒')
+    left, right = dialog.two_columns(form)
+    dialog.spin(left, '晃动倾角', 'interaction.petting_sway_degrees', interaction.petting_sway_degrees,
+                0, 20, decimals=1, step=1, suffix=' °')
+    dialog.spin(right, '晃动速度', 'interaction.petting_sway_speed', interaction.petting_sway_speed*100,
+                25, 200, decimals=0, step=5, suffix=' %')
+    dialog.controls['interaction.petting_sway_enabled'].setToolTip('勾选时，摸摸时人偶会左右摇晃')
+    dialog.controls['interaction.petting_sway_degrees'].setToolTip('人偶向一侧倾斜的最大角度')
+    dialog.controls['interaction.petting_sway_enabled'].toggled.connect(dialog.sync_dependencies)
     form = styles.add('mouse_avoidance', root)
     dialog.check(form, '人偶可能会躲避鼠标', 'interaction.hover_avoidance_enabled', interaction.hover_avoidance_enabled)
     build_mouse_avoidance_settings(dialog, form, o.mouse_avoidance)
@@ -89,7 +103,10 @@ def build_behavior_settings(dialog, form, config):
         signal = control.toggled if key.endswith('enabled') else control.valueChanged
         signal.connect(dialog.sync_dependencies)
 
-    build_drag_expression_settings(dialog, root, o.drag_expressions)
+    strike = ParameterGroup('击落鼠标', root)
+    build_cursor_strike_settings(dialog, strike.body, o.cursor_strike)
+    expressions = ParameterGroup('拖动表情', root)
+    build_drag_expression_settings(dialog, expressions.body, o.drag_expressions)
 
     root.addRow(PixelRuleThin())
     dialog.section_heading(root, '珍珠互动')
@@ -103,6 +120,10 @@ def sync_behavior_dependencies(dialog):
     c = dialog.controls
     for path in ('interaction.petting_seconds', 'interaction.petting_grace_seconds'):
         c[path].setEnabled(c['interaction.petting_enabled'].isChecked())
+    petting = c['interaction.petting_enabled'].isChecked()
+    c['interaction.petting_sway_enabled'].setEnabled(petting)
+    for path in ('interaction.petting_sway_delay_seconds', 'interaction.petting_sway_degrees', 'interaction.petting_sway_speed'):
+        c[path].setEnabled(petting and c['interaction.petting_sway_enabled'].isChecked())
     character = CHARACTERS[c['oracle.body_appearance'].value()]
     for key, control in c.items():
         if key.startswith('oracle.mouse_avoidance.'):
@@ -124,3 +145,4 @@ def sync_behavior_dependencies(dialog):
         projection=enabled and character.has_hands and c['oracle.drag_projection_probability'].value() > 0)
     sync_reading_dependencies(dialog, character)
     sync_drag_expression_settings(dialog, character)
+    sync_cursor_strike_settings(dialog, character)

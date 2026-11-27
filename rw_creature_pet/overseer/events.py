@@ -1,4 +1,6 @@
-"""Qt 无关的事件调度；只在宿主的固定仿真步中计时，不读取墙钟。"""
+"""
+Qt无关的事件调度
+"""
 from dataclasses import dataclass, replace
 from enum import Enum
 from math import sqrt
@@ -13,8 +15,8 @@ class SpawnContext:
     bounds: Bounds
     edges: tuple[str, ...] = tuple(edge.value for edge in Edge)
     mouse: Vec2 | None = None
-    obstacles: tuple[Bounds, ...] = ()  # 人偶外形，不包括线缆、机械臂和光环。
-    puppet: Vec2 | None = None  # 人偶中心，活动期间只需一次粗略距离检测。
+    obstacles: tuple[Bounds, ...] = ()  # 人偶外形，不包括线缆、机械臂和光环
+    puppet: Vec2 | None = None  # 人偶中心，活动期间只需一次粗略距离检测
     occupied: tuple[tuple[Vec2, float], ...] = ()  # 其他槽位的根部与外形半径
 
 
@@ -44,7 +46,7 @@ def subtract_interval(intervals, low, high):
 class OverseerEvents:
     def __init__(self, model, *, seed=None):
         self.model = model
-        self.random = Random(seed)  # 与外观随机数隔离；休眠期间不抽签。
+        self.random = Random(seed)
         self.check_count = self.event_count = 0
         self.relocation_count = 0
         self.last_result = ''
@@ -89,7 +91,6 @@ class OverseerEvents:
         elif self.phase == EventPhase.RESIDENT:
             self.phase = EventPhase.ACTIVE
             self.remaining = self.random.uniform(config.duration_min, config.duration_max)
-        # 已抽取的本次时长/冷却不随设置滑动；新范围在下一次抽取时使用。
 
     def preview(self, bounds, anchor):
         self.model.show(bounds, anchor)
@@ -98,7 +99,7 @@ class OverseerEvents:
         self.remaining = self.cooldown_remaining = 0.
 
     def clear(self):
-        """调试清除立即隐藏；重新等待完整检查间隔，不立刻补发事件。"""
+        """调试清除立即隐藏 重新等待完整检查间隔"""
         self.reset()
 
     def finish(self):
@@ -108,14 +109,14 @@ class OverseerEvents:
             self.model.request_withdraw()
 
     def cancel(self):
-        """宿主几何失效时撤掉旧事件；只抽取一次冷却，不补发新事件。"""
+        """宿主几何失效时撤掉旧事件"""
         if self.model.active:
             self.remaining = 0.
             self._complete()
 
     def _complete(self):
         self.model.clear()
-        self.last_result = '事件已退场'
+        self.last_result = '监视者事件已退场'
         self.phase = EventPhase.COOLDOWN if self.config.enabled else EventPhase.DISABLED
         self.cooldown_remaining = (self.random.uniform(self.config.cooldown_min, self.config.cooldown_max)
                                    if self.config.enabled and not self.resident else 0.)
@@ -135,7 +136,7 @@ class OverseerEvents:
             self.check_remaining = self.config.check_interval
 
     def choose_anchor(self, context, *, avoid_root=None):
-        """减去四角、鼠标和人偶占用区间，按剩余边缘长度抽取位置。"""
+        """减去四角、鼠标和人偶占用区间，按剩余边缘长度抽取位置"""
         b = context.bounds
         extent = self.model.reach+self.model.filament_length+12
         clearance = max(self.config.reemerge_distance, extent+12)
@@ -145,7 +146,7 @@ class OverseerEvents:
             origin = b.left if horizontal else b.top
             length = b.right-b.left if horizontal else b.bottom-b.top
             if length <= 2*extent:
-                continue  # 不压缩四角余量来强行放下一只监视者。
+                continue  # 不压缩四角余量来强行放下一只监视者
             fixed = {Edge.TOP: b.top, Edge.RIGHT: b.right, Edge.BOTTOM: b.bottom, Edge.LEFT: b.left}[edge]
             intervals = [(origin+extent, origin+length-extent)]
             for box in context.obstacles:
@@ -173,7 +174,7 @@ class OverseerEvents:
         return Anchor(edge, (self.random.uniform(low, high)-origin)/length)
 
     def start(self, context):
-        """调试直接触发可绕过开关、抽签和冷却，仍遵守位置安全限制。"""
+        """调试直接触发可绕过开关、抽签和冷却"""
         if self.phase in (EventPhase.ACTIVE, EventPhase.RESIDENT, EventPhase.EXITING):
             self.last_result = '已有事件，请先完成退场'
             return False
@@ -212,8 +213,8 @@ class OverseerEvents:
         if not model.scared or not model.wants_out:
             self._relocation_checked = False
             return
-        # 预览锁定用户选的位置；手动保持缩回和到期退场也不触发换位。
-        # 连插值末帧都已不可见时才改变根部，避免残影或跨屏拉伸。
+        # 预览锁定用户选的位置；手动保持缩回和到期退场也不触发换位
+        # 连插值末帧都已不可见时才改变根部，避免残影或跨屏拉伸
         if self.phase not in (EventPhase.ACTIVE, EventPhase.RESIDENT) or model.visible or self._relocation_checked:
             return
         self._relocation_checked = True
@@ -224,11 +225,11 @@ class OverseerEvents:
         anchor = self.choose_anchor(context, avoid_root=model.root)
         if anchor is None:
             self.last_result = '没有其他安全位置，留在原位等待'
-            return  # 本次避让不逐帧重试，直到安全后再次遇险才重新抽签。
+            return  # 本次避让不逐帧重试，直到安全后再次遇险才重新抽签
         rng, time = model.random, model.time
         model.show(context.bounds, anchor)
         model.random, model.time = rng, time
-        model.scared = True  # 新位置同样连续安全 safe_delay 后才探出。
+        model.scared = True  # 新位置同样连续安全 safe_delay 后才探出
         self.relocation_count += 1
         self.last_result = '已在墙内换位，等待安全后探出'
 
@@ -248,7 +249,7 @@ class OverseerEvents:
             if self.check_remaining < 1e-9:
                 self.check(context_factory)
         if self.phase == EventPhase.EXITING:
-            self.model.request_withdraw()  # 到期是终止，不会因为鼠标离开或探出命令复活。
+            self.model.request_withdraw()  # 到期是终止，不会因为鼠标离开或探出命令复活
         if self.model.active:
             self.model.step(target, threat=threat, puppet=puppet)
             self._relocate_if_hidden(context_factory, threat, puppet)

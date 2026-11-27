@@ -1,4 +1,4 @@
-"""正式固定珠、卫星树、零目标行为、整族过角和数量变更。"""
+"""正式固定珍珠、卫星树、零目标行为、整族过角和数量变更。"""
 import os
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
 from collections import Counter
@@ -40,6 +40,9 @@ class FixedSatelliteTests(unittest.TestCase):
                                 or p.y+4 <= hole.top or p.y-15 >= hole.bottom, p)
 
     def test_config_and_original_topology_color_counts(self):
+        self.assertTrue(OracleConfig.from_mapping({}).pearl_fixed_enabled)
+        with self.assertRaises(ValueError):
+            OracleConfig.from_mapping({'pearl_fixed_enabled': 0})
         for name in ('pearl_fixed_count', 'pearl_satellite_count'):
             for value in (True, -1, 33, 1.5, '2'):
                 with self.assertRaises(ValueError):
@@ -71,6 +74,21 @@ class FixedSatelliteTests(unittest.TestCase):
                 scene.step()
         scene.set_pearl_counts(fixed=1)
         self.assertEqual(len(scene.fixed_pearls.satellites), 1)
+
+    def test_fixed_switch_removes_roots_and_satellites_across_desktop_rebuilds(self):
+        viewport = OracleDesktopViewport(0, 0, 1280, 800)
+        config = OracleConfig(pearl_fixed_enabled=False, pearl_fixed_count=3, pearl_satellite_count=2,
+                              pearl_matrix_enabled=True, pearl_orbits_enabled=True)
+        scene = OracleDesktopMotion(config, viewport).scene
+        self.assertEqual(tuple(scene.fixed_pearls.samples()), ())
+        self.assertIsNotNone(scene.pearl_orbits)
+        self.assertIsNotNone(scene.pearl_matrix)
+        enabled = replace(config, pearl_fixed_enabled=True)
+        resized = OracleDesktopMotion(enabled, viewport, scene).scene
+        self.assertEqual(tuple(resized.fixed_pearls.samples()), ())
+        applied = OracleDesktopMotion(enabled, viewport, resized, preserve_options=False).scene
+        self.assertEqual(len(applied.fixed_pearls.roots), 3)
+        self.assertEqual(len(applied.fixed_pearls.satellites), 2)
 
     def test_matrix_only_observation_and_orbit_only_skip(self):
         scene = self.scene(pearl_fixed_count=0, pearl_matrix_enabled=True, pearl_matrix_count=1,

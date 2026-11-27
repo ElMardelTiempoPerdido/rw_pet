@@ -15,7 +15,7 @@ from .arm import base_outline, base_support_region, detail_scale, ik_bend, make_
 from .damage import body_bounds, point_bounds
 from .raster import (local_canvas, painter_density, painter_scale,
                      pixel_density, stable_pixel_angle)
-from .glow import GlowLayer
+from ...shared.glow import GlowLayer
 from .styles import style_for
 from .face_decals import draw_face_decals
 from . import eye_rendering
@@ -26,6 +26,8 @@ from .upper_body import BELL_UPPER_BODY, upper_body_shape
 from .outfit_definition import Slot, outfit_definition
 from .outfit_render import OutfitRenderer
 from .soft_parts import SoftPartsRenderer
+from .petting_stars import PettingStarsRenderer
+from .cursor_strike import CursorStrikeRenderer
 from .cape import draw_cape
 from .clothing_decals import clothing_key, draw_clothing_decals, draw_inner_clothing_decals
 from .prince_tentacles import draw_tentacles
@@ -185,6 +187,8 @@ class OracleRenderer(OutfitRenderer):
         self._pearl_palette = ()
         self._arm_geometry_key = None
         self._arm_frames = ()
+        self._arm_paint_key = None
+        self._arm_paint = None
         self._frame_key = None
         self._frame = None
         self._body_key = None
@@ -199,6 +203,8 @@ class OracleRenderer(OutfitRenderer):
         self._body_sleeves = [None, None]
         self.init_outfit_renderer()
         self._soft_parts_renderer = SoftPartsRenderer()
+        self._cursor_strike_renderer = CursorStrikeRenderer()
+        self._petting_stars_renderer = PettingStarsRenderer()
         self._prince_robe_renderer = LowerRobeRenderer()
         self._head_key = None
         self._head_image = None
@@ -309,17 +315,25 @@ class OracleRenderer(OutfitRenderer):
             self.sprite(painter, 'deerEyeB', knee, 5*ds, 5*ds, c.joints)
 
     def draw_arm(self, painter, scene, alpha):
-        c = self.colors
         frames = self.arm_frames(scene, alpha)
-        ds = detail_scale(scene.config.arm_scale)
         normal = scene.base_normal(alpha)
+        turns = tuple(a+(b-a)*alpha for a, b in zip(scene.appearance.previous_cog_turns,
+                                                    scene.appearance.cog_turns))
+        key = (self._arm_geometry_key, normal, turns, self.colors, self.atlas)
+        if key != self._arm_paint_key:
+            commands = PaintCommands()
+            self._paint_arm(commands, scene, frames, normal, turns)
+            self._arm_paint_key, self._arm_paint = key, commands
+        self._arm_paint.replay(painter)
+
+    def _paint_arm(self, painter, scene, frames, normal, turns):
+        c = self.colors
+        ds = detail_scale(scene.config.arm_scale)
         base = frames[0].start
         self.draw_arm_base(painter, scene, base, normal, frames[0].elbow, front=False)
         for index, frame in enumerate(frames):
             a, b, elbow = frame.start, frame.end, frame.elbow
-            turns = (scene.appearance.previous_cog_turns[index]
-                     + (scene.appearance.cog_turns[index]-scene.appearance.previous_cog_turns[index])*alpha)
-            angle = degrees(atan2((elbow-a).y, (elbow-a).x))-90+turns*360
+            angle = degrees(atan2((elbow-a).y, (elbow-a).x))-90+turns[index]*360
             for spoke in range(3):
                 self.sprite(painter, 'pixel', frame.root_circle, (5-index*.5)*ds,
                             (18-index*2)*ds, c.joints, angle+60*spoke)
@@ -398,21 +412,23 @@ class OracleRenderer(OutfitRenderer):
         # 三角形的三个顶点严格落在 0/1 色值上。弯袖子的每一段单独横向
         # 画矩形渐变会让共用顶点出现色差，这里用顶点到对边的投影求梯度。
         def projection(p, a, b):
-            v = b-a
-            return a+v*(((p-a).x*v.x+(p-a).y*v.y)/max(v.x*v.x+v.y*v.y, 1e-12))
+            dx, dy = b.x-a.x, b.y-a.y
+            weight = ((p.x-a.x)*dx+(p.y-a.y)*dy)/max(dx*dx+dy*dy, 1e-12)
+            return Vec2(a.x+dx*weight, a.y+dy*weight)
         painter.save()
         outline = [a for a, _ in edges]+[b for _, b in reversed(edges)]
         self.polygon(painter, outline, mixed(dark, bright, .5))
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+        painter.setPen(Qt.PenStyle.NoPen)
+        dark, bright = QColor(dark), QColor(bright)
         for (a, b), (d, c) in zip(edges, edges[1:]):
             # MakeLongMesh 的三角形顺序：暗/亮/暗，再亮/暗/亮。
             for vertices, start, end in (((a, b, d), projection(b, a, d), b),
                                          ((b, d, c), d, projection(d, b, c))):
                 gradient = QLinearGradient(point(start), point(end))
-                gradient.setColorAt(0, QColor(dark))
-                gradient.setColorAt(1, QColor(bright))
+                gradient.setColorAt(0, dark)
+                gradient.setColorAt(1, bright)
                 painter.setBrush(gradient)
-                painter.setPen(Qt.PenStyle.NoPen)
                 painter.drawPolygon(QPolygonF([point(v) for v in vertices]))
         painter.restore()
 
@@ -430,12 +446,13 @@ class OracleRenderer(OutfitRenderer):
         column = 0 if sign < 0 else n-1
         gown_edge = tuple((app._cloth_local[i][1], app.cloth[i].sample(alpha))
                           for i in range(column, n*n, n))
-        key = (upper, direction, waist, end, shape, gown_edge)
+        lower = app.waist_origin(upper, direction, alpha)
+        key = (upper, lower, direction, waist, end, shape, gown_edge)
         cached = self._body_sleeves[index]
         if cached is not None and cached[0] == key:
             return cached[1]
         shoulder = self.sleeve_shoulder(upper, direction, sign, shape)
-        torso = self.torso_path(upper, upper-waist*9, direction, waist, shape=shape)
+        torso = self.torso_path(upper, lower, direction, waist, shape=shape)
         edges = self.sleeve_edges(shoulder, end, direction, sign, shape, torso=torso)
         edges = follow_gown_root(edges, upper, direction, sign, end, upper_body_shape(shape), gown_edge)
         self._body_sleeves[index] = (key, edges)
@@ -498,7 +515,13 @@ class OracleRenderer(OutfitRenderer):
 
     def rounded_strip_path(self, edges, radius):
         """只向内修圆条带末端的两角，不改变根部和中段轮廓"""
-        outline = self.strip_path(edges)
+        # 同一袖口会被袖子、露肩区、手掌遮挡反复使用，布尔裁剪只做一次
+        return QPainterPath(self._rounded_strip_coverage(tuple(edges), radius))
+
+    @staticmethod
+    @lru_cache(maxsize=64)
+    def _rounded_strip_coverage(edges, radius):
+        outline = OracleRenderer.strip_path(edges)
         a, b = edges[-1]
         center = a.lerp(b, .5)
         previous = edges[-2][0].lerp(edges[-2][1], .5)
@@ -799,11 +822,11 @@ class OracleRenderer(OutfitRenderer):
             for x in range(n-1):
                 a, b = cloth[y*n+x:y*n+x+2]
                 d, e = cloth[(y+1)*n+x:(y+1)*n+x+2]
-                gradient = QLinearGradient(point(a.lerp(b, .5)), point(d.lerp(e, .5)))
+                gradient = QLinearGradient(QPointF(a.x+(b.x-a.x)*.5, a.y+(b.y-a.y)*.5),
+                                           QPointF(d.x+(e.x-d.x)*.5, d.y+(e.y-d.y)*.5))
                 gradient.setColorAt(0, top)
                 gradient.setColorAt(1, bottom)
                 painter.setBrush(gradient)
-                painter.setPen(Qt.PenStyle.NoPen)
                 i, j = y*n+x, (y+1)*n+x
                 painter.drawPolygon(QPolygonF([vertices[i], vertices[i+1], vertices[j+1]]))
                 painter.drawPolygon(QPolygonF([vertices[i], vertices[j+1], vertices[j]]))
@@ -813,6 +836,8 @@ class OracleRenderer(OutfitRenderer):
 
     def draw_collar(self, painter, scene, alpha, upper, direction, trim, gown):
         # 领边最后覆盖袖根；允许跨越衣袍边缘，但不能新增肩部外轮廓。
+        if trim.isEmpty():
+            return
         coverage = gown
         for index in range(2):
             edges = self.body_sleeve_edges(scene, alpha, upper, direction, index)
@@ -1108,6 +1133,8 @@ class OracleRenderer(OutfitRenderer):
         head.replay(painter)
         front_outfit.replay(painter)
         self._soft_parts_renderer.draw(painter, scene.soft_parts, soft_alpha, density, layer='front')
+        self._petting_stars_renderer.draw(painter, scene.petting_stars, soft_alpha)
+        self._cursor_strike_renderer.draw(painter, scene.cursor_strike, soft_alpha, density)
         if skeleton:
             self.draw_skeleton(painter, scene, alpha)
 
@@ -1415,9 +1442,7 @@ class OracleRenderer(OutfitRenderer):
 
     def draw_scene_head(self, painter, scene, alpha, eye_alpha=None, *, pixelated=False, raster_scale=None):
         app = scene.appearance
-        upper, lower = [p.previous_position.lerp(p.position, alpha) for p in scene.body.chunks]
-        sway = app.previous_sway+(app.sway-app.previous_sway)*alpha
-        direction = rotate(unit(upper-lower), sway)
+        upper, direction = app.body_frame(scene, alpha)
         look = scene.previous_look_direction.lerp(scene.look_direction, alpha)
         self.draw_head(painter, app.head.sample(alpha), upper, direction, look,
                        scene.eyes.sample(alpha if eye_alpha is None else eye_alpha), pixelated=pixelated,
@@ -1427,7 +1452,7 @@ class OracleRenderer(OutfitRenderer):
                        outfit=scene.config.active_outfit, near_phone=app.near_phone,
                        shape=scene.config.active_custom_appearance, outfit_settings=scene.config.outfit_settings,
                        body_appearance=scene.config.body_appearance,
-                       head_direction=(scene.prince_posture.frame(upper, direction, alpha).head_direction
+                       head_direction=(app.prince_frame(upper, direction, alpha).head_direction
                                        if scene.prince_posture is not None else None))
 
     def draw_geometry(self, painter, scene, alpha=1., *, cords=True, cache_body=False, pearl=True,
@@ -1438,11 +1463,9 @@ class OracleRenderer(OutfitRenderer):
         if pearl:
             self.draw_pearl(painter, scene, alpha)
         app = scene.appearance
-        upper, lower = [p.previous_position.lerp(p.position, alpha) for p in scene.body.chunks]
-        sway = app.previous_sway+(app.sway-app.previous_sway)*alpha
-        direction = rotate(unit(upper-lower), sway)
+        upper, direction = app.body_frame(scene, alpha)
         waist_direction = app.waist_direction(direction, alpha)
-        lower = upper-waist_direction*9
+        lower = app.waist_origin(upper, direction, alpha)
         head = app.head.sample(alpha)
         if arm:
             if scene.prince_tentacles is not None:
@@ -1463,7 +1486,7 @@ class OracleRenderer(OutfitRenderer):
             # 参考姿态不跟随容差更新，累计形变仍使缓存失效。
             pose = [direction.x, direction.y, waist_direction.x, waist_direction.y, look.x, look.y]
             if scene.prince_posture is not None:
-                frame = scene.prince_posture.frame(upper, direction, alpha)
+                frame = app.prince_frame(upper, direction, alpha)
                 pose.extend((frame.facing, frame.head_facing))
                 pose.extend(value for p in frame.points for value in (p.x-upper.x, p.y-upper.y))
             for p in (app.head, *app.hands, *app.knees, *app.feet, *app.cloth):
@@ -1547,7 +1570,7 @@ class OracleRenderer(OutfitRenderer):
                            outfit=scene.config.active_outfit, near_phone=app.near_phone,
                            shape=scene.config.active_custom_appearance, outfit_settings=scene.config.outfit_settings,
                             body_appearance=scene.config.body_appearance,
-                            head_direction=(scene.prince_posture.frame(upper, direction, alpha).head_direction
+                            head_direction=(scene.appearance.prince_frame(upper, direction, alpha).head_direction
                                             if scene.prince_posture is not None else None))
         if include_front_outfit:
             self.draw_front_outfit(painter, scene, alpha, raster_scale=raster_scale)

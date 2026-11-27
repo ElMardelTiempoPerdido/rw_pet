@@ -1,4 +1,4 @@
-"""服装固有贴图：共用 PNG 管理、偏移和参数恢复，不提供尺寸或镜像开关"""
+"""服装固有贴图：共用 PNG 管理、偏移和参数恢复"""
 from PySide6.QtCore import QSignalBlocker
 from PySide6.QtWidgets import QFileDialog, QSizePolicy
 
@@ -9,9 +9,9 @@ from .inputs import WheelSafeComboBox
 
 
 CLOTHING_LABELS = (
-    ('clothing_decal_1', '服装贴图 1'),
-    ('clothing_decal_2', '服装贴图 2'),
-    ('clothing_decal_3', '服装贴图 3'),
+    ('clothing_decal_1', '服装贴图1'),
+    ('clothing_decal_2', '服装贴图2'),
+    ('clothing_decal_3', '服装贴图3'),
 )
 PART_LABELS = (('robe', '衣袍'), ('left_sleeve', '左袖子'), ('right_sleeve', '右袖子'), ('inner_robe', '内搭'))
 
@@ -49,12 +49,12 @@ class ClothingDecalEditor(FaceDecalEditor):
                 self.part.setCurrentIndex(self.part.findData(self._value.part))
 
     def choose_file(self):
-        source, _ = QFileDialog.getOpenFileName(self, tr('选择服装 PNG'), '', 'PNG (*.png)',
+        source, _ = QFileDialog.getOpenFileName(self, tr('选择服装png'), '', 'PNG (*.png)',
                                                options=QFileDialog.Option.DontUseNativeDialog)
         if source:
             self.import_file(source)
 
     def validate(self):
         if self._value.enabled and not self._value.image_path:
-            raise ValueError('请导入服装 PNG，或关闭尚未配置的贴图')
+            raise ValueError('请导入服装png，或关闭尚未配置的贴图')
         super().validate()

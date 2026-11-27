@@ -34,7 +34,9 @@ DIMENSION_PATHS = {
               'oracle.antigravity_duration_seconds', 'oracle.drift_speed'),
     'mouse_attention': ('interaction.hover_radius', 'interaction.hover_dwell_seconds',
                         'interaction.hover_probability', 'interaction.hover_open_probability',
-                        'interaction.petting_enabled', 'interaction.petting_seconds', 'interaction.petting_grace_seconds'),
+                        'interaction.petting_enabled', 'interaction.petting_seconds', 'interaction.petting_grace_seconds',
+                        'interaction.petting_sway_enabled', 'interaction.petting_sway_delay_seconds',
+                        'interaction.petting_sway_degrees', 'interaction.petting_sway_speed'),
     'mouse_avoidance': (*_group('oracle.mouse_avoidance', MouseAvoidanceConfig),
                         'interaction.hover_avoidance_enabled'),
     'drag_reactions': (*_group('oracle.drag_reactions', DragReactionConfig),
@@ -107,7 +109,9 @@ def _validate(data):
     if (dimension == 'mouse_attention' and isinstance(values, dict)
             and legacy <= set(values) <= set(DIMENSION_PATHS[dimension])):
         values = {'interaction.petting_enabled': True, 'interaction.petting_seconds': 1.5,
-                  'interaction.petting_grace_seconds': .6, **values}
+                  'interaction.petting_grace_seconds': .6, 'interaction.petting_sway_enabled': False,
+                  'interaction.petting_sway_delay_seconds': 0.,
+                  'interaction.petting_sway_degrees': 8., 'interaction.petting_sway_speed': 1., **values}
     if not isinstance(values, dict) or set(values) != set(DIMENSION_PATHS[dimension]):
         raise ValueError('Style must contain exactly its dimension parameters')
     defaults, changes, normalized = AppConfig(), {}, {}

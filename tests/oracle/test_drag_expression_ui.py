@@ -21,7 +21,7 @@ from rw_creature_pet.oracle.graphics.render import OracleRenderer
 from rw_creature_pet.oracle.interaction.input import PuppetHitMap
 from rw_creature_pet.oracle.scene import OracleScene
 from rw_creature_pet.oracle.ui.desktop import OracleDesktopMotion, OracleDesktopViewport
-from rw_creature_pet.oracle.ui.sections import CollapsibleSection
+from rw_creature_pet.oracle.ui.sections import CollapsibleSection, ParameterGroup
 from rw_creature_pet.oracle.ui.settings import OracleSettingsDialog
 from rw_creature_pet.presets.behavior_styles import DIMENSION_PATHS
 from rw_creature_pet.settings_store import SettingsStore
@@ -47,6 +47,8 @@ class DragExpressionSettingsTests(unittest.TestCase):
         (game/'RainWorld_Data/resources.assets').touch()
         self.store = SettingsStore(self.root/'settings.json')
         self.d = OracleSettingsDialog(AppConfig(game_dir=game), self.store, assets=geometry_assets())
+        self.expressions = next(group for group in self.d.findChildren(ParameterGroup)
+                                if group.isAncestorOf(self.d.controls[PREFIX+'probability']))
         self.d.preset_workflow.set_autosave(False)
         self.enterContext(patch.object(self.d, 'space_assessment', return_value=None))
 
@@ -61,12 +63,12 @@ class DragExpressionSettingsTests(unittest.TestCase):
         d, c = self.d, self.d.controls
         group = d.behavior_styles.groups['drag_reactions']
         self.assertIn('拖动动作', [w.text() for w in group.findChildren(QLabel)])
-        self.assertFalse(d.drag_expression_panel.findChildren(QComboBox))
+        self.assertFalse(self.expressions.findChildren(QComboBox))
         self.assertEqual(len(d.behavior_styles.groups), 7)
         self.assertFalse(any(path.startswith(PREFIX) for paths in DIMENSION_PATHS.values() for path in paths))
         for path in c:
             if path.startswith(PREFIX):
-                self.assertTrue(d.drag_expression_panel.isAncestorOf(c[path]))
+                self.assertTrue(self.expressions.isAncestorOf(c[path]))
                 self.assertFalse(group.content.isAncestorOf(c[path]))
         c[PREFIX+'round.enabled'].setChecked(True)
         c[PREFIX+'round.weight'].setValue(9)
@@ -88,7 +90,8 @@ class DragExpressionSettingsTests(unittest.TestCase):
         before = d.candidate()
         for show in (True, False):
             group.advanced.setChecked(show)
-            self.assertFalse(d.drag_expression_panel.isHidden())
+            self.assertFalse(self.expressions.isHidden())
+            self.assertTrue(self.expressions.content.isHidden())
             self.assertEqual(d.candidate(), before)
 
     def test_disabled_rows_retain_values_and_profile_save_reload(self):
@@ -103,7 +106,7 @@ class DragExpressionSettingsTests(unittest.TestCase):
         self.assertEqual(c[PREFIX+'slant_out.weight'].value(), 17)
         c[PREFIX+'round.enabled'].setChecked(True)
         for kind, label, weight in (('fixed_open', '· ·', 5), ('fixed_closed', '- -', 8)):
-            self.assertIn(label, [w.text() for w in d.drag_expression_panel.findChildren(QLabel)])
+            self.assertIn(label, [w.text() for w in self.expressions.findChildren(QLabel)])
             c[PREFIX+kind+'.enabled'].setChecked(True)
             c[PREFIX+kind+'.weight'].setValue(weight)
             c[PREFIX+kind+'.large_only'].setChecked(True)
@@ -119,19 +122,30 @@ class DragExpressionSettingsTests(unittest.TestCase):
         d.tabs.setCurrentWidget(page)
         sections = page.findChildren(CollapsibleSection)
         drag = next(s for s in sections if s.heading.text() == '拖动反应')
+        strike = next(group for group in drag.findChildren(ParameterGroup) if group is not self.expressions)
         for section in sections:
             section.set_expanded(section is drag)
         before = d.candidate()
         d.show()
+        for group in (strike, self.expressions):
+            self.assertTrue(group.default_collapsed)
+            self.assertTrue(group.heading.trailing_arrow)
+            self.assertTrue(group.content.autoFillBackground())
+        strike.heading.click()
+        self.assertTrue(strike.content.isVisible())
+        self.assertTrue(self.expressions.content.isHidden())
+        self.expressions.heading.click()
+        strike.heading.click()
+        self.assertTrue(strike.content.isHidden())
         for language, width in (('zh', 800), ('en', 800), ('zh', 960)):
             language_manager().set_language(language)
             d.resize(width, 760)
             QTest.qWait(60)
             self.assertEqual(page.horizontalScrollBar().maximum(), 0)
-            self.assertTrue(d.drag_expression_panel.isVisible())
+            self.assertTrue(self.expressions.content.isVisible())
             self.assertEqual(d.candidate().oracle, before.oracle)
             controls = [d.controls[PREFIX+kind+'.weight'] for kind in EXPRESSION_KINDS]
-            ys = [widget.mapTo(d.drag_expression_panel, widget.rect().topLeft()).y() for widget in controls]
+            ys = [widget.mapTo(self.expressions.content, widget.rect().topLeft()).y() for widget in controls]
             gaps = [b-a for a, b in zip(ys, ys[1:])]
             self.assertLessEqual(max(gaps)-min(gaps), 1)
 
