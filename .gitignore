@@ -6,6 +6,7 @@ __pycache__/
 artifacts/
 build/
 dist/
+tests/
 presets/migration-archive/
 presets/migration-repair/
 presets/behavior_styles/local.toml

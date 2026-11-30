@@ -1,31 +1,31 @@
-# 从此游戏目录读取主图集，缓存写入用户目录
+# 从此游戏目录读取主图集
 game_dir = 'D:\steam\steamapps\common\Rain World'
 
 [ui]
-language = 'auto'               # 首次按系统界面语言选择，保存后固定为 zh / en
+language = 'auto'               # 初始化按系统语言自动选择
 
 [desktop]
-oracle_visible = true          # 显示迭代器人偶；关闭时停止人偶及其附件计算，监视者继续运行
-scale = 1.0                    # 桌宠显示大小：1 / 1.5 / 2 / 3 / 4
+oracle_visible = true          # 显示迭人偶
+scale = 1.0                    # 桌宠显示大小：1/1.5/2/3/4
 autonomous = true              # 允许人偶自主活动
-screen = ''                    # 空值自动选择主屏；在设置→移动中选择后保存设备身份
+screen = ''
 
 [interaction]
-drag_enabled = true             # 启用鼠标拖动
-drag_responsiveness = 0.5       # 拖动跟手程度：0～1，0.5 保持原手感，1 直接跟随可达目标
-hover_radius = 160.0            # 鼠标邻近停留半径，逻辑像素
+drag_enabled = true
+drag_responsiveness = 0.5       # 拖动跟手程度0-1
+hover_radius = 160.0            # 鼠标邻近停留半径（逻辑像素
 hover_dwell_seconds = 1.5        # 在范围内连续停留多久后抽签
-hover_avoidance_enabled = true # 注视一阵后可能缓慢侧身或短距离躲避
-hover_probability = 0.60        # 每轮停留面向鼠标的概率；0 关闭
-hover_open_probability = 0.25   # 开始注视鼠标时睁眼的概率
+hover_avoidance_enabled = true
+hover_probability = 0.60        # 每轮停留面向鼠标概率
+hover_open_probability = 0.25   # 开始注视鼠标时睁眼概率
 
-petting_enabled = true         # 轮廓内持续摸动后低头闭眼，与拖动和普通注视独立
-petting_seconds = 1.5          # 有效摸动累计时间，秒
-petting_grace_seconds = 0.6    # 越界或停止移动后的允许中断时间，秒
-petting_sway_enabled = false  # 摸摸时独立晃动上半身，旧角色默认关闭
-petting_sway_delay_seconds = 0.0 # 摸摸正式开始后等待多久才晃动，秒
-petting_sway_degrees = 8.0    # 向一侧倾斜的最大角度，0～20 度
-petting_sway_speed = 1.0      # 0.25～2 倍；1 倍完整往复约 4 秒
+petting_enabled = true         # 开启摸摸反应
+petting_seconds = 1.5
+petting_grace_seconds = 0.6    # 越界或停止移动的允许中断时间
+petting_sway_enabled = false
+petting_sway_delay_seconds = 0.0
+petting_sway_degrees = 8.0    # 向一侧倾斜的最大角度 0-20
+petting_sway_speed = 1.0
 
 [audio]
 enabled = true                  # 启用语音
@@ -39,15 +39,15 @@ floor_y = 180.0
 
 # 迭代器调试用
 [oracle]
-body_appearance = 'bell'        # bell 手势之铃 / custom 自定义迭代器 / prince 固定特殊角色
-prince_neck_width = 3.0         # Prince 颈部宽度，1～8 逻辑像素
-outfit = 'normal'               # normal 常规 / maid 女仆套装
-hide_cords = false              # 隐藏粗细线缆并停止其物理计算；保留机械臂
-glow_enabled = false            # 不透明部件的外发光
-glow_color = '#a1a6ab'          # 外发光颜色
-glow_radius = 6.0               # 外发光半径，逻辑像素
-glow_opacity = 0.4              # 外发光不透明度，0 隐藏，1 为完整强度
-voice = 'bell'                 # 当前角色使用的语音：bell / moon / pebbles / sig / none（不使用语音）
+body_appearance = 'bell'        # bell/custom/prince
+prince_neck_width = 3.0
+outfit = 'normal'               # normal/maid
+hide_cords = false
+glow_enabled = false            # 不透明部件外发光
+glow_color = '#a1a6ab'
+glow_radius = 6.0
+glow_opacity = 0.4
+voice = 'bell'                  # 当前角色使用的语音 none不使用语音
 voice_directory = 'auto'        # 首次从 game_dir 提取和处理，缓存至用户目录；也可填写自定义 WAV 目录
 world_width = 960.0
 world_height = 600.0
@@ -270,7 +270,7 @@ tone = 'shell'
 image_path = ''
 image_name = ''
 
-# 柔性部件：默认关闭，调试入口见 docs/oracle/soft-parts.md
+# 柔性部件默认关闭。调试入口为 tools/oracle/debug_soft_parts.py
 [oracle.custom_appearance.soft_part_1]
 enabled = false
 kind = 'rectangle'             # rectangle / ellipse / trapezoid / triangle / line / png
